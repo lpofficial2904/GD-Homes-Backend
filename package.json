@@ -1,0 +1,28 @@
+{
+  "name": "gd-homes-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GD Homes API, enquiry notifications, property storage and uploads.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-reporter=dot tests/*.test.mjs",
+    "email:verify": "node scripts/verify-enquiry-email.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.7"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/node": "^20",
+    "@types/express": "^5",
+    "@types/nodemailer": "^8.0.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

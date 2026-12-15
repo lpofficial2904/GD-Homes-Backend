@@ -1,0 +1,51 @@
+import nodemailer from 'nodemailer';
+import type { Enquiry, EnquiryEmailDelivery } from './store.ts';
+
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
+
+export function enquiryEmailContent(enquiry: Enquiry) {
+  const property = enquiry.propertySnapshot;
+  const rows = [
+    ['Enquiry reference', enquiry.reference || enquiry.id],
+    ['Received', new Date(enquiry.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'],
+    ['Customer name', enquiry.name], ['Customer phone', enquiry.phone], ['Customer email', enquiry.email],
+    ...(property ? [
+      ['Property', property.title], ['Property reference', property.reference || property.id], ['Listing contact', property.dealerName || 'GD Homes'],
+      ['Property type', property.type], ['Listing purpose', property.purpose], ['Property location', property.location],
+      ['Asking price', property.price], ['Area', property.area], ['Property link', property.url],
+    ] : [['Enquiry type', 'General property enquiry'], ['Looking to', enquiry.purpose || 'Not specified'], ['Preferred Jaipur locality', enquiry.location || 'Not specified']]),
+    ['Customer message', enquiry.message || 'The customer has requested a callback.'],
+  ];
+  const heading = property ? `Property enquiry: ${property.title}` : `New ${enquiry.purpose ? enquiry.purpose.toLowerCase() + ' ' : ''}property enquiry`;
+  return {
+    subject: `GD Homes | ${enquiry.reference ? enquiry.reference + ' | ' : ''}${heading.replace(/[\r\n]/g, ' ').slice(0, 160)}`,
+    text: ['GD HOMES — NEW ENQUIRY', '', ...rows.map(([label, value]) => `${label}: ${value}`), '', 'Please contact the customer to discuss the current price, availability, complete details and site-visit options. You can reply to this email to contact the customer.'].join('\n'),
+    html: `<div style="background:#f5f3eb;padding:28px 12px;font-family:Arial,sans-serif;color:#173c30"><div style="max-width:660px;margin:auto;background:#fff;border:1px solid #e1dfd1;border-radius:12px;overflow:hidden"><div style="background:#173c30;color:#fff;padding:28px"><p style="color:#dec59a;font-size:11px;letter-spacing:3px;margin:0">GD HOMES · JAIPUR</p><h1 style="font-family:Georgia,serif;font-weight:400;font-size:27px;line-height:1.25;margin:16px 0 0">${escapeHtml(heading)}</h1></div><div style="padding:24px"><p style="font-size:14px;line-height:1.7">A customer has requested more information. Contact them with the latest price, availability and property details.</p><table role="presentation" style="width:100%;border-collapse:collapse;font-size:13px">${rows.map(([label, value]) => `<tr><td style="width:35%;vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid #eceee4;color:#7b8871">${escapeHtml(label)}</td><td style="vertical-align:top;padding:12px 0;border-bottom:1px solid #eceee4;line-height:1.7;word-break:break-word">${escapeHtml(value).replace(/\n/g, '<br/>')}</td></tr>`).join('')}</table><p style="font-size:12px;line-height:1.7;color:#7b8871;margin-top:20px">Reply to this email to reach the customer. Property details are attached to this enquiry independently of the customer's message.</p></div></div></div>`,
+  };
+}
+
+export async function sendEnquiryEmail(enquiry: Enquiry): Promise<EnquiryEmailDelivery> {
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS?.replace(/\s/g, '');
+  const recipient = process.env.ENQUIRY_EMAIL_TO?.trim();
+  const attemptedAt = new Date().toISOString();
+  if (!user || !pass || !recipient) return { status: 'not_configured', attemptedAt };
+  try {
+    const port = Number(process.env.SMTP_PORT || 465);
+    const transport = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || 'smtp.gmail.com', port,
+      secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : port === 465,
+      auth: { user, pass }, connectionTimeout: 15000, greetingTimeout: 10000, socketTimeout: 20000,
+      logger: false, debug: false, disableFileAccess: true, disableUrlAccess: true,
+    });
+    const info = await transport.sendMail({
+      from: { name: 'GD Homes Enquiries', address: user }, to: recipient,
+      replyTo: { name: enquiry.name, address: enquiry.email }, ...enquiryEmailContent(enquiry),
+    });
+    if (!info.accepted?.length || info.rejected?.length) return { status: 'failed', recipient, attemptedAt, errorCode: 'RECIPIENT_REJECTED' };
+    return { status: 'sent', recipient, attemptedAt, messageId: info.messageId };
+  } catch (error) {
+    const code = (error as { code?: string })?.code;
+    return { status: 'failed', recipient, attemptedAt, errorCode: typeof code === 'string' && /^[A-Z_]{2,30}$/.test(code) ? code : 'MAIL_ERROR' };
+  }
+}

@@ -1,0 +1,43 @@
+import express, { type Request as ExpressRequest, type Response as ExpressResponse } from 'express';
+import * as properties from '../routes/properties.ts';
+import * as enquiries from '../routes/enquiries.ts';
+import * as location from '../routes/location.ts';
+import * as media from '../routes/property-media.ts';
+import * as mediaFile from '../routes/property-media-file.ts';
+
+type Handler = (request: Request, context: { params: Promise<{ name: string }> }) => Promise<Response>;
+function adapt(handler: Handler) {
+  return async (request: ExpressRequest, response: ExpressResponse) => {
+    try {
+      const headers = new Headers();
+      for (const [name, value] of Object.entries(request.headers)) {
+        if (typeof value === 'string') headers.set(name, value);
+        else if (value) value.forEach(item => headers.append(name, item));
+      }
+      const origin = process.env.PUBLIC_SITE_URL || `http://127.0.0.1:${process.env.PORT || 4000}`;
+      const input = new Request(new URL(request.originalUrl, origin), { method: request.method, headers, ...(!['GET', 'HEAD'].includes(request.method) && request.body?.length ? { body: new Uint8Array(request.body) } : {}) });
+      const result = await handler(input, { params: Promise.resolve({ name: String(request.params.name || '') }) });
+      response.status(result.status);
+      result.headers.forEach((value, name) => response.setHeader(name, value));
+      response.send(Buffer.from(await result.arrayBuffer()));
+    } catch { response.status(500).json({ error: 'The request could not be completed. Please retry.' }); }
+  };
+}
+
+export function createApp() {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use((_request, response, next) => { response.setHeader('X-Content-Type-Options', 'nosniff'); response.setHeader('X-Robots-Tag', 'noindex, nofollow'); next(); });
+  app.get('/api/health', (_request, response) => response.json({ status: 'ok', service: 'gd-homes-backend' }));
+  app.use('/api/property-media', express.raw({ type: () => true, limit: '65mb' }));
+  app.use(express.raw({ type: () => true, limit: '1mb' }));
+  app.get('/api/properties', adapt(properties.GET));
+  app.post('/api/properties', adapt(properties.POST));
+  app.post('/api/enquiries', adapt(enquiries.POST));
+  app.post('/api/location', adapt(location.POST));
+  app.post('/api/property-media', adapt(media.POST));
+  app.get('/api/property-media/:name', adapt(mediaFile.GET));
+  app.use((_request, response) => response.status(404).json({ error: 'API endpoint not found.' }));
+  app.use((error: { type?: string }, _request: ExpressRequest, response: ExpressResponse, _next: express.NextFunction) => response.status(error.type === 'entity.too.large' ? 413 : 400).json({ error: error.type === 'entity.too.large' ? 'Upload is too large.' : 'Invalid request body.' }));
+  return app;
+}

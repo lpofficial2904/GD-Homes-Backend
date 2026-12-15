@@ -1,0 +1,38 @@
+export const propertyTypes = {
+  flats: {
+    type: 'Apartment', name: 'Flats & apartments', singular: 'apartment',
+    title: 'Flats in Jaipur for Sale & Rent',
+    description: 'Explore flats and apartments for sale and rent in Jaipur. Compare bedrooms, floor area, asking prices and localities with GD Homes.',
+    intro: 'Find a flat that fits the way you live. Compare apartments across Jaipur by bedrooms, monthly rent or purchase price, and the space you need. Open each listing to see its details before making an enquiry.',
+    checks: ['Compare floor area and room layout rather than the bedroom count alone. Ask which area measurement is used.', 'Ask about the floor, lift access, parking allocation, maintenance charges and building rules.', 'For a rental, confirm furnishing and move-in availability. For a purchase, arrange a review of the property documents.'],
+    question: 'Does the listed apartment price include maintenance?',
+    answer: 'The displayed amount is the asking sale price or monthly rent. Ask separately about maintenance, parking, deposit and any other charges; these details are not implied by the price.',
+  },
+  villas: {
+    type: 'Villa', name: 'Villas', singular: 'villa',
+    title: 'Villas in Jaipur for Sale & Rent',
+    description: 'Browse villas for sale and rent in Jaipur. Compare asking prices, bedrooms, floor area and location, then enquire through GD Homes.',
+    intro: 'Explore villa listings for a home with a different sense of space. Compare the layout, bedrooms and asking price, then confirm the actual plot, outdoor areas and access during a visit.',
+    checks: ['Clarify the plot area and built-up area separately, and confirm which measurement the listing shows.', 'Inspect outdoor space, boundary access, water supply, drainage and the condition of the building.', 'Confirm parking, shared facilities and any community charges directly; a villa label does not guarantee particular amenities.'],
+    question: 'Are all Jaipur villas in gated communities?',
+    answer: 'No. A villa listing does not automatically mean a gated community, private pool or shared clubhouse. Check the individual description and confirm facilities with the person listing the property.',
+  },
+  'independent-houses': {
+    type: 'Independent House', name: 'Independent houses', singular: 'independent house',
+    title: 'Independent Houses in Jaipur for Sale & Rent',
+    description: 'Find independent houses for sale and rent in Jaipur. Compare room layouts, asking prices, floor area and locality with GD Homes.',
+    intro: 'Shortlist an independent house around the space and flexibility you need. Compare the listed area and room count, and ask whether the offer covers the whole house or a specific floor.',
+    checks: ['Confirm which floors and entrances are included and whether access or utilities are shared.', 'Check roof condition, plumbing, electrical installations and any repairs needed before moving in.', 'Ask about vehicle access, parking and the exact street location. Review permissions and ownership with a qualified professional before purchase.'],
+    question: 'Does an independent house listing include the entire building?',
+    answer: 'The property type alone does not establish that. Ask which floors, entrances, roof rights and shared spaces are included, and confirm the terms in the property documents or rental agreement.',
+  },
+  plots: {
+    type: 'Plot', name: 'Land & plots', singular: 'plot',
+    title: 'Residential Plots in Jaipur for Sale',
+    description: 'Explore plot listings in Jaipur. Compare asking prices, listed area and locality, and confirm boundaries, access and permitted use before buying.',
+    intro: 'Start a plot shortlist with the exact location, area and asking price. A listing is a starting point for enquiries: boundaries, access, permitted use and development conditions need separate verification.',
+    checks: ['Visit the actual site and confirm dimensions, boundaries and road access against the documents.', 'Have ownership, permitted land use and applicable approvals reviewed by a qualified local professional.', 'Check the availability of water, electricity and drainage directly. Do not infer development readiness from nearby buildings or sample photographs.'],
+    question: 'Does GD Homes verify a plot before it is listed?',
+    answer: 'Listings are submitted information and do not constitute title, approval or boundary verification. Arrange independent checks and a site visit before paying or agreeing to purchase.',
+  },
+} as const;

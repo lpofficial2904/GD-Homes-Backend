@@ -1,0 +1,27 @@
+import { readStore, updateStore } from '../lib/store.ts';
+import { isJaipurCity } from '../lib/service-area.ts';
+import { parsePropertySubmission } from '../lib/listing-fields.ts';
+import type { Property } from '../lib/properties.ts';
+import { nextPropertyReference } from '../lib/readable-references.ts';
+
+export async function GET() {
+  try { return Response.json((await readStore()).properties.filter(property => isJaipurCity(property.city)), { headers: { 'Cache-Control': 'no-store' } }); }
+  catch { return Response.json({ error: 'Properties could not be loaded. Please try again.' }, { status: 500 }); }
+}
+export async function POST(request: Request) {
+  let body: unknown;
+  try { body = await request.json(); }
+  catch { return Response.json({ error: 'Submit a valid JSON property listing.' }, { status: 400 }); }
+  const parsed = parsePropertySubmission(body);
+  if (!parsed.ok) return Response.json({ error: Object.values(parsed.errors)[0], fields: parsed.errors }, { status: 400 });
+  const property: Property = { ...parsed.property, id: crypto.randomUUID(), featured: false, createdAt: new Date().toISOString() };
+  try {
+    await updateStore(data => {
+      property.reference = nextPropertyReference(data.properties);
+      data.properties.unshift(property);
+      data.listingContacts ??= {};
+      data.listingContacts[property.id] = parsed.contact;
+    });
+    return Response.json(property, { status: 201 });
+  } catch { return Response.json({ error: 'Unable to save property. Please try again.' }, { status: 500 }); }
+}

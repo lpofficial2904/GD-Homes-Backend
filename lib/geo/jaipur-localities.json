@@ -1,0 +1,3025 @@
+{
+    "source":  "GeoNames",
+    "downloadedAt":  "2026-12-09T11:30:17.8345727Z",
+    "bbox":  [
+                 26.7,
+                 75.55,
+                 27.1,
+                 75.95
+             ],
+    "attribution":  "https://www.geonames.org/",
+    "sourceUrl":  "https://download.geonames.org/export/dump/IN.zip",
+    "places":  [
+                   {
+                       "longitude":  75.80114,
+                       "name":  "Watika",
+                       "id":  "1252897",
+                       "type":  "PPL",
+                       "latitude":  26.71149
+                   },
+                   {
+                       "longitude":  75.90852,
+                       "name":  "Siroli",
+                       "id":  "1256066",
+                       "type":  "PPL",
+                       "latitude":  26.8047
+                   },
+                   {
+                       "longitude":  75.89534,
+                       "name":  "Sheodaspura",
+                       "id":  "1256599",
+                       "type":  "PPL",
+                       "latitude":  26.71017
+                   },
+                   {
+                       "longitude":  75.78309,
+                       "name":  "Sanganer",
+                       "id":  "1257433",
+                       "type":  "PPL",
+                       "latitude":  26.8122
+                   },
+                   {
+                       "longitude":  75.72796,
+                       "name":  "Mohana",
+                       "id":  "1262924",
+                       "type":  "PPL",
+                       "latitude":  26.79648
+                   },
+                   {
+                       "longitude":  75.9484,
+                       "name":  "Kanota",
+                       "id":  "1268000",
+                       "type":  "PPL",
+                       "latitude":  26.87097
+                   },
+                   {
+                       "longitude":  75.63505,
+                       "name":  "Kalwara",
+                       "id":  "1268299",
+                       "type":  "PPL",
+                       "latitude":  26.79667
+                   },
+                   {
+                       "longitude":  75.69363,
+                       "name":  "Jairampura",
+                       "id":  "1269510",
+                       "type":  "PPL",
+                       "latitude":  27.07303
+                   },
+                   {
+                       "longitude":  75.93678,
+                       "name":  "Dhand",
+                       "id":  "1272978",
+                       "type":  "PPL",
+                       "latitude":  27.07367
+                   },
+                   {
+                       "longitude":  75.56365,
+                       "name":  "Dahmi Kalan",
+                       "id":  "1273690",
+                       "type":  "PPL",
+                       "latitude":  26.83514
+                   },
+                   {
+                       "longitude":  75.85883,
+                       "name":  "Amber",
+                       "id":  "1278809",
+                       "type":  "PPL",
+                       "latitude":  26.98791
+                   },
+                   {
+                       "longitude":  75.55734,
+                       "name":  "Charanwas",
+                       "id":  "7001479",
+                       "type":  "PPL",
+                       "latitude":  26.99334
+                   },
+                   {
+                       "longitude":  75.56156,
+                       "name":  "Manda",
+                       "id":  "7001480",
+                       "type":  "PPL",
+                       "latitude":  26.99755
+                   },
+                   {
+                       "longitude":  75.58412,
+                       "name":  "Kalwar",
+                       "id":  "7001481",
+                       "type":  "PPL",
+                       "latitude":  26.98893
+                   },
+                   {
+                       "longitude":  75.62511,
+                       "name":  "Sri Gajadharpura",
+                       "id":  "7001482",
+                       "type":  "PPL",
+                       "latitude":  26.99964
+                   },
+                   {
+                       "longitude":  75.63136,
+                       "name":  "Sanchoti",
+                       "id":  "7001483",
+                       "type":  "PPL",
+                       "latitude":  26.99975
+                   },
+                   {
+                       "longitude":  75.66877,
+                       "name":  "Derali",
+                       "id":  "7001484",
+                       "type":  "PPL",
+                       "latitude":  26.99506
+                   },
+                   {
+                       "longitude":  75.68394,
+                       "name":  "Chakbawri",
+                       "id":  "7001485",
+                       "type":  "PPL",
+                       "latitude":  26.99024
+                   },
+                   {
+                       "longitude":  75.6971,
+                       "name":  "Matawali Dhani",
+                       "id":  "7001486",
+                       "type":  "PPL",
+                       "latitude":  26.99742
+                   },
+                   {
+                       "longitude":  75.72333,
+                       "name":  "Bara Kiranwali Dhani",
+                       "id":  "7001487",
+                       "type":  "PPL",
+                       "latitude":  26.99258
+                   },
+                   {
+                       "longitude":  75.73215,
+                       "name":  "Kakuri Dhani",
+                       "id":  "7001488",
+                       "type":  "PPL",
+                       "latitude":  26.99555
+                   },
+                   {
+                       "longitude":  75.7401,
+                       "name":  "Nadi ki Dhani",
+                       "id":  "7001489",
+                       "type":  "PPL",
+                       "latitude":  26.9758
+                   },
+                   {
+                       "longitude":  75.72535,
+                       "name":  "Kumharon ki Dhani",
+                       "id":  "7001490",
+                       "type":  "PPL",
+                       "latitude":  26.97685
+                   },
+                   {
+                       "longitude":  75.7233,
+                       "name":  "Jiwan Patel ki Dhani",
+                       "id":  "7001491",
+                       "type":  "PPL",
+                       "latitude":  26.98834
+                   },
+                   {
+                       "longitude":  75.68904,
+                       "name":  "Mansarampura",
+                       "id":  "7001492",
+                       "type":  "PPL",
+                       "latitude":  26.98783
+                   },
+                   {
+                       "longitude":  75.68772,
+                       "name":  "Lalpura",
+                       "id":  "7001493",
+                       "type":  "PPL",
+                       "latitude":  26.98325
+                   },
+                   {
+                       "longitude":  75.66828,
+                       "name":  "Bhudarpura",
+                       "id":  "7001494",
+                       "type":  "PPL",
+                       "latitude":  26.98479
+                   },
+                   {
+                       "longitude":  75.65613,
+                       "name":  "Talara",
+                       "id":  "7001495",
+                       "type":  "PPL",
+                       "latitude":  26.98688
+                   },
+                   {
+                       "longitude":  75.64359,
+                       "name":  "Dherwali Dhani",
+                       "id":  "7001496",
+                       "type":  "PPL",
+                       "latitude":  26.98764
+                   },
+                   {
+                       "longitude":  75.61959,
+                       "name":  "Saran ki Dhani",
+                       "id":  "7001497",
+                       "type":  "PPL",
+                       "latitude":  26.9902
+                   },
+                   {
+                       "longitude":  75.60981,
+                       "name":  "Maliwara",
+                       "id":  "7001503",
+                       "type":  "PPL",
+                       "latitude":  26.97256
+                   },
+                   {
+                       "longitude":  75.62351,
+                       "name":  "Dharampura",
+                       "id":  "7001504",
+                       "type":  "PPL",
+                       "latitude":  26.97732
+                   },
+                   {
+                       "longitude":  75.63379,
+                       "name":  "Champapura",
+                       "id":  "7001505",
+                       "type":  "PPL",
+                       "latitude":  26.97726
+                   },
+                   {
+                       "longitude":  75.64008,
+                       "name":  "Uguni Dhani",
+                       "id":  "7001506",
+                       "type":  "PPL",
+                       "latitude":  26.97818
+                   },
+                   {
+                       "longitude":  75.64795,
+                       "name":  "Nari ka Bas",
+                       "id":  "7001507",
+                       "type":  "PPL",
+                       "latitude":  26.97979
+                   },
+                   {
+                       "longitude":  75.66334,
+                       "name":  "Khanjrawas",
+                       "id":  "7001508",
+                       "type":  "PPL",
+                       "latitude":  26.98234
+                   },
+                   {
+                       "longitude":  75.69948,
+                       "name":  "Munna ki Dhani",
+                       "id":  "7001509",
+                       "type":  "PPL",
+                       "latitude":  26.9746
+                   },
+                   {
+                       "longitude":  75.71317,
+                       "name":  "Niwaru",
+                       "id":  "7001510",
+                       "type":  "PPL",
+                       "latitude":  26.97323
+                   },
+                   {
+                       "longitude":  75.74069,
+                       "name":  "Nangal Jaisanbohran",
+                       "id":  "7001511",
+                       "type":  "PPL",
+                       "latitude":  26.96697
+                   },
+                   {
+                       "longitude":  75.72746,
+                       "name":  "Harnathpura",
+                       "id":  "7001512",
+                       "type":  "PPL",
+                       "latitude":  26.95294
+                   },
+                   {
+                       "longitude":  75.72139,
+                       "name":  "Bheriya",
+                       "id":  "7001513",
+                       "type":  "PPL",
+                       "latitude":  26.95301
+                   },
+                   {
+                       "longitude":  75.71065,
+                       "name":  "Talaiwali Dhani",
+                       "id":  "7001514",
+                       "type":  "PPL",
+                       "latitude":  26.95774
+                   },
+                   {
+                       "longitude":  75.70103,
+                       "name":  "Bor ki Dhani",
+                       "id":  "7001515",
+                       "type":  "PPL",
+                       "latitude":  26.9558
+                   },
+                   {
+                       "longitude":  75.682,
+                       "name":  "Hathod",
+                       "id":  "7001516",
+                       "type":  "PPL",
+                       "latitude":  26.95912
+                   },
+                   {
+                       "longitude":  75.68024,
+                       "name":  "Pithawas",
+                       "id":  "7001517",
+                       "type":  "PPL",
+                       "latitude":  26.96234
+                   },
+                   {
+                       "longitude":  75.70271,
+                       "name":  "Govindpura",
+                       "id":  "7001518",
+                       "type":  "PPL",
+                       "latitude":  26.94973
+                   },
+                   {
+                       "longitude":  75.68254,
+                       "name":  "Virhathod",
+                       "id":  "7001519",
+                       "type":  "PPL",
+                       "latitude":  26.94965
+                   },
+                   {
+                       "longitude":  75.68868,
+                       "name":  "Khatoja ki Dhani",
+                       "id":  "7001520",
+                       "type":  "PPL",
+                       "latitude":  26.95081
+                   },
+                   {
+                       "longitude":  75.65556,
+                       "name":  "Machwa",
+                       "id":  "7001521",
+                       "type":  "PPL",
+                       "latitude":  26.96366
+                   },
+                   {
+                       "longitude":  75.6337,
+                       "name":  "Sabrampura",
+                       "id":  "7001522",
+                       "type":  "PPL",
+                       "latitude":  26.95768
+                   },
+                   {
+                       "longitude":  75.61613,
+                       "name":  "Bamori",
+                       "id":  "7001523",
+                       "type":  "PPL",
+                       "latitude":  26.95989
+                   },
+                   {
+                       "longitude":  75.5975,
+                       "name":  "Sundariawas",
+                       "id":  "7001524",
+                       "type":  "PPL",
+                       "latitude":  26.95857
+                   },
+                   {
+                       "longitude":  75.58525,
+                       "name":  "Dhurniyawas",
+                       "id":  "7001525",
+                       "type":  "PPL",
+                       "latitude":  26.95608
+                   },
+                   {
+                       "longitude":  75.57694,
+                       "name":  "Sarang ka Bas",
+                       "id":  "7001526",
+                       "type":  "PPL",
+                       "latitude":  26.95818
+                   },
+                   {
+                       "longitude":  75.57095,
+                       "name":  "Kanwar ka Bas",
+                       "id":  "7001527",
+                       "type":  "PPL",
+                       "latitude":  26.95818
+                   },
+                   {
+                       "longitude":  75.55803,
+                       "name":  "Kapariawas",
+                       "id":  "7001528",
+                       "type":  "PPL",
+                       "latitude":  26.95856
+                   },
+                   {
+                       "longitude":  75.55636,
+                       "name":  "Darawala ki Dhani",
+                       "id":  "7001533",
+                       "type":  "PPL",
+                       "latitude":  26.94042
+                   },
+                   {
+                       "longitude":  75.60459,
+                       "name":  "Indokhia ki Dhani",
+                       "id":  "7001535",
+                       "type":  "PPL",
+                       "latitude":  26.93693
+                   },
+                   {
+                       "longitude":  75.6443,
+                       "name":  "Bandola",
+                       "id":  "7001536",
+                       "type":  "PPL",
+                       "latitude":  26.93542
+                   },
+                   {
+                       "longitude":  75.6444,
+                       "name":  "Bherujiwali Dhani",
+                       "id":  "7001537",
+                       "type":  "PPL",
+                       "latitude":  26.944
+                   },
+                   {
+                       "longitude":  75.66501,
+                       "name":  "Kishorpura",
+                       "id":  "7001538",
+                       "type":  "PPL",
+                       "latitude":  26.94629
+                   },
+                   {
+                       "longitude":  75.70202,
+                       "name":  "Pithawas ki Dhani",
+                       "id":  "7001539",
+                       "type":  "PPL",
+                       "latitude":  26.94076
+                   },
+                   {
+                       "longitude":  75.71813,
+                       "name":  "Gokalpura",
+                       "id":  "7001540",
+                       "type":  "PPL",
+                       "latitude":  26.93596
+                   },
+                   {
+                       "longitude":  75.73306,
+                       "name":  "Kaluramwali Dhani",
+                       "id":  "7001541",
+                       "type":  "PPL",
+                       "latitude":  26.93625
+                   },
+                   {
+                       "longitude":  75.7348,
+                       "name":  "Maujeramwali Dhani",
+                       "id":  "7001542",
+                       "type":  "PPL",
+                       "latitude":  26.9395
+                   },
+                   {
+                       "longitude":  75.74009,
+                       "name":  "Bonliya ki Dhani",
+                       "id":  "7001543",
+                       "type":  "PPL",
+                       "latitude":  26.94285
+                   },
+                   {
+                       "longitude":  75.74606,
+                       "name":  "Khatipura",
+                       "id":  "7001544",
+                       "type":  "PPL",
+                       "latitude":  26.92446
+                   },
+                   {
+                       "longitude":  75.7245,
+                       "name":  "Minawali Dhani",
+                       "id":  "7001545",
+                       "type":  "PPL",
+                       "latitude":  26.9171
+                   },
+                   {
+                       "longitude":  75.7263,
+                       "name":  "Baro ki Dhani",
+                       "id":  "7001546",
+                       "type":  "PPL",
+                       "latitude":  26.9223
+                   },
+                   {
+                       "longitude":  75.72484,
+                       "name":  "Bisnahala",
+                       "id":  "7001547",
+                       "type":  "PPL",
+                       "latitude":  26.92674
+                   },
+                   {
+                       "longitude":  75.71758,
+                       "name":  "Dudhara ki Dhani",
+                       "id":  "7001548",
+                       "type":  "PPL",
+                       "latitude":  26.92713
+                   },
+                   {
+                       "longitude":  75.71086,
+                       "name":  "Minawala",
+                       "id":  "7001549",
+                       "type":  "PPL",
+                       "latitude":  26.9237
+                   },
+                   {
+                       "longitude":  75.68657,
+                       "name":  "Sirsi ki Dhani",
+                       "id":  "7001550",
+                       "type":  "PPL",
+                       "latitude":  26.92527
+                   },
+                   {
+                       "longitude":  75.65946,
+                       "name":  "Nanosar",
+                       "id":  "7001551",
+                       "type":  "PPL",
+                       "latitude":  26.9268
+                   },
+                   {
+                       "longitude":  75.65002,
+                       "name":  "Bijaipur ki Dhani",
+                       "id":  "7001552",
+                       "type":  "PPL",
+                       "latitude":  26.9297
+                   },
+                   {
+                       "longitude":  75.63329,
+                       "name":  "Sinwar",
+                       "id":  "7001554",
+                       "type":  "PPL",
+                       "latitude":  26.9229
+                   },
+                   {
+                       "longitude":  75.58522,
+                       "name":  "Dhankia ki Dhani",
+                       "id":  "7001555",
+                       "type":  "PPL",
+                       "latitude":  26.92881
+                   },
+                   {
+                       "longitude":  75.57002,
+                       "name":  "Tuwarianwala",
+                       "id":  "7001556",
+                       "type":  "PPL",
+                       "latitude":  26.91803
+                   },
+                   {
+                       "longitude":  75.55371,
+                       "name":  "Gurhlio",
+                       "id":  "7001557",
+                       "type":  "PPL",
+                       "latitude":  26.92321
+                   },
+                   {
+                       "longitude":  75.55169,
+                       "name":  "Sheopura",
+                       "id":  "7001562",
+                       "type":  "PPL",
+                       "latitude":  26.91315
+                   },
+                   {
+                       "longitude":  75.56293,
+                       "name":  "Keslahala",
+                       "id":  "7001563",
+                       "type":  "PPL",
+                       "latitude":  26.90911
+                   },
+                   {
+                       "longitude":  75.58475,
+                       "name":  "Dhankia",
+                       "id":  "7001564",
+                       "type":  "PPL",
+                       "latitude":  26.91212
+                   },
+                   {
+                       "longitude":  75.60471,
+                       "name":  "Nandgaon",
+                       "id":  "7001565",
+                       "type":  "PPL",
+                       "latitude":  26.91506
+                   },
+                   {
+                       "longitude":  75.64124,
+                       "name":  "Mina ki Dhani",
+                       "id":  "7001566",
+                       "type":  "PPL",
+                       "latitude":  26.90841
+                   },
+                   {
+                       "longitude":  75.64238,
+                       "name":  "Jaton ki Dhani",
+                       "id":  "7001567",
+                       "type":  "PPL",
+                       "latitude":  26.90407
+                   },
+                   {
+                       "longitude":  75.65998,
+                       "name":  "Binaika",
+                       "id":  "7001568",
+                       "type":  "PPL",
+                       "latitude":  26.91617
+                   },
+                   {
+                       "longitude":  75.67912,
+                       "name":  "Sirsi",
+                       "id":  "7001569",
+                       "type":  "PPL",
+                       "latitude":  26.91029
+                   },
+                   {
+                       "longitude":  75.70427,
+                       "name":  "Jagannath ki Dhani",
+                       "id":  "7001570",
+                       "type":  "PPL",
+                       "latitude":  26.91473
+                   },
+                   {
+                       "longitude":  75.70929,
+                       "name":  "Kanakpura",
+                       "id":  "7001571",
+                       "type":  "PPL",
+                       "latitude":  26.91661
+                   },
+                   {
+                       "longitude":  75.70616,
+                       "name":  "Lalupura",
+                       "id":  "7001572",
+                       "type":  "PPL",
+                       "latitude":  26.90358
+                   },
+                   {
+                       "longitude":  75.71285,
+                       "name":  "Girdharipura",
+                       "id":  "7001573",
+                       "type":  "PPL",
+                       "latitude":  26.89972
+                   },
+                   {
+                       "longitude":  75.72283,
+                       "name":  "Panchala",
+                       "id":  "7001574",
+                       "type":  "PPL",
+                       "latitude":  26.90587
+                   },
+                   {
+                       "longitude":  75.73691,
+                       "name":  "Hirapura",
+                       "id":  "7001575",
+                       "type":  "PPL",
+                       "latitude":  26.89314
+                   },
+                   {
+                       "longitude":  75.71561,
+                       "name":  "Dhaiwas",
+                       "id":  "7001576",
+                       "type":  "PPL",
+                       "latitude":  26.88729
+                   },
+                   {
+                       "longitude":  75.6904,
+                       "name":  "Kuchiari",
+                       "id":  "7001577",
+                       "type":  "PPL",
+                       "latitude":  26.89289
+                   },
+                   {
+                       "longitude":  75.687,
+                       "name":  "Bhojawas",
+                       "id":  "7001579",
+                       "type":  "PPL",
+                       "latitude":  26.88389
+                   },
+                   {
+                       "longitude":  75.6779,
+                       "name":  "Jamadar ki Dhani",
+                       "id":  "7001581",
+                       "type":  "PPL",
+                       "latitude":  26.88913
+                   },
+                   {
+                       "longitude":  75.68243,
+                       "name":  "Nadi ki Dhani",
+                       "id":  "7001583",
+                       "type":  "PPL",
+                       "latitude":  26.8949
+                   },
+                   {
+                       "longitude":  75.67794,
+                       "name":  "Pando ki Dhani",
+                       "id":  "7001585",
+                       "type":  "PPL",
+                       "latitude":  26.89369
+                   },
+                   {
+                       "longitude":  75.66777,
+                       "name":  "Srirampura",
+                       "id":  "7001587",
+                       "type":  "PPL",
+                       "latitude":  26.89121
+                   },
+                   {
+                       "longitude":  75.66428,
+                       "name":  "Buthariya",
+                       "id":  "7001589",
+                       "type":  "PPL",
+                       "latitude":  26.89947
+                   },
+                   {
+                       "longitude":  75.65716,
+                       "name":  "Maharajpur",
+                       "id":  "7001591",
+                       "type":  "PPL",
+                       "latitude":  26.88716
+                   },
+                   {
+                       "longitude":  75.64682,
+                       "name":  "Jaichandpura",
+                       "id":  "7001593",
+                       "type":  "PPL",
+                       "latitude":  26.88244
+                   },
+                   {
+                       "longitude":  75.64371,
+                       "name":  "Nadawali Dhani",
+                       "id":  "7001595",
+                       "type":  "PPL",
+                       "latitude":  26.88766
+                   },
+                   {
+                       "longitude":  75.63124,
+                       "name":  "Nimnara",
+                       "id":  "7001597",
+                       "type":  "PPL",
+                       "latitude":  26.89931
+                   },
+                   {
+                       "longitude":  75.61928,
+                       "name":  "Mundia",
+                       "id":  "7001599",
+                       "type":  "PPL",
+                       "latitude":  26.90021
+                   },
+                   {
+                       "longitude":  75.61879,
+                       "name":  "Rampura",
+                       "id":  "7001601",
+                       "type":  "PPL",
+                       "latitude":  26.8975
+                   },
+                   {
+                       "longitude":  75.61722,
+                       "name":  "Natlatpura",
+                       "id":  "7001603",
+                       "type":  "PPL",
+                       "latitude":  26.88645
+                   },
+                   {
+                       "longitude":  75.58294,
+                       "name":  "Himatpura",
+                       "id":  "7001605",
+                       "type":  "PPL",
+                       "latitude":  26.88641
+                   },
+                   {
+                       "longitude":  75.5605,
+                       "name":  "Barh",
+                       "id":  "7001609",
+                       "type":  "PPL",
+                       "latitude":  26.88262
+                   },
+                   {
+                       "longitude":  75.56811,
+                       "name":  "Fatehpura",
+                       "id":  "7001611",
+                       "type":  "PPL",
+                       "latitude":  26.87796
+                   },
+                   {
+                       "longitude":  75.60582,
+                       "name":  "Kakroda",
+                       "id":  "7001613",
+                       "type":  "PPL",
+                       "latitude":  26.88243
+                   },
+                   {
+                       "longitude":  75.60105,
+                       "name":  "Jaisinghpura",
+                       "id":  "7001617",
+                       "type":  "PPL",
+                       "latitude":  26.87821
+                   },
+                   {
+                       "longitude":  75.61477,
+                       "name":  "Naiwala",
+                       "id":  "7001619",
+                       "type":  "PPL",
+                       "latitude":  26.86995
+                   },
+                   {
+                       "longitude":  75.62519,
+                       "name":  "Bichpari",
+                       "id":  "7001621",
+                       "type":  "PPL",
+                       "latitude":  26.87908
+                   },
+                   {
+                       "longitude":  75.66212,
+                       "name":  "Mukandpura",
+                       "id":  "7001623",
+                       "type":  "PPL",
+                       "latitude":  26.87831
+                   },
+                   {
+                       "longitude":  75.67772,
+                       "name":  "Harsampura",
+                       "id":  "7001625",
+                       "type":  "PPL",
+                       "latitude":  26.87123
+                   },
+                   {
+                       "longitude":  75.7004,
+                       "name":  "Bando ki Dhani",
+                       "id":  "7001627",
+                       "type":  "PPL",
+                       "latitude":  26.88222
+                   },
+                   {
+                       "longitude":  75.69365,
+                       "name":  "Bhakhrota Kalan Baori",
+                       "id":  "7001629",
+                       "type":  "PPL",
+                       "latitude":  26.875
+                   },
+                   {
+                       "longitude":  75.70613,
+                       "name":  "Kesupura",
+                       "id":  "7001631",
+                       "type":  "PPL",
+                       "latitude":  26.87517
+                   },
+                   {
+                       "longitude":  75.71384,
+                       "name":  "Kar ki Dhani",
+                       "id":  "7001633",
+                       "type":  "PPL",
+                       "latitude":  26.87972
+                   },
+                   {
+                       "longitude":  75.72365,
+                       "name":  "Gadhsinghpura",
+                       "id":  "7001635",
+                       "type":  "PPL",
+                       "latitude":  26.87636
+                   },
+                   {
+                       "longitude":  75.74017,
+                       "name":  "Badrawas",
+                       "id":  "7001637",
+                       "type":  "PPL",
+                       "latitude":  26.87837
+                   },
+                   {
+                       "longitude":  75.74575,
+                       "name":  "Manias",
+                       "id":  "7001639",
+                       "type":  "PPL",
+                       "latitude":  26.8696
+                   },
+                   {
+                       "longitude":  75.73181,
+                       "name":  "Ganiatpura",
+                       "id":  "7001641",
+                       "type":  "PPL",
+                       "latitude":  26.85169
+                   },
+                   {
+                       "longitude":  75.73532,
+                       "name":  "Mangiawas",
+                       "id":  "7001643",
+                       "type":  "PPL",
+                       "latitude":  26.8602
+                   },
+                   {
+                       "longitude":  75.72707,
+                       "name":  "Asarpura",
+                       "id":  "7001645",
+                       "type":  "PPL",
+                       "latitude":  26.86516
+                   },
+                   {
+                       "longitude":  75.72132,
+                       "name":  "Shringarpura",
+                       "id":  "7001647",
+                       "type":  "PPL",
+                       "latitude":  26.85328
+                   },
+                   {
+                       "longitude":  75.70426,
+                       "name":  "Shrirampura",
+                       "id":  "7001649",
+                       "type":  "PPL",
+                       "latitude":  26.85168
+                   },
+                   {
+                       "longitude":  75.65998,
+                       "name":  "Narsinghpura",
+                       "id":  "7001651",
+                       "type":  "PPL",
+                       "latitude":  26.85782
+                   },
+                   {
+                       "longitude":  75.65103,
+                       "name":  "Ramchandpura",
+                       "id":  "7001653",
+                       "type":  "PPL",
+                       "latitude":  26.85307
+                   },
+                   {
+                       "longitude":  75.62586,
+                       "name":  "Fagoriawala",
+                       "id":  "7001655",
+                       "type":  "PPL",
+                       "latitude":  26.85628
+                   },
+                   {
+                       "longitude":  75.59189,
+                       "name":  "Sangria",
+                       "id":  "7001657",
+                       "type":  "PPL",
+                       "latitude":  26.85985
+                   },
+                   {
+                       "longitude":  75.57538,
+                       "name":  "Dahmi Khurd",
+                       "id":  "7001665",
+                       "type":  "PPL",
+                       "latitude":  26.82853
+                   },
+                   {
+                       "longitude":  75.61061,
+                       "name":  "Balmukanpura",
+                       "id":  "7001667",
+                       "type":  "PPL",
+                       "latitude":  26.848
+                   },
+                   {
+                       "longitude":  75.61977,
+                       "name":  "Tikri",
+                       "id":  "7001669",
+                       "type":  "PPL",
+                       "latitude":  26.84821
+                   },
+                   {
+                       "longitude":  75.63422,
+                       "name":  "Sarangpura",
+                       "id":  "7001671",
+                       "type":  "PPL",
+                       "latitude":  26.84374
+                   },
+                   {
+                       "longitude":  75.64447,
+                       "name":  "Sarangpura ki Dhani",
+                       "id":  "7001673",
+                       "type":  "PPL",
+                       "latitude":  26.84143
+                   },
+                   {
+                       "longitude":  75.65795,
+                       "name":  "Lalya ka Bas",
+                       "id":  "7001675",
+                       "type":  "PPL",
+                       "latitude":  26.83308
+                   },
+                   {
+                       "longitude":  75.66935,
+                       "name":  "Mahapura",
+                       "id":  "7001677",
+                       "type":  "PPL",
+                       "latitude":  26.84711
+                   },
+                   {
+                       "longitude":  75.69623,
+                       "name":  "Nausinghpura",
+                       "id":  "7001679",
+                       "type":  "PPL",
+                       "latitude":  26.84073
+                   },
+                   {
+                       "longitude":  75.71819,
+                       "name":  "Narotampura",
+                       "id":  "7001681",
+                       "type":  "PPL",
+                       "latitude":  26.83258
+                   },
+                   {
+                       "longitude":  75.70396,
+                       "name":  "Harbanspura",
+                       "id":  "7001683",
+                       "type":  "PPL",
+                       "latitude":  26.83628
+                   },
+                   {
+                       "longitude":  75.72276,
+                       "name":  "Rampura",
+                       "id":  "7001685",
+                       "type":  "PPL",
+                       "latitude":  26.83961
+                   },
+                   {
+                       "longitude":  75.74847,
+                       "name":  "Goliawas",
+                       "id":  "7001687",
+                       "type":  "PPL",
+                       "latitude":  26.85158
+                   },
+                   {
+                       "longitude":  75.74302,
+                       "name":  "Doulai",
+                       "id":  "7001689",
+                       "type":  "PPL",
+                       "latitude":  26.83609
+                   },
+                   {
+                       "longitude":  75.73789,
+                       "name":  "Mohanpura",
+                       "id":  "7001691",
+                       "type":  "PPL",
+                       "latitude":  26.82146
+                   },
+                   {
+                       "longitude":  75.70217,
+                       "name":  "Pipla",
+                       "id":  "7001693",
+                       "type":  "PPL",
+                       "latitude":  26.81779
+                   },
+                   {
+                       "longitude":  75.67065,
+                       "name":  "Khatwara",
+                       "id":  "7001695",
+                       "type":  "PPL",
+                       "latitude":  26.8209
+                   },
+                   {
+                       "longitude":  75.65019,
+                       "name":  "Jhai",
+                       "id":  "7001697",
+                       "type":  "PPL",
+                       "latitude":  26.82234
+                   },
+                   {
+                       "longitude":  75.63596,
+                       "name":  "Bamoria",
+                       "id":  "7001699",
+                       "type":  "PPL",
+                       "latitude":  26.82422
+                   },
+                   {
+                       "longitude":  75.61501,
+                       "name":  "Lohria Bagru",
+                       "id":  "7001701",
+                       "type":  "PPL",
+                       "latitude":  26.82576
+                   },
+                   {
+                       "longitude":  75.6028,
+                       "name":  "Tilas",
+                       "id":  "7001703",
+                       "type":  "PPL",
+                       "latitude":  26.82582
+                   },
+                   {
+                       "longitude":  75.59091,
+                       "name":  "Dholai",
+                       "id":  "7001705",
+                       "type":  "PPL",
+                       "latitude":  26.82751
+                   },
+                   {
+                       "longitude":  75.58332,
+                       "name":  "Hardhyanpura",
+                       "id":  "7001707",
+                       "type":  "PPL",
+                       "latitude":  26.82721
+                   },
+                   {
+                       "longitude":  75.57258,
+                       "name":  "Chirota",
+                       "id":  "7001735",
+                       "type":  "PPL",
+                       "latitude":  26.79823
+                   },
+                   {
+                       "longitude":  75.59572,
+                       "name":  "Palri",
+                       "id":  "7001739",
+                       "type":  "PPL",
+                       "latitude":  26.79799
+                   },
+                   {
+                       "longitude":  75.60905,
+                       "name":  "Dadia",
+                       "id":  "7001741",
+                       "type":  "PPL",
+                       "latitude":  26.79782
+                   },
+                   {
+                       "longitude":  75.72171,
+                       "name":  "Mandau",
+                       "id":  "7001745",
+                       "type":  "PPL",
+                       "latitude":  26.81539
+                   },
+                   {
+                       "longitude":  75.7265,
+                       "name":  "Jagatsiromanipura",
+                       "id":  "7001749",
+                       "type":  "PPL",
+                       "latitude":  26.81491
+                   },
+                   {
+                       "longitude":  75.7486,
+                       "name":  "Sukhia",
+                       "id":  "7001751",
+                       "type":  "PPL",
+                       "latitude":  26.81434
+                   },
+                   {
+                       "longitude":  75.74675,
+                       "name":  "Kasiawala",
+                       "id":  "7001753",
+                       "type":  "PPL",
+                       "latitude":  26.78945
+                   },
+                   {
+                       "longitude":  75.67864,
+                       "name":  "Niota",
+                       "id":  "7001755",
+                       "type":  "PPL",
+                       "latitude":  26.79724
+                   },
+                   {
+                       "longitude":  75.67481,
+                       "name":  "Girdharipura",
+                       "id":  "7001757",
+                       "type":  "PPL",
+                       "latitude":  26.78668
+                   },
+                   {
+                       "longitude":  75.58617,
+                       "name":  "Sampura",
+                       "id":  "7001759",
+                       "type":  "PPL",
+                       "latitude":  26.78492
+                   },
+                   {
+                       "longitude":  75.55821,
+                       "name":  "Lokhanda",
+                       "id":  "7001761",
+                       "type":  "PPL",
+                       "latitude":  26.79839
+                   },
+                   {
+                       "longitude":  75.55621,
+                       "name":  "Noria",
+                       "id":  "7001764",
+                       "type":  "PPL",
+                       "latitude":  26.7675
+                   },
+                   {
+                       "longitude":  75.56913,
+                       "name":  "Bhankrota Khurd",
+                       "id":  "7001765",
+                       "type":  "PPL",
+                       "latitude":  26.76544
+                   },
+                   {
+                       "longitude":  75.59684,
+                       "name":  "Jaijaspura",
+                       "id":  "7001766",
+                       "type":  "PPL",
+                       "latitude":  26.77401
+                   },
+                   {
+                       "longitude":  75.60503,
+                       "name":  "Sorathpura",
+                       "id":  "7001767",
+                       "type":  "PPL",
+                       "latitude":  26.77496
+                   },
+                   {
+                       "longitude":  75.62671,
+                       "name":  "Ganathpura",
+                       "id":  "7001768",
+                       "type":  "PPL",
+                       "latitude":  26.77713
+                   },
+                   {
+                       "longitude":  75.65104,
+                       "name":  "Pempura",
+                       "id":  "7001769",
+                       "type":  "PPL",
+                       "latitude":  26.77471
+                   },
+                   {
+                       "longitude":  75.66581,
+                       "name":  "Sawai Jaisinghpura",
+                       "id":  "7001770",
+                       "type":  "PPL",
+                       "latitude":  26.77374
+                   },
+                   {
+                       "longitude":  75.67574,
+                       "name":  "Ramjipura",
+                       "id":  "7001771",
+                       "type":  "PPL",
+                       "latitude":  26.77549
+                   },
+                   {
+                       "longitude":  75.69329,
+                       "name":  "Harsampura",
+                       "id":  "7001772",
+                       "type":  "PPL",
+                       "latitude":  26.77836
+                   },
+                   {
+                       "longitude":  75.68936,
+                       "name":  "Kishanpura",
+                       "id":  "7001773",
+                       "type":  "PPL",
+                       "latitude":  26.76728
+                   },
+                   {
+                       "longitude":  75.70695,
+                       "name":  "Kapuralo",
+                       "id":  "7001774",
+                       "type":  "PPL",
+                       "latitude":  26.76731
+                   },
+                   {
+                       "longitude":  75.72177,
+                       "name":  "Baipura",
+                       "id":  "7001775",
+                       "type":  "PPL",
+                       "latitude":  26.77063
+                   },
+                   {
+                       "longitude":  75.73888,
+                       "name":  "Mohana ki Dhani",
+                       "id":  "7001776",
+                       "type":  "PPL",
+                       "latitude":  26.77086
+                   },
+                   {
+                       "longitude":  75.73573,
+                       "name":  "Achrala",
+                       "id":  "7001777",
+                       "type":  "PPL",
+                       "latitude":  26.76383
+                   },
+                   {
+                       "longitude":  75.73479,
+                       "name":  "Balawala",
+                       "id":  "7001779",
+                       "type":  "PPL",
+                       "latitude":  26.75074
+                   },
+                   {
+                       "longitude":  75.72537,
+                       "name":  "Tejala",
+                       "id":  "7001780",
+                       "type":  "PPL",
+                       "latitude":  26.75733
+                   },
+                   {
+                       "longitude":  75.6723,
+                       "name":  "Sherwali",
+                       "id":  "7001781",
+                       "type":  "PPL",
+                       "latitude":  26.75301
+                   },
+                   {
+                       "longitude":  75.66557,
+                       "name":  "Chhatarpura",
+                       "id":  "7001782",
+                       "type":  "PPL",
+                       "latitude":  26.76171
+                   },
+                   {
+                       "longitude":  75.64127,
+                       "name":  "Daulatpura",
+                       "id":  "7001783",
+                       "type":  "PPL",
+                       "latitude":  26.76578
+                   },
+                   {
+                       "longitude":  75.62759,
+                       "name":  "Sirani",
+                       "id":  "7001784",
+                       "type":  "PPL",
+                       "latitude":  26.76174
+                   },
+                   {
+                       "longitude":  75.61014,
+                       "name":  "Ajrajpura ki Dhani",
+                       "id":  "7001785",
+                       "type":  "PPL",
+                       "latitude":  26.75829
+                   },
+                   {
+                       "longitude":  75.60125,
+                       "name":  "Ajrajpura",
+                       "id":  "7001786",
+                       "type":  "PPL",
+                       "latitude":  26.76286
+                   },
+                   {
+                       "longitude":  75.59358,
+                       "name":  "Bhattawala",
+                       "id":  "7001787",
+                       "type":  "PPL",
+                       "latitude":  26.75981
+                   },
+                   {
+                       "longitude":  75.59578,
+                       "name":  "Chokla",
+                       "id":  "7001788",
+                       "type":  "PPL",
+                       "latitude":  26.75388
+                   },
+                   {
+                       "longitude":  75.58128,
+                       "name":  "Lakas",
+                       "id":  "7001789",
+                       "type":  "PPL",
+                       "latitude":  26.76307
+                   },
+                   {
+                       "longitude":  75.57893,
+                       "name":  "Rahmatpura",
+                       "id":  "7001790",
+                       "type":  "PPL",
+                       "latitude":  26.75499
+                   },
+                   {
+                       "longitude":  75.78704,
+                       "name":  "Bani Park",
+                       "id":  "7283701",
+                       "type":  "PPL",
+                       "latitude":  26.92577
+                   },
+                   {
+                       "longitude":  75.74412,
+                       "name":  "Vaishali Nagar",
+                       "id":  "7302171",
+                       "type":  "PPL",
+                       "latitude":  26.91258
+                   },
+                   {
+                       "longitude":  75.75743,
+                       "name":  "Prem Pura Village",
+                       "id":  "7302698",
+                       "type":  "PPL",
+                       "latitude":  26.91457
+                   },
+                   {
+                       "longitude":  75.82558,
+                       "name":  "Jagatpura",
+                       "id":  "8030622",
+                       "type":  "PPL",
+                       "latitude":  26.83775
+                   },
+                   {
+                       "longitude":  75.80832,
+                       "name":  "Rambagh",
+                       "id":  "8199371",
+                       "type":  "PPL",
+                       "latitude":  26.90266
+                   },
+                   {
+                       "longitude":  75.80412,
+                       "name":  "Ashok Nagar",
+                       "id":  "8199372",
+                       "type":  "PPL",
+                       "latitude":  26.91276
+                   },
+                   {
+                       "longitude":  75.76326,
+                       "name":  "Mansarovar",
+                       "id":  "8335136",
+                       "type":  "PPL",
+                       "latitude":  26.86262
+                   },
+                   {
+                       "longitude":  75.56537,
+                       "name":  "Harbanspura",
+                       "id":  "8440758",
+                       "type":  "PPL",
+                       "latitude":  26.7217
+                   },
+                   {
+                       "longitude":  75.89072,
+                       "name":  "Kukas",
+                       "id":  "9072871",
+                       "type":  "PPL",
+                       "latitude":  27.03126
+                   },
+                   {
+                       "longitude":  75.57738,
+                       "name":  "Radhapura",
+                       "id":  "10306133",
+                       "type":  "PPL",
+                       "latitude":  27.09355
+                   },
+                   {
+                       "longitude":  75.56352,
+                       "name":  "Bishanpura",
+                       "id":  "10306136",
+                       "type":  "PPL",
+                       "latitude":  27.08516
+                   },
+                   {
+                       "longitude":  75.57746,
+                       "name":  "Radhakishapura",
+                       "id":  "10306137",
+                       "type":  "PPL",
+                       "latitude":  27.07701
+                   },
+                   {
+                       "longitude":  75.55049,
+                       "name":  "Bachpari",
+                       "id":  "10306139",
+                       "type":  "PPL",
+                       "latitude":  27.06321
+                   },
+                   {
+                       "longitude":  75.56448,
+                       "name":  "Nangal",
+                       "id":  "10306140",
+                       "type":  "PPL",
+                       "latitude":  27.06222
+                   },
+                   {
+                       "longitude":  75.58789,
+                       "name":  "Sirsi",
+                       "id":  "10306144",
+                       "type":  "PPL",
+                       "latitude":  27.07569
+                   },
+                   {
+                       "longitude":  75.58216,
+                       "name":  "Boria",
+                       "id":  "10306145",
+                       "type":  "PPL",
+                       "latitude":  27.02742
+                   },
+                   {
+                       "longitude":  75.57787,
+                       "name":  "Mundeta",
+                       "id":  "10306146",
+                       "type":  "PPL",
+                       "latitude":  27.01444
+                   },
+                   {
+                       "longitude":  75.65876,
+                       "name":  "Chawand ka Mand",
+                       "id":  "10306148",
+                       "type":  "PPL",
+                       "latitude":  27.00652
+                   },
+                   {
+                       "longitude":  75.6617,
+                       "name":  "Sindolai",
+                       "id":  "10306149",
+                       "type":  "PPL",
+                       "latitude":  27.01931
+                   },
+                   {
+                       "longitude":  75.6545,
+                       "name":  "Sardarpura",
+                       "id":  "10306150",
+                       "type":  "PPL",
+                       "latitude":  27.0304
+                   },
+                   {
+                       "longitude":  75.63289,
+                       "name":  "Dangarwara",
+                       "id":  "10306151",
+                       "type":  "PPL",
+                       "latitude":  27.02549
+                   },
+                   {
+                       "longitude":  75.61188,
+                       "name":  "Maheshwas Khurd",
+                       "id":  "10306152",
+                       "type":  "PPL",
+                       "latitude":  27.02444
+                   },
+                   {
+                       "longitude":  75.61274,
+                       "name":  "Maheshwas Kalan",
+                       "id":  "10306153",
+                       "type":  "PPL",
+                       "latitude":  27.03187
+                   },
+                   {
+                       "longitude":  75.59795,
+                       "name":  "Borali",
+                       "id":  "10306154",
+                       "type":  "PPL",
+                       "latitude":  27.01157
+                   },
+                   {
+                       "longitude":  75.63035,
+                       "name":  "Olan ki Dhani",
+                       "id":  "10306155",
+                       "type":  "PPL",
+                       "latitude":  27.0453
+                   },
+                   {
+                       "longitude":  75.6415,
+                       "name":  "Jaitpura",
+                       "id":  "10306156",
+                       "type":  "PPL",
+                       "latitude":  27.05131
+                   },
+                   {
+                       "longitude":  75.64012,
+                       "name":  "Nadpura",
+                       "id":  "10306157",
+                       "type":  "PPL",
+                       "latitude":  27.05872
+                   },
+                   {
+                       "longitude":  75.64568,
+                       "name":  "Dadar",
+                       "id":  "10306158",
+                       "type":  "PPL",
+                       "latitude":  27.0725
+                   },
+                   {
+                       "longitude":  75.65931,
+                       "name":  "Ajai",
+                       "id":  "10306159",
+                       "type":  "PPL",
+                       "latitude":  27.06338
+                   },
+                   {
+                       "longitude":  75.67574,
+                       "name":  "Chatarpura",
+                       "id":  "10306160",
+                       "type":  "PPL",
+                       "latitude":  27.0561
+                   },
+                   {
+                       "longitude":  75.61665,
+                       "name":  "Lala Patel ki Dhani",
+                       "id":  "10306161",
+                       "type":  "PPL",
+                       "latitude":  27.07825
+                   },
+                   {
+                       "longitude":  75.60418,
+                       "name":  "Kannipura",
+                       "id":  "10306162",
+                       "type":  "PPL",
+                       "latitude":  27.08247
+                   },
+                   {
+                       "longitude":  75.62712,
+                       "name":  "Surdinpura",
+                       "id":  "10306163",
+                       "type":  "PPL",
+                       "latitude":  27.09099
+                   },
+                   {
+                       "longitude":  75.644,
+                       "name":  "Baori",
+                       "id":  "10306164",
+                       "type":  "PPL",
+                       "latitude":  27.09678
+                   },
+                   {
+                       "longitude":  75.60913,
+                       "name":  "Sripura",
+                       "id":  "10306169",
+                       "type":  "PPL",
+                       "latitude":  27.09531
+                   },
+                   {
+                       "longitude":  75.58774,
+                       "name":  "Barna",
+                       "id":  "10306170",
+                       "type":  "PPL",
+                       "latitude":  27.09623
+                   },
+                   {
+                       "longitude":  75.72005,
+                       "name":  "Akora",
+                       "id":  "10306224",
+                       "type":  "PPL",
+                       "latitude":  27.09858
+                   },
+                   {
+                       "longitude":  75.70494,
+                       "name":  "Bhaton ki Gali",
+                       "id":  "10306230",
+                       "type":  "PPL",
+                       "latitude":  27.093
+                   },
+                   {
+                       "longitude":  75.68685,
+                       "name":  "Dwarkapur ki Dhani",
+                       "id":  "10306231",
+                       "type":  "PPL",
+                       "latitude":  27.09179
+                   },
+                   {
+                       "longitude":  75.67403,
+                       "name":  "Mohanwari",
+                       "id":  "10306232",
+                       "type":  "PPL",
+                       "latitude":  27.08767
+                   },
+                   {
+                       "longitude":  75.71275,
+                       "name":  "Maheshpura",
+                       "id":  "10306233",
+                       "type":  "PPL",
+                       "latitude":  27.07202
+                   },
+                   {
+                       "longitude":  75.73569,
+                       "name":  "Tatiawas",
+                       "id":  "10306234",
+                       "type":  "PPL",
+                       "latitude":  27.08425
+                   },
+                   {
+                       "longitude":  75.74479,
+                       "name":  "Rajas",
+                       "id":  "10306235",
+                       "type":  "PPL",
+                       "latitude":  27.06241
+                   },
+                   {
+                       "longitude":  75.72711,
+                       "name":  "Pandon ka Nangal",
+                       "id":  "10306236",
+                       "type":  "PPL",
+                       "latitude":  27.05494
+                   },
+                   {
+                       "longitude":  75.71108,
+                       "name":  "Gondpura",
+                       "id":  "10306237",
+                       "type":  "PPL",
+                       "latitude":  27.05368
+                   },
+                   {
+                       "longitude":  75.70102,
+                       "name":  "Kanias",
+                       "id":  "10306238",
+                       "type":  "PPL",
+                       "latitude":  27.06422
+                   },
+                   {
+                       "longitude":  75.69106,
+                       "name":  "Datawata",
+                       "id":  "10306239",
+                       "type":  "PPL",
+                       "latitude":  27.05836
+                   },
+                   {
+                       "longitude":  75.73786,
+                       "name":  "Ishwarsinghpura",
+                       "id":  "10306240",
+                       "type":  "PPL",
+                       "latitude":  27.04811
+                   },
+                   {
+                       "longitude":  75.74421,
+                       "name":  "Ban ki Dhani",
+                       "id":  "10306241",
+                       "type":  "PPL",
+                       "latitude":  27.04284
+                   },
+                   {
+                       "longitude":  75.72307,
+                       "name":  "Dholpura",
+                       "id":  "10306242",
+                       "type":  "PPL",
+                       "latitude":  27.04018
+                   },
+                   {
+                       "longitude":  75.67921,
+                       "name":  "Dalpura",
+                       "id":  "10306243",
+                       "type":  "PPL",
+                       "latitude":  27.03697
+                   },
+                   {
+                       "longitude":  75.68887,
+                       "name":  "Subrampura",
+                       "id":  "10306244",
+                       "type":  "PPL",
+                       "latitude":  27.02074
+                   },
+                   {
+                       "longitude":  75.7045,
+                       "name":  "Khora",
+                       "id":  "10306245",
+                       "type":  "PPL",
+                       "latitude":  27.01577
+                   },
+                   {
+                       "longitude":  75.72619,
+                       "name":  "Benar",
+                       "id":  "10306246",
+                       "type":  "PPL",
+                       "latitude":  27.00983
+                   },
+                   {
+                       "longitude":  75.70889,
+                       "name":  "Sarna",
+                       "id":  "10306247",
+                       "type":  "PPL",
+                       "latitude":  27.01048
+                   },
+                   {
+                       "longitude":  75.69831,
+                       "name":  "Baori",
+                       "id":  "10306248",
+                       "type":  "PPL",
+                       "latitude":  27.00473
+                   },
+                   {
+                       "longitude":  75.68353,
+                       "name":  "Haldpura",
+                       "id":  "10306249",
+                       "type":  "PPL",
+                       "latitude":  27.02111
+                   },
+                   {
+                       "longitude":  75.67186,
+                       "name":  "Kishanpura",
+                       "id":  "10306250",
+                       "type":  "PPL",
+                       "latitude":  27.01973
+                   },
+                   {
+                       "longitude":  75.75732,
+                       "name":  "Mathro",
+                       "id":  "10735172",
+                       "type":  "PPL",
+                       "latitude":  26.99497
+                   },
+                   {
+                       "longitude":  75.66913,
+                       "name":  "Khanra",
+                       "id":  "10735173",
+                       "type":  "PPL",
+                       "latitude":  26.98706
+                   },
+                   {
+                       "longitude":  75.73036,
+                       "name":  "Anathpura",
+                       "id":  "10735174",
+                       "type":  "PPL",
+                       "latitude":  26.95643
+                   },
+                   {
+                       "longitude":  75.66753,
+                       "name":  "Hathod ki Dhani",
+                       "id":  "10735175",
+                       "type":  "PPL",
+                       "latitude":  26.95428
+                   },
+                   {
+                       "longitude":  75.58507,
+                       "name":  "Luniawas",
+                       "id":  "10735176",
+                       "type":  "PPL",
+                       "latitude":  26.95648
+                   },
+                   {
+                       "longitude":  75.64554,
+                       "name":  "Nimhara ki Dhani",
+                       "id":  "10735179",
+                       "type":  "PPL",
+                       "latitude":  26.90944
+                   },
+                   {
+                       "longitude":  75.6275,
+                       "name":  "Fagoriawala ki Dhani",
+                       "id":  "10735180",
+                       "type":  "PPL",
+                       "latitude":  26.85321
+                   },
+                   {
+                       "longitude":  75.67507,
+                       "name":  "Amarpura",
+                       "id":  "10735184",
+                       "type":  "PPL",
+                       "latitude":  26.79306
+                   },
+                   {
+                       "longitude":  75.56882,
+                       "name":  "Bagrota",
+                       "id":  "10735185",
+                       "type":  "PPL",
+                       "latitude":  26.7655
+                   },
+                   {
+                       "longitude":  75.72454,
+                       "name":  "Rupajat ki Dhani",
+                       "id":  "10735186",
+                       "type":  "PPL",
+                       "latitude":  26.82882
+                   },
+                   {
+                       "longitude":  75.81486,
+                       "name":  "Mahil Bagh",
+                       "id":  "10735187",
+                       "type":  "PPL",
+                       "latitude":  26.98179
+                   },
+                   {
+                       "longitude":  75.87647,
+                       "name":  "Bandh",
+                       "id":  "10735191",
+                       "type":  "PPL",
+                       "latitude":  26.99515
+                   },
+                   {
+                       "longitude":  75.92473,
+                       "name":  "Saipura",
+                       "id":  "10735192",
+                       "type":  "PPL",
+                       "latitude":  26.98345
+                   },
+                   {
+                       "longitude":  75.94065,
+                       "name":  "Chainpura",
+                       "id":  "10735193",
+                       "type":  "PPL",
+                       "latitude":  26.99062
+                   },
+                   {
+                       "longitude":  75.92552,
+                       "name":  "Bhatwaro",
+                       "id":  "10735194",
+                       "type":  "PPL",
+                       "latitude":  26.97283
+                   },
+                   {
+                       "longitude":  75.94405,
+                       "name":  "Palara",
+                       "id":  "10735195",
+                       "type":  "PPL",
+                       "latitude":  26.9756
+                   },
+                   {
+                       "longitude":  75.93368,
+                       "name":  "Langriawas",
+                       "id":  "10735200",
+                       "type":  "PPL",
+                       "latitude":  26.96286
+                   },
+                   {
+                       "longitude":  75.92061,
+                       "name":  "Guwardi",
+                       "id":  "10735201",
+                       "type":  "PPL",
+                       "latitude":  26.95949
+                   },
+                   {
+                       "longitude":  75.92705,
+                       "name":  "Mathradaspura",
+                       "id":  "10735202",
+                       "type":  "PPL",
+                       "latitude":  26.95782
+                   },
+                   {
+                       "longitude":  75.9216,
+                       "name":  "Tateri",
+                       "id":  "10735203",
+                       "type":  "PPL",
+                       "latitude":  26.964
+                   },
+                   {
+                       "longitude":  75.90812,
+                       "name":  "Chawan ka Mand",
+                       "id":  "10735204",
+                       "type":  "PPL",
+                       "latitude":  26.96664
+                   },
+                   {
+                       "longitude":  75.88363,
+                       "name":  "Lalwas",
+                       "id":  "10735205",
+                       "type":  "PPL",
+                       "latitude":  26.96425
+                   },
+                   {
+                       "longitude":  75.80416,
+                       "name":  "Kisan Bagh",
+                       "id":  "10735207",
+                       "type":  "PPL",
+                       "latitude":  26.96156
+                   },
+                   {
+                       "longitude":  75.76318,
+                       "name":  "Murlipura",
+                       "id":  "10735208",
+                       "type":  "PPL",
+                       "latitude":  26.96605
+                   },
+                   {
+                       "longitude":  75.76951,
+                       "name":  "Khera",
+                       "id":  "10735209",
+                       "type":  "PPL",
+                       "latitude":  26.97035
+                   },
+                   {
+                       "longitude":  75.75895,
+                       "name":  "Jhotwara",
+                       "id":  "10735211",
+                       "type":  "PPL",
+                       "latitude":  26.9454
+                   },
+                   {
+                       "longitude":  75.87934,
+                       "name":  "Khor",
+                       "id":  "10735213",
+                       "type":  "PPL",
+                       "latitude":  26.94916
+                   },
+                   {
+                       "longitude":  75.94921,
+                       "name":  "Danoda Chaur",
+                       "id":  "10735218",
+                       "type":  "PPL",
+                       "latitude":  26.93198
+                   },
+                   {
+                       "longitude":  75.9293,
+                       "name":  "Mukandpura",
+                       "id":  "10735219",
+                       "type":  "PPL",
+                       "latitude":  26.92485
+                   },
+                   {
+                       "longitude":  75.91705,
+                       "name":  "Rupala",
+                       "id":  "10735220",
+                       "type":  "PPL",
+                       "latitude":  26.93436
+                   },
+                   {
+                       "longitude":  75.76655,
+                       "name":  "Baragaon",
+                       "id":  "10735226",
+                       "type":  "PPL",
+                       "latitude":  26.9007
+                   },
+                   {
+                       "longitude":  75.77401,
+                       "name":  "Sodaula",
+                       "id":  "10735227",
+                       "type":  "PPL",
+                       "latitude":  26.89823
+                   },
+                   {
+                       "longitude":  75.83949,
+                       "name":  "Adarshnagar",
+                       "id":  "10735229",
+                       "type":  "PPL",
+                       "latitude":  26.8997
+                   },
+                   {
+                       "longitude":  75.85814,
+                       "name":  "Galta",
+                       "id":  "10735230",
+                       "type":  "PPL",
+                       "latitude":  26.91732
+                   },
+                   {
+                       "longitude":  75.88791,
+                       "name":  "Ballupura",
+                       "id":  "10735232",
+                       "type":  "PPL",
+                       "latitude":  26.91561
+                   },
+                   {
+                       "longitude":  75.89812,
+                       "name":  "Jamroli",
+                       "id":  "10735233",
+                       "type":  "PPL",
+                       "latitude":  26.89867
+                   },
+                   {
+                       "longitude":  75.9108,
+                       "name":  "Samer",
+                       "id":  "10735234",
+                       "type":  "PPL",
+                       "latitude":  26.90939
+                   },
+                   {
+                       "longitude":  75.92732,
+                       "name":  "Malpura",
+                       "id":  "10735235",
+                       "type":  "PPL",
+                       "latitude":  26.9087
+                   },
+                   {
+                       "longitude":  75.93968,
+                       "name":  "Ratanpura ki Dhani",
+                       "id":  "10735236",
+                       "type":  "PPL",
+                       "latitude":  26.91101
+                   },
+                   {
+                       "longitude":  75.94941,
+                       "name":  "Balapura",
+                       "id":  "10735238",
+                       "type":  "PPL",
+                       "latitude":  26.902
+                   },
+                   {
+                       "longitude":  75.94477,
+                       "name":  "Balapura ki Dhani",
+                       "id":  "10735240",
+                       "type":  "PPL",
+                       "latitude":  26.89747
+                   },
+                   {
+                       "longitude":  75.93239,
+                       "name":  "Bagrana",
+                       "id":  "10735248",
+                       "type":  "PPL",
+                       "latitude":  26.88474
+                   },
+                   {
+                       "longitude":  75.92087,
+                       "name":  "Bijaipura",
+                       "id":  "10735249",
+                       "type":  "PPL",
+                       "latitude":  26.89632
+                   },
+                   {
+                       "longitude":  75.9001,
+                       "name":  "Baori",
+                       "id":  "10735250",
+                       "type":  "PPL",
+                       "latitude":  26.88464
+                   },
+                   {
+                       "longitude":  75.89806,
+                       "name":  "Palri",
+                       "id":  "10735251",
+                       "type":  "PPL",
+                       "latitude":  26.8829
+                   },
+                   {
+                       "longitude":  75.87327,
+                       "name":  "Ghati",
+                       "id":  "10735252",
+                       "type":  "PPL",
+                       "latitude":  26.88264
+                   },
+                   {
+                       "longitude":  75.8062,
+                       "name":  "Gandhinagar",
+                       "id":  "10735253",
+                       "type":  "PPL",
+                       "latitude":  26.8812
+                   },
+                   {
+                       "longitude":  75.78376,
+                       "name":  "Katarpura",
+                       "id":  "10735255",
+                       "type":  "PPL",
+                       "latitude":  26.89291
+                   },
+                   {
+                       "longitude":  75.75268,
+                       "name":  "Sukalpura",
+                       "id":  "10735256",
+                       "type":  "PPL",
+                       "latitude":  26.86979
+                   },
+                   {
+                       "longitude":  75.78195,
+                       "name":  "Gopalpura",
+                       "id":  "10735257",
+                       "type":  "PPL",
+                       "latitude":  26.86785
+                   },
+                   {
+                       "longitude":  75.85611,
+                       "name":  "Kho Nagoran",
+                       "id":  "10735258",
+                       "type":  "PPL",
+                       "latitude":  26.86585
+                   },
+                   {
+                       "longitude":  75.89301,
+                       "name":  "Luniawas",
+                       "id":  "10735259",
+                       "type":  "PPL",
+                       "latitude":  26.8709
+                   },
+                   {
+                       "longitude":  75.88868,
+                       "name":  "Kho ki Dhani",
+                       "id":  "10735260",
+                       "type":  "PPL",
+                       "latitude":  26.86525
+                   },
+                   {
+                       "longitude":  75.89649,
+                       "name":  "Hirapura",
+                       "id":  "10735261",
+                       "type":  "PPL",
+                       "latitude":  26.86633
+                   },
+                   {
+                       "longitude":  75.90908,
+                       "name":  "Khori",
+                       "id":  "10735262",
+                       "type":  "PPL",
+                       "latitude":  26.85896
+                   },
+                   {
+                       "longitude":  75.93436,
+                       "name":  "Loghesara",
+                       "id":  "10735263",
+                       "type":  "PPL",
+                       "latitude":  26.86183
+                   },
+                   {
+                       "longitude":  75.94954,
+                       "name":  "Ramsinghpura",
+                       "id":  "10735274",
+                       "type":  "PPL",
+                       "latitude":  26.8432
+                   },
+                   {
+                       "longitude":  75.93533,
+                       "name":  "Hingona",
+                       "id":  "10735275",
+                       "type":  "PPL",
+                       "latitude":  26.84431
+                   },
+                   {
+                       "longitude":  75.92992,
+                       "name":  "Batesari",
+                       "id":  "10735276",
+                       "type":  "PPL",
+                       "latitude":  26.83834
+                   },
+                   {
+                       "longitude":  75.90679,
+                       "name":  "Ropara",
+                       "id":  "10735277",
+                       "type":  "PPL",
+                       "latitude":  26.85341
+                   },
+                   {
+                       "longitude":  75.89055,
+                       "name":  "Bandhia",
+                       "id":  "10735278",
+                       "type":  "PPL",
+                       "latitude":  26.85201
+                   },
+                   {
+                       "longitude":  75.87821,
+                       "name":  "Khatipura",
+                       "id":  "10735279",
+                       "type":  "PPL",
+                       "latitude":  26.84274
+                   },
+                   {
+                       "longitude":  75.85717,
+                       "name":  "Kho Rebarian",
+                       "id":  "10735281",
+                       "type":  "PPL",
+                       "latitude":  26.85627
+                   },
+                   {
+                       "longitude":  75.82622,
+                       "name":  "Bindaekia",
+                       "id":  "10735284",
+                       "type":  "PPL",
+                       "latitude":  26.84491
+                   },
+                   {
+                       "longitude":  75.82019,
+                       "name":  "Jhalana",
+                       "id":  "10735285",
+                       "type":  "PPL",
+                       "latitude":  26.8566
+                   },
+                   {
+                       "longitude":  75.79242,
+                       "name":  "Durgapura",
+                       "id":  "10735286",
+                       "type":  "PPL",
+                       "latitude":  26.84682
+                   },
+                   {
+                       "longitude":  75.80669,
+                       "name":  "Ramjipura",
+                       "id":  "10735287",
+                       "type":  "PPL",
+                       "latitude":  26.84301
+                   },
+                   {
+                       "longitude":  75.80173,
+                       "name":  "Chainpura",
+                       "id":  "10735288",
+                       "type":  "PPL",
+                       "latitude":  26.83632
+                   },
+                   {
+                       "longitude":  75.81536,
+                       "name":  "Getor",
+                       "id":  "10735289",
+                       "type":  "PPL",
+                       "latitude":  26.83443
+                   },
+                   {
+                       "longitude":  75.82591,
+                       "name":  "Manoharpura",
+                       "id":  "10735292",
+                       "type":  "PPL",
+                       "latitude":  26.82896
+                   },
+                   {
+                       "longitude":  75.8419,
+                       "name":  "Tilawala",
+                       "id":  "10735293",
+                       "type":  "PPL",
+                       "latitude":  26.82314
+                   },
+                   {
+                       "longitude":  75.85514,
+                       "name":  "Badh Karolan",
+                       "id":  "10735294",
+                       "type":  "PPL",
+                       "latitude":  26.83051
+                   },
+                   {
+                       "longitude":  75.85785,
+                       "name":  "Mahal",
+                       "id":  "10735295",
+                       "type":  "PPL",
+                       "latitude":  26.81249
+                   },
+                   {
+                       "longitude":  75.86741,
+                       "name":  "Ramnagar",
+                       "id":  "10735296",
+                       "type":  "PPL",
+                       "latitude":  26.82086
+                   },
+                   {
+                       "longitude":  75.88117,
+                       "name":  "Mendla",
+                       "id":  "10735297",
+                       "type":  "PPL",
+                       "latitude":  26.81774
+                   },
+                   {
+                       "longitude":  75.87701,
+                       "name":  "Chainpura",
+                       "id":  "10735298",
+                       "type":  "PPL",
+                       "latitude":  26.81147
+                   },
+                   {
+                       "longitude":  75.89,
+                       "name":  "Sisawas",
+                       "id":  "10735299",
+                       "type":  "PPL",
+                       "latitude":  26.8141
+                   },
+                   {
+                       "longitude":  75.89117,
+                       "name":  "Chatarpura",
+                       "id":  "10735300",
+                       "type":  "PPL",
+                       "latitude":  26.82694
+                   },
+                   {
+                       "longitude":  75.90243,
+                       "name":  "Dantli",
+                       "id":  "10735301",
+                       "type":  "PPL",
+                       "latitude":  26.81785
+                   },
+                   {
+                       "longitude":  75.92819,
+                       "name":  "Burthal",
+                       "id":  "10735302",
+                       "type":  "PPL",
+                       "latitude":  26.82412
+                   },
+                   {
+                       "longitude":  75.92983,
+                       "name":  "Kanarwas",
+                       "id":  "10735303",
+                       "type":  "PPL",
+                       "latitude":  26.81746
+                   },
+                   {
+                       "longitude":  75.94811,
+                       "name":  "Sandoli",
+                       "id":  "10735309",
+                       "type":  "PPL",
+                       "latitude":  26.79934
+                   },
+                   {
+                       "longitude":  75.94872,
+                       "name":  "Sakh",
+                       "id":  "10735311",
+                       "type":  "PPL",
+                       "latitude":  26.78472
+                   },
+                   {
+                       "longitude":  75.93452,
+                       "name":  "Balauwala",
+                       "id":  "10735312",
+                       "type":  "PPL",
+                       "latitude":  26.78293
+                   },
+                   {
+                       "longitude":  75.91227,
+                       "name":  "Goner",
+                       "id":  "10735313",
+                       "type":  "PPL",
+                       "latitude":  26.77951
+                   },
+                   {
+                       "longitude":  75.886,
+                       "name":  "Murlipura",
+                       "id":  "10735314",
+                       "type":  "PPL",
+                       "latitude":  26.79994
+                   },
+                   {
+                       "longitude":  75.87872,
+                       "name":  "Rigsha",
+                       "id":  "10735315",
+                       "type":  "PPL",
+                       "latitude":  26.80303
+                   },
+                   {
+                       "longitude":  75.88458,
+                       "name":  "Dhilwan",
+                       "id":  "10735316",
+                       "type":  "PPL",
+                       "latitude":  26.78937
+                   },
+                   {
+                       "longitude":  75.88019,
+                       "name":  "Jaisinghpura",
+                       "id":  "10735318",
+                       "type":  "PPL",
+                       "latitude":  26.7905
+                   },
+                   {
+                       "longitude":  75.86673,
+                       "name":  "Srisinghpura",
+                       "id":  "10735319",
+                       "type":  "PPL",
+                       "latitude":  26.7969
+                   },
+                   {
+                       "longitude":  75.86821,
+                       "name":  "Jirota",
+                       "id":  "10735320",
+                       "type":  "PPL",
+                       "latitude":  26.78845
+                   },
+                   {
+                       "longitude":  75.85373,
+                       "name":  "Ramchandpura",
+                       "id":  "10735321",
+                       "type":  "PPL",
+                       "latitude":  26.78272
+                   },
+                   {
+                       "longitude":  75.84817,
+                       "name":  "Kausar",
+                       "id":  "10735322",
+                       "type":  "PPL",
+                       "latitude":  26.78324
+                   },
+                   {
+                       "longitude":  75.84343,
+                       "name":  "Chitrala",
+                       "id":  "10735323",
+                       "type":  "PPL",
+                       "latitude":  26.78106
+                   },
+                   {
+                       "longitude":  75.83811,
+                       "name":  "Dalawas ki Dhani",
+                       "id":  "10735324",
+                       "type":  "PPL",
+                       "latitude":  26.78832
+                   },
+                   {
+                       "longitude":  75.83351,
+                       "name":  "Ningriawala",
+                       "id":  "10735325",
+                       "type":  "PPL",
+                       "latitude":  26.80621
+                   },
+                   {
+                       "longitude":  75.83015,
+                       "name":  "Dalawas",
+                       "id":  "10735326",
+                       "type":  "PPL",
+                       "latitude":  26.79895
+                   },
+                   {
+                       "longitude":  75.81858,
+                       "name":  "Sonpri ki Dhani",
+                       "id":  "10735327",
+                       "type":  "PPL",
+                       "latitude":  26.80554
+                   },
+                   {
+                       "longitude":  75.82497,
+                       "name":  "Sukhpura",
+                       "id":  "10735328",
+                       "type":  "PPL",
+                       "latitude":  26.78368
+                   },
+                   {
+                       "longitude":  75.83643,
+                       "name":  "Udakian",
+                       "id":  "10735329",
+                       "type":  "PPL",
+                       "latitude":  26.78069
+                   },
+                   {
+                       "longitude":  75.80873,
+                       "name":  "Banhala",
+                       "id":  "10735330",
+                       "type":  "PPL",
+                       "latitude":  26.79881
+                   },
+                   {
+                       "longitude":  75.79673,
+                       "name":  "Jothranwala",
+                       "id":  "10735331",
+                       "type":  "PPL",
+                       "latitude":  26.78291
+                   },
+                   {
+                       "longitude":  75.76983,
+                       "name":  "Gujaron ki Talai",
+                       "id":  "10735332",
+                       "type":  "PPL",
+                       "latitude":  26.79617
+                   },
+                   {
+                       "longitude":  75.75843,
+                       "name":  "Madrampura",
+                       "id":  "10735333",
+                       "type":  "PPL",
+                       "latitude":  26.78991
+                   },
+                   {
+                       "longitude":  75.75071,
+                       "name":  "Raethal",
+                       "id":  "10735334",
+                       "type":  "PPL",
+                       "latitude":  26.7638
+                   },
+                   {
+                       "longitude":  75.76893,
+                       "name":  "Mandarialo",
+                       "id":  "10735335",
+                       "type":  "PPL",
+                       "latitude":  26.76418
+                   },
+                   {
+                       "longitude":  75.77518,
+                       "name":  "Kokawas",
+                       "id":  "10735336",
+                       "type":  "PPL",
+                       "latitude":  26.76063
+                   },
+                   {
+                       "longitude":  75.7942,
+                       "name":  "Shikarpura",
+                       "id":  "10735337",
+                       "type":  "PPL",
+                       "latitude":  26.77529
+                   },
+                   {
+                       "longitude":  75.79148,
+                       "name":  "Gawar",
+                       "id":  "10735338",
+                       "type":  "PPL",
+                       "latitude":  26.75814
+                   },
+                   {
+                       "longitude":  75.81206,
+                       "name":  "Govindpura",
+                       "id":  "10735339",
+                       "type":  "PPL",
+                       "latitude":  26.77391
+                   },
+                   {
+                       "longitude":  75.80221,
+                       "name":  "Bugsala",
+                       "id":  "10735340",
+                       "type":  "PPL",
+                       "latitude":  26.75638
+                   },
+                   {
+                       "longitude":  75.82703,
+                       "name":  "Sitapura",
+                       "id":  "10735341",
+                       "type":  "PPL",
+                       "latitude":  26.77464
+                   },
+                   {
+                       "longitude":  75.82742,
+                       "name":  "Lachhmipura",
+                       "id":  "10735342",
+                       "type":  "PPL",
+                       "latitude":  26.76803
+                   },
+                   {
+                       "longitude":  75.82856,
+                       "name":  "Nanglia",
+                       "id":  "10735343",
+                       "type":  "PPL",
+                       "latitude":  26.75698
+                   },
+                   {
+                       "longitude":  75.83843,
+                       "name":  "Bari ka Bas",
+                       "id":  "10735344",
+                       "type":  "PPL",
+                       "latitude":  26.76044
+                   },
+                   {
+                       "longitude":  75.86263,
+                       "name":  "Rampura",
+                       "id":  "10735346",
+                       "type":  "PPL",
+                       "latitude":  26.76117
+                   },
+                   {
+                       "longitude":  75.87068,
+                       "name":  "Bidhani",
+                       "id":  "10735347",
+                       "type":  "PPL",
+                       "latitude":  26.77698
+                   },
+                   {
+                       "longitude":  75.89645,
+                       "name":  "Saligrampura ki Dhani",
+                       "id":  "10735348",
+                       "type":  "PPL",
+                       "latitude":  26.77299
+                   },
+                   {
+                       "longitude":  75.89533,
+                       "name":  "Saligrampura",
+                       "id":  "10735349",
+                       "type":  "PPL",
+                       "latitude":  26.76426
+                   },
+                   {
+                       "longitude":  75.93147,
+                       "name":  "Ralawata",
+                       "id":  "10735350",
+                       "type":  "PPL",
+                       "latitude":  26.75973
+                   },
+                   {
+                       "longitude":  75.89754,
+                       "name":  "Khera",
+                       "id":  "10735356",
+                       "type":  "PPL",
+                       "latitude":  26.75148
+                   },
+                   {
+                       "longitude":  75.87287,
+                       "name":  "Muthrahala",
+                       "id":  "10735357",
+                       "type":  "PPL",
+                       "latitude":  26.7527
+                   },
+                   {
+                       "longitude":  75.8353,
+                       "name":  "Bas",
+                       "id":  "10735358",
+                       "type":  "PPL",
+                       "latitude":  26.75186
+                   },
+                   {
+                       "longitude":  75.81794,
+                       "name":  "Asarh",
+                       "id":  "10735359",
+                       "type":  "PPL",
+                       "latitude":  26.75768
+                   },
+                   {
+                       "longitude":  75.83392,
+                       "name":  "Badh",
+                       "id":  "10735360",
+                       "type":  "PPL",
+                       "latitude":  26.75121
+                   },
+                   {
+                       "longitude":  75.7509,
+                       "name":  "Sri Rampura",
+                       "id":  "10735361",
+                       "type":  "PPL",
+                       "latitude":  26.75186
+                   },
+                   {
+                       "longitude":  75.81906,
+                       "name":  "Sonpri",
+                       "id":  "10735362",
+                       "type":  "PPL",
+                       "latitude":  26.8084
+                   },
+                   {
+                       "longitude":  75.86574,
+                       "name":  "Baori",
+                       "id":  "10735363",
+                       "type":  "PPL",
+                       "latitude":  26.89184
+                   },
+                   {
+                       "longitude":  75.88542,
+                       "name":  "Bimalpura",
+                       "id":  "10735364",
+                       "type":  "PPL",
+                       "latitude":  26.77213
+                   },
+                   {
+                       "longitude":  75.87233,
+                       "name":  "Baori",
+                       "id":  "10735365",
+                       "type":  "PPL",
+                       "latitude":  26.90699
+                   },
+                   {
+                       "longitude":  75.89206,
+                       "name":  "Kishorepura",
+                       "id":  "10735366",
+                       "type":  "PPL",
+                       "latitude":  26.77622
+                   },
+                   {
+                       "longitude":  75.75161,
+                       "name":  "Jagannathpura",
+                       "id":  "10735368",
+                       "type":  "PPL",
+                       "latitude":  26.77678
+                   },
+                   {
+                       "longitude":  75.79406,
+                       "name":  "Badanpura",
+                       "id":  "10822619",
+                       "type":  "PPL",
+                       "latitude":  27.09337
+                   },
+                   {
+                       "longitude":  75.82663,
+                       "name":  "Daulatpura ki Dhani",
+                       "id":  "10822620",
+                       "type":  "PPL",
+                       "latitude":  27.09114
+                   },
+                   {
+                       "longitude":  75.83731,
+                       "name":  "Kotra",
+                       "id":  "10822621",
+                       "type":  "PPL",
+                       "latitude":  27.08134
+                   },
+                   {
+                       "longitude":  75.83113,
+                       "name":  "Daulatpura",
+                       "id":  "10822622",
+                       "type":  "PPL",
+                       "latitude":  27.08087
+                   },
+                   {
+                       "longitude":  75.80122,
+                       "name":  "Khora",
+                       "id":  "10822623",
+                       "type":  "PPL",
+                       "latitude":  27.08484
+                   },
+                   {
+                       "longitude":  75.77959,
+                       "name":  "Chetala",
+                       "id":  "10822624",
+                       "type":  "PPL",
+                       "latitude":  27.07983
+                   },
+                   {
+                       "longitude":  75.77038,
+                       "name":  "Chhaurka",
+                       "id":  "10822625",
+                       "type":  "PPL",
+                       "latitude":  27.07978
+                   },
+                   {
+                       "longitude":  75.75446,
+                       "name":  "Moto",
+                       "id":  "10822626",
+                       "type":  "PPL",
+                       "latitude":  27.07855
+                   },
+                   {
+                       "longitude":  75.81201,
+                       "name":  "Khairwari",
+                       "id":  "10822627",
+                       "type":  "PPL",
+                       "latitude":  27.05786
+                   },
+                   {
+                       "longitude":  75.81036,
+                       "name":  "Sewarampura",
+                       "id":  "10822628",
+                       "type":  "PPL",
+                       "latitude":  27.0539
+                   },
+                   {
+                       "longitude":  75.79459,
+                       "name":  "Hanumanpura",
+                       "id":  "10822629",
+                       "type":  "PPL",
+                       "latitude":  27.05891
+                   },
+                   {
+                       "longitude":  75.78637,
+                       "name":  "Luniawas",
+                       "id":  "10822630",
+                       "type":  "PPL",
+                       "latitude":  27.05689
+                   },
+                   {
+                       "longitude":  75.76991,
+                       "name":  "Purohit ka Nangal",
+                       "id":  "10822631",
+                       "type":  "PPL",
+                       "latitude":  27.0613
+                   },
+                   {
+                       "longitude":  75.76328,
+                       "name":  "Ramlialo",
+                       "id":  "10822632",
+                       "type":  "PPL",
+                       "latitude":  27.04949
+                   },
+                   {
+                       "longitude":  75.78002,
+                       "name":  "Jagannathpura",
+                       "id":  "10822633",
+                       "type":  "PPL",
+                       "latitude":  27.0471
+                   },
+                   {
+                       "longitude":  75.81808,
+                       "name":  "Bishangarh",
+                       "id":  "10822634",
+                       "type":  "PPL",
+                       "latitude":  27.03286
+                   },
+                   {
+                       "longitude":  75.83418,
+                       "name":  "Baragaon ki Dhani",
+                       "id":  "10822635",
+                       "type":  "PPL",
+                       "latitude":  27.0334
+                   },
+                   {
+                       "longitude":  75.82776,
+                       "name":  "Bhatian",
+                       "id":  "10822636",
+                       "type":  "PPL",
+                       "latitude":  27.03168
+                   },
+                   {
+                       "longitude":  75.83444,
+                       "name":  "Baragaon",
+                       "id":  "10822637",
+                       "type":  "PPL",
+                       "latitude":  27.02906
+                   },
+                   {
+                       "longitude":  75.81375,
+                       "name":  "Akhepura",
+                       "id":  "10822638",
+                       "type":  "PPL",
+                       "latitude":  27.02611
+                   },
+                   {
+                       "longitude":  75.79689,
+                       "name":  "Lachhminarayanpura",
+                       "id":  "10822639",
+                       "type":  "PPL",
+                       "latitude":  27.0255
+                   },
+                   {
+                       "longitude":  75.80032,
+                       "name":  "Akera ki Dhani",
+                       "id":  "10822640",
+                       "type":  "PPL",
+                       "latitude":  27.01411
+                   },
+                   {
+                       "longitude":  75.80884,
+                       "name":  "Akera",
+                       "id":  "10822641",
+                       "type":  "PPL",
+                       "latitude":  27.01208
+                   },
+                   {
+                       "longitude":  75.77064,
+                       "name":  "Harmara",
+                       "id":  "10822643",
+                       "type":  "PPL",
+                       "latitude":  27.01515
+                   },
+                   {
+                       "longitude":  75.75199,
+                       "name":  "Nindhar",
+                       "id":  "10822644",
+                       "type":  "PPL",
+                       "latitude":  27.01549
+                   },
+                   {
+                       "longitude":  75.7564,
+                       "name":  "Machra",
+                       "id":  "10822645",
+                       "type":  "PPL",
+                       "latitude":  27.0066
+                   },
+                   {
+                       "longitude":  75.90883,
+                       "name":  "Naradpuri",
+                       "id":  "10822646",
+                       "type":  "PPL",
+                       "latitude":  27.00608
+                   },
+                   {
+                       "longitude":  75.89598,
+                       "name":  "Nangal",
+                       "id":  "10822647",
+                       "type":  "PPL",
+                       "latitude":  27.00231
+                   },
+                   {
+                       "longitude":  75.9004,
+                       "name":  "Natata",
+                       "id":  "10822648",
+                       "type":  "PPL",
+                       "latitude":  27.01484
+                   },
+                   {
+                       "longitude":  75.83944,
+                       "name":  "Sisawas",
+                       "id":  "10822650",
+                       "type":  "PPL",
+                       "latitude":  27.00499
+                   },
+                   {
+                       "longitude":  75.91829,
+                       "name":  "Kukas ki Dhani",
+                       "id":  "10822651",
+                       "type":  "PPL",
+                       "latitude":  27.04446
+                   },
+                   {
+                       "longitude":  75.9163,
+                       "name":  "Harwar ki Dhania",
+                       "id":  "10822652",
+                       "type":  "PPL",
+                       "latitude":  27.06019
+                   },
+                   {
+                       "longitude":  75.8892,
+                       "name":  "Kachrahala",
+                       "id":  "10822653",
+                       "type":  "PPL",
+                       "latitude":  27.08108
+                   },
+                   {
+                       "longitude":  75.88156,
+                       "name":  "Singwana",
+                       "id":  "10822654",
+                       "type":  "PPL",
+                       "latitude":  27.09311
+                   },
+                   {
+                       "longitude":  75.85102,
+                       "name":  "Bhagwara",
+                       "id":  "10822657",
+                       "type":  "PPL",
+                       "latitude":  27.09168
+                   },
+                   {
+                       "longitude":  75.85677,
+                       "name":  "Jogipura ki Dhani",
+                       "id":  "10822658",
+                       "type":  "PPL",
+                       "latitude":  27.09351
+                   },
+                   {
+                       "longitude":  75.93357,
+                       "name":  "Gunawata",
+                       "id":  "10822715",
+                       "type":  "PPL",
+                       "latitude":  27.08925
+                   },
+                   {
+                       "longitude":  75.9425,
+                       "name":  "Bhanpur ki Dhani",
+                       "id":  "10822716",
+                       "type":  "PPL",
+                       "latitude":  27.08031
+                   },
+                   {
+                       "longitude":  75.92207,
+                       "name":  "Harwar",
+                       "id":  "10822719",
+                       "type":  "PPL",
+                       "latitude":  27.0668
+                   },
+                   {
+                       "longitude":  75.93293,
+                       "name":  "Khora",
+                       "id":  "10822725",
+                       "type":  "PPL",
+                       "latitude":  27.05045
+                   },
+                   {
+                       "longitude":  75.93784,
+                       "name":  "Kankrel",
+                       "id":  "10822726",
+                       "type":  "PPL",
+                       "latitude":  27.03411
+                   },
+                   {
+                       "longitude":  75.93664,
+                       "name":  "Chawala",
+                       "id":  "10822727",
+                       "type":  "PPL",
+                       "latitude":  27.02308
+                   },
+                   {
+                       "longitude":  75.93329,
+                       "name":  "Saiwar",
+                       "id":  "10822735",
+                       "type":  "PPL",
+                       "latitude":  27.0109
+                   },
+                   {
+                       "longitude":  75.93743,
+                       "name":  "Kosalpura",
+                       "id":  "10822736",
+                       "type":  "PPL",
+                       "latitude":  27.00635
+                   },
+                   {
+                       "longitude":  75.8719,
+                       "name":  "Khurar",
+                       "id":  "10822738",
+                       "type":  "PPL",
+                       "latitude":  27.02522
+                   },
+                   {
+                       "longitude":  75.78934,
+                       "name":  "Rampura",
+                       "id":  "13428837",
+                       "type":  "PPL",
+                       "latitude":  26.88468
+                   },
+                   {
+                       "longitude":  75.80321,
+                       "name":  "Rampura",
+                       "id":  "13429258",
+                       "type":  "PPL",
+                       "latitude":  27.06507
+                   },
+                   {
+                       "longitude":  75.80255,
+                       "name":  "Kumharon ki Dhani",
+                       "id":  "13429259",
+                       "type":  "PPL",
+                       "latitude":  27.02296
+                   }
+               ],
+    "license":  "CC-BY-4.0"
+}
