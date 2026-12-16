@@ -11,7 +11,8 @@
     "test": "node --test --test-reporter=dot tests/*.test.mjs",
     "email:verify": "node scripts/verify-enquiry-email.mjs",
     "admin:setup": "node scripts/setup-admin.mjs",
-    "admin:reset": "node scripts/setup-admin.mjs --reset"
+    "admin:reset": "node scripts/setup-admin.mjs --reset",
+    "admin:password": "node scripts/set-admin-password.mjs"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

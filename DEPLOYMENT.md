@@ -34,3 +34,21 @@ The `api.gdhomes.in` proxy must forward `/api/admin/*` to the same Node backend 
 - Confirm a logged-out request to `/api/admin/data` returns 401.
 
 The website and admin should both keep `BACKEND_URL=https://api.gdhomes.in`. No local-backend fallback is configured, so admin changes and public catalogue reads use the same live source.
+
+## Recover a locked or mismatched admin login
+
+Updating Git code does not copy the local private `.env` to the VPS. If the chosen local password is rejected on the VPS, initialise that password on the VPS itself.
+
+In the actual deployed backend directory run:
+
+```
+git pull origin main
+npm ci
+npm run admin:password -- admin
+```
+
+Enter the chosen password twice when prompted. Input is hidden and the command stores only its salted hash in that VPS backend's `.env`. It does not print or accept passwords in shell arguments. Do not paste `.env` contents into chat or GitHub.
+
+Restart the existing backend PM2/systemd service after pulling the code. With this updated version a server-operator password reset invalidates existing sessions and old login lockouts; ordinary repeated wrong login attempts remain limited. Restarting the service is also required to load changed backend code. Use the real process name shown by the VPS service manager rather than assuming a PM2 name or restarting every service.
+
+A 429 response includes `Retry-After` and `retryAfterSeconds`. Do not keep submitting during the wait. A 401 from `/api/admin/session` without a cookie is expected; it confirms the deployed admin router is available, not that the supplied password is correct.

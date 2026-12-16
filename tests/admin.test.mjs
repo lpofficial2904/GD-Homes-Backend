@@ -16,7 +16,7 @@ async function fixture(run) {
   const origin = `http://127.0.0.1:${server.address().port}`; let cookie = '';
   const request = async (path, method = 'GET', body, extraHeaders = {}) => { const res = await fetch(origin + '/api/admin' + path, { method, headers: { Origin: 'http://localhost:3002', 'X-Admin-Request': '1', 'Content-Type': 'application/json', Cookie: cookie, ...extraHeaders }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }); if (res.headers.get('set-cookie')) cookie = res.headers.get('set-cookie').split(';')[0]; return res; };
   const login = () => request('/login', 'POST', { username: 'admin', password });
-  try { await run({ request, login, data, mail }); } finally { await new Promise(resolve => server.close(resolve)); }
+  try { await run({ request, login, data, mail, resetPassword: value => { credential = { ...credential, passwordHash: hashPassword(value) }; } }); } finally { await new Promise(resolve => server.close(resolve)); }
 }
 test('password hashes are salted and sessions expire, revoke and invalidate with credential changes', () => {
   const hash = hashPassword(password); assert.notEqual(hash, hashPassword(password)); assert.ok(verifyPassword(password, hash)); assert.equal(verifyPassword('wrong', hash), false); assert.equal(verifyPassword(password, 'invalid'), false);
@@ -65,3 +65,10 @@ test('password changes reject weak input and invalidate other sessions without e
   await request('/logout', 'POST'); assert.equal((await login()).status, 401);
   assert.equal((await request('/login', 'POST', { username: 'admin', password: 'New-strong-password-2026' })).status, 200);
 }));
+
+ test('an operator password reset clears previous lockouts without weakening the current credential limit', async () => fixture(async ({ request, login, resetPassword }) => {
+  for (let i = 0; i < 5; i++) await request('/login', 'POST', { username: 'admin', password: 'wrong' });
+  const locked = await login(); assert.equal(locked.status, 429); const payload = await locked.json(); assert.ok(payload.retryAfterSeconds > 0 && payload.retryAfterSeconds <= 900);
+  resetPassword('Operator-reset-test-2026');
+  assert.equal((await request('/login', 'POST', { username: 'admin', password: 'Operator-reset-test-2026' })).status, 200);
+ }));

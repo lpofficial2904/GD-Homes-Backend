@@ -7,7 +7,7 @@ import { parseAdminProperty } from './admin-property.ts';
 
 export function createAdminRouter(mediaHandler: RequestHandler, dependencies = { readStore, updateStore, readCredential, saveCredential, sendEnquiryEmail }) {
   const router = express.Router(), sessions = createSessionManager();
-  const attempts = new Map<string, { count: number; until: number }>();
+  const attempts = new Map<string, { count: number; until: number; credentialVersion: string }>();
   const cookieName = 'gd_admin_session';
   const cookieOptions = { httpOnly: true, sameSite: 'strict' as const, secure: process.env.NODE_ENV === 'production', path: '/api/admin', maxAge: sessionLifetime };
   const token = (cookie = '') => cookie.split(';').map(x => x.trim()).find(x => x.startsWith(`${cookieName}=`))?.slice(cookieName.length + 1) || '';
@@ -23,14 +23,22 @@ export function createAdminRouter(mediaHandler: RequestHandler, dependencies = {
   router.post('/login', async (req, res) => {
     const ip = req.ip || 'local', now = Date.now();
     for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
-    const previous = attempts.get(ip);
-    if (previous && previous.count >= 5) { res.setHeader('Retry-After', String(Math.ceil((previous.until - now) / 1000))); res.status(429).json({ error: 'Too many sign-in attempts. Try again in 15 minutes.' }); return; }
     const credential = await dependencies.readCredential();
     if (!credential) { res.status(503).json({ error: 'Run npm run admin:setup in backend to create your admin login.' }); return; }
+    // A password reset performed by the server operator also clears old lockouts.
+    // The public login endpoint cannot change this credential version.
+    const recorded = attempts.get(ip);
+    const previous = recorded?.credentialVersion === credential.passwordHash ? recorded : undefined;
+    if (recorded && !previous) attempts.delete(ip);
+    if (previous && previous.count >= 5) {
+      const retryAfterSeconds = Math.ceil((previous.until - now) / 1000);
+      res.setHeader('Retry-After', String(retryAfterSeconds));
+      res.status(429).json({ error: 'Too many sign-in attempts. Please wait before trying again.', retryAfterSeconds }); return;
+    }
     const { username, password } = req.body || {};
     // Always check the password to avoid exposing whether a username exists.
     const valid = typeof password === 'string' && verifyPassword(password, credential.passwordHash);
-    if (username !== credential.username || !valid) { attempts.set(ip, { count: (previous?.count || 0) + 1, until: previous?.until || now + 15 * 60 * 1000 }); res.status(401).json({ error: 'Username or password is incorrect.' }); return; }
+    if (username !== credential.username || !valid) { attempts.set(ip, { count: (previous?.count || 0) + 1, until: previous?.until || now + 15 * 60 * 1000, credentialVersion: credential.passwordHash }); res.status(401).json({ error: 'Username or password is incorrect.' }); return; }
     attempts.delete(ip);
     res.cookie(cookieName, sessions.create(credential.username, credential.passwordHash), cookieOptions);
     res.json({ username: credential.username });

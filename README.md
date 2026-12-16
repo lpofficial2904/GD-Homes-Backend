@@ -28,3 +28,5 @@ The backend includes authenticated `/api/admin` routes for login/logout, dashboa
 Set `ADMIN_USERNAME` and `ADMIN_PASSWORD_HASH` privately in the server environment or backend `.env`; `npm run admin:setup` can initialise them. Never commit `.env`, `data/`, customer enquiries, SMTP passwords or admin credentials.
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for the VPS update procedure. Pulling code does not configure private credentials or migrate local catalogue data. Preserve the VPS `.env` and `data/` directory, install dependencies and restart the existing backend service.
+
+To set a chosen admin password securely from an interactive VPS terminal, run `npm run admin:password -- admin`. This writes a salted hash to that server's private `.env`; passwords are not accepted as command-line arguments. See DEPLOYMENT.md for lockout recovery and service restart steps.
