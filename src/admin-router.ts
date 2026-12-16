@@ -1,0 +1,106 @@
+﻿import express, { type RequestHandler } from 'express';
+import { readStore, updateStore } from '../lib/store.ts';
+import { nextPropertyReference } from '../lib/readable-references.ts';
+import { sendEnquiryEmail } from '../lib/enquiry-email.ts';
+import { createSessionManager, readCredential, saveCredential, hashPassword, verifyPassword, sessionLifetime } from './admin-auth.ts';
+import { parseAdminProperty } from './admin-property.ts';
+
+export function createAdminRouter(mediaHandler: RequestHandler, dependencies = { readStore, updateStore, readCredential, saveCredential, sendEnquiryEmail }) {
+  const router = express.Router(), sessions = createSessionManager();
+  const attempts = new Map<string, { count: number; until: number }>();
+  const cookieName = 'gd_admin_session';
+  const cookieOptions = { httpOnly: true, sameSite: 'strict' as const, secure: process.env.NODE_ENV === 'production', path: '/api/admin', maxAge: sessionLifetime };
+  const token = (cookie = '') => cookie.split(';').map(x => x.trim()).find(x => x.startsWith(`${cookieName}=`))?.slice(cookieName.length + 1) || '';
+  router.use((_req, res, next) => { res.setHeader('Cache-Control', 'no-store'); next(); });
+  router.use((req, res, next) => {
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+      const allowed = (process.env.ADMIN_ORIGIN || 'http://localhost:3002,http://127.0.0.1:3002').split(',').map(x => x.trim());
+      if (req.headers['x-admin-request'] !== '1' || !allowed.includes(req.headers.origin || '')) { res.status(403).json({ error: 'Admin request origin is not allowed.' }); return; }
+    }
+    next();
+  });
+  router.use(express.json({ limit: '1mb' }));
+  router.post('/login', async (req, res) => {
+    const ip = req.ip || 'local', now = Date.now();
+    for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
+    const previous = attempts.get(ip);
+    if (previous && previous.count >= 5) { res.setHeader('Retry-After', String(Math.ceil((previous.until - now) / 1000))); res.status(429).json({ error: 'Too many sign-in attempts. Try again in 15 minutes.' }); return; }
+    const credential = await dependencies.readCredential();
+    if (!credential) { res.status(503).json({ error: 'Run npm run admin:setup in backend to create your admin login.' }); return; }
+    const { username, password } = req.body || {};
+    // Always check the password to avoid exposing whether a username exists.
+    const valid = typeof password === 'string' && verifyPassword(password, credential.passwordHash);
+    if (username !== credential.username || !valid) { attempts.set(ip, { count: (previous?.count || 0) + 1, until: previous?.until || now + 15 * 60 * 1000 }); res.status(401).json({ error: 'Username or password is incorrect.' }); return; }
+    attempts.delete(ip);
+    res.cookie(cookieName, sessions.create(credential.username, credential.passwordHash), cookieOptions);
+    res.json({ username: credential.username });
+  });
+  router.use(async (req, res, next) => {
+    const credential = await dependencies.readCredential();
+    if (!credential || !sessions.get(token(req.headers.cookie), credential.passwordHash)) { res.status(401).json({ error: 'Please sign in to continue.' }); return; }
+    res.locals.username = credential.username; next();
+  });
+  router.get('/session', (_req, res) => res.json({ username: res.locals.username }));
+  router.post('/logout', (req, res) => { sessions.remove(token(req.headers.cookie)); res.clearCookie(cookieName, { ...cookieOptions, maxAge: undefined }); res.json({ success: true }); });
+  router.post('/password', async (req, res) => {
+    const { currentPassword, newPassword } = req.body || {};
+    const credential = await dependencies.readCredential();
+    if (!credential || typeof currentPassword !== 'string' || !verifyPassword(currentPassword, credential.passwordHash)) { res.status(400).json({ error: 'Current password is incorrect.' }); return; }
+    if (typeof newPassword !== 'string' || newPassword.length < 12 || newPassword.length > 128 || newPassword === currentPassword) { res.status(400).json({ error: 'Choose a different password with 12–128 characters.' }); return; }
+    const changed = { ...credential, passwordHash: hashPassword(newPassword), updatedAt: new Date().toISOString() };
+    await dependencies.saveCredential(changed); sessions.clear();
+    res.cookie(cookieName, sessions.create(changed.username, changed.passwordHash), cookieOptions); res.json({ success: true });
+  });
+  router.get('/data', async (_req, res) => {
+    const data = await dependencies.readStore();
+    res.json({ properties: data.properties, enquiries: [...data.enquiries].sort((a, b) => b.createdAt.localeCompare(a.createdAt)), listingContacts: data.listingContacts || {} });
+  });
+  router.post('/properties', async (req, res) => {
+    try {
+      const parsed = parseAdminProperty(req.body);
+      await dependencies.updateStore(data => { parsed.property.reference = nextPropertyReference([...data.properties, ...(data.deletedProperties || [])]); data.properties.unshift(parsed.property); data.listingContacts ??= {}; data.listingContacts[parsed.property.id] = parsed.contact; });
+      res.status(201).json(parsed.property);
+    } catch (error) { res.status(400).json({ error: error instanceof Error ? error.message : 'Property could not be saved.' }); }
+  });
+  router.put('/properties/:id', async (req, res) => {
+    try {
+      const result = await dependencies.updateStore(data => {
+        const index = data.properties.findIndex(p => p.id === req.params.id); if (index < 0) return null;
+        const parsed = parseAdminProperty(req.body, data.properties[index]); data.properties[index] = parsed.property;
+        data.listingContacts ??= {}; data.listingContacts[parsed.property.id] = parsed.contact; return parsed.property;
+      });
+      res.status(result ? 200 : 404).json(result || { error: 'Property not found.' });
+    } catch (error) { res.status(400).json({ error: error instanceof Error ? error.message : 'Property could not be saved.' }); }
+  });
+  router.delete('/properties/:id', async (req, res) => {
+    const removed = await dependencies.updateStore(data => { const property = data.properties.find(p => p.id === req.params.id); if (!property) return false;
+      data.deletedProperties ??= []; data.deletedProperties.push({ id: property.id, reference: property.reference });
+      data.properties = data.properties.filter(p => p.id !== property.id); if (data.listingContacts) delete data.listingContacts[property.id]; return true; });
+    res.status(removed ? 200 : 404).json(removed ? { success: true } : { error: 'Property not found.' });
+  });
+  router.patch('/enquiries/:id', async (req, res) => {
+    const { status, notes } = req.body || {};
+    if (!['new', 'contacted', 'site_visit', 'closed'].includes(status) || typeof notes !== 'string' || notes.length > 5000) { res.status(400).json({ error: 'Choose a valid status and notes up to 5,000 characters.' }); return; }
+    const result = await dependencies.updateStore(data => { const enquiry = data.enquiries.find(e => e.id === req.params.id); if (!enquiry) return null; Object.assign(enquiry, { status, notes: notes.trim(), updatedAt: new Date().toISOString() }); return enquiry; });
+    res.status(result ? 200 : 404).json(result || { error: 'Enquiry not found.' });
+  });
+  const sending = new Set<string>();
+  router.post('/enquiries/:id/resend', async (req, res) => {
+    const enquiry = (await dependencies.readStore()).enquiries.find(e => e.id === req.params.id);
+    if (!enquiry) { res.status(404).json({ error: 'Enquiry not found.' }); return; }
+    if (sending.has(enquiry.id) || (enquiry.emailDelivery?.attemptedAt && Date.now() - Date.parse(enquiry.emailDelivery.attemptedAt) < 60000)) { res.status(429).json({ error: 'Wait one minute between delivery attempts.' }); return; }
+    sending.add(enquiry.id);
+    try { const delivery = await dependencies.sendEnquiryEmail(enquiry); await dependencies.updateStore(data => { const saved = data.enquiries.find(e => e.id === enquiry.id); if (saved) saved.emailDelivery = delivery; }); res.json(delivery); }
+    finally { sending.delete(enquiry.id); }
+  });
+  router.get('/enquiries.csv', async (_req, res) => {
+    const data = await dependencies.readStore();
+    const cell = (value: unknown) => { const s = String(value ?? ''); return `"${(/^[\s]*[=+@-]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`; };
+    const rows = [['Reference', 'Received', 'Name', 'Email', 'Phone', 'Property', 'Property reference', 'Purpose', 'Location', 'Message', 'Status', 'Notes', 'Email delivery'], ...data.enquiries.map(e => [e.reference, e.createdAt, e.name, e.email, e.phone, e.propertySnapshot?.title, e.propertySnapshot?.reference, e.purpose || e.propertySnapshot?.purpose, e.location || e.propertySnapshot?.location, e.message, e.status || 'new', e.notes, e.emailDelivery?.status])];
+    res.setHeader('Content-Disposition', 'attachment; filename="gd-homes-enquiries.csv"'); res.type('text/csv').send('\uFEFF' + rows.map(row => row.map(cell).join(',')).join('\r\n'));
+  });
+  router.get('/settings', (_req, res) => res.json({ username: res.locals.username, emailConfigured: Boolean(process.env.SMTP_USER && process.env.SMTP_PASS && process.env.ENQUIRY_EMAIL_TO), enquiryRecipient: process.env.ENQUIRY_EMAIL_TO || '', publicWebsite: process.env.PUBLIC_SITE_URL || 'http://localhost:3000' }));
+  router.post('/media', express.raw({ type: () => true, limit: '65mb' }), mediaHandler);
+  router.use((_req, res) => res.status(404).json({ error: 'Admin endpoint not found.' }));
+  return router;
+}

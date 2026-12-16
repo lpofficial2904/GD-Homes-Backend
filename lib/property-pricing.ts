@@ -21,10 +21,10 @@ export function propertyPrice(property: Pick<Property, 'type' | 'purpose' | 'pri
   const rental = property.purpose === 'Rent';
   const rate = plot ? property.pricing?.ratePerGaj ?? (property.area > 0 ? property.price * 9 / property.area : undefined) : undefined;
   return {
-    label: plot && rate !== undefined ? 'Price per gaj' : rental ? 'Monthly rent' : 'Total price',
-    text: plot && rate !== undefined ? `₹${rate.toLocaleString('en-IN', { maximumFractionDigits: 2 })}` : formatPrice(property.price),
+    label: plot && rate !== undefined ? property.pricing?.from ? 'Starting price per gaj' : 'Price per gaj' : rental ? 'Monthly rent' : 'Total price',
+    text: plot && rate !== undefined ? `${property.pricing?.from ? 'From ' : ''}₹${rate.toLocaleString('en-IN', { maximumFractionDigits: 2 })}` : formatPrice(property.price),
     suffix: plot && rate !== undefined ? rental ? '/ gaj / month' : '/ gaj' : rental ? '/ month' : '',
-    totalLabel: rental ? 'Total monthly rent' : 'Total price',
+    totalLabel: rental ? 'Total monthly rent' : property.pricing?.from ? 'Base-rate total price' : 'Total price',
     totalText: property.plotOffer && rate !== undefined ? formatPrice(rate * property.plotOffer.minGaj) + ' - ' + formatPrice(rate * property.plotOffer.maxGaj) : formatPrice(property.price),
     plot,
   };

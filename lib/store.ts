@@ -5,8 +5,8 @@ import type { ListingContact } from './listing-fields.ts';
 import type { PropertyEnquirySnapshot } from './property-enquiry-message.ts';
 import { ensureReadableReferences } from './readable-references.ts';
 export type EnquiryEmailDelivery = { status: 'pending' | 'sent' | 'failed' | 'not_configured'; recipient?: string; messageId?: string; attemptedAt?: string; errorCode?: string };
-export type Enquiry = { id: string; reference?: string; propertyId: string | null; enquiryType?: 'general' | 'property'; propertySnapshot?: PropertyEnquirySnapshot; purpose?: 'Buy' | 'Sell' | 'Rent'; location?: string; name: string; email: string; phone: string; message: string; createdAt: string; emailDelivery?: EnquiryEmailDelivery };
-type Store = { properties: Property[]; enquiries: Enquiry[]; listingContacts?: Record<string, ListingContact> };
+export type Enquiry = { status?: 'new' | 'contacted' | 'site_visit' | 'closed'; notes?: string; updatedAt?: string; id: string; reference?: string; propertyId: string | null; enquiryType?: 'general' | 'property'; propertySnapshot?: PropertyEnquirySnapshot; purpose?: 'Buy' | 'Sell' | 'Rent'; location?: string; name: string; email: string; phone: string; message: string; createdAt: string; emailDelivery?: EnquiryEmailDelivery };
+export type Store = { deletedProperties?: { id: string; reference?: string }[]; properties: Property[]; enquiries: Enquiry[]; listingContacts?: Record<string, ListingContact> };
 const directory = path.join(process.cwd(), 'data');
 const filename = path.join(directory, 'gd-homes.json');
 let queue: Promise<unknown> = Promise.resolve();
@@ -16,7 +16,7 @@ export async function readStore(): Promise<Store> {
     // Upgrade only known sample records. Never invent coordinates for an owner's listing.
     data.properties = data.properties.map(property => {
       const seed = seedProperties.find(sample => sample.id === property.id);
-      if (!seed) return property;
+      if (!seed || property.updatedAt) return property;
       const updated = { ...property };
       if (property.latitude === undefined && property.longitude === undefined) {
         updated.latitude = seed.latitude;
@@ -27,7 +27,7 @@ export async function readStore(): Promise<Store> {
       return updated;
     });
     for (const sample of seedProperties) {
-      if (!data.properties.some(property => property.id === sample.id)) data.properties.push(sample);
+      if (!data.deletedProperties?.some(property => property.id === sample.id) && !data.properties.some(property => property.id === sample.id)) data.properties.push(sample);
     }
     ensureReadableReferences(data);
     return data;

@@ -5,7 +5,7 @@ import type { Property } from '../lib/properties.ts';
 import { nextPropertyReference } from '../lib/readable-references.ts';
 
 export async function GET() {
-  try { return Response.json((await readStore()).properties.filter(property => isJaipurCity(property.city)), { headers: { 'Cache-Control': 'no-store' } }); }
+  try { return Response.json((await readStore()).properties.filter(property => isJaipurCity(property.city) && (!property.status || property.status === 'published')), { headers: { 'Cache-Control': 'no-store' } }); }
   catch { return Response.json({ error: 'Properties could not be loaded. Please try again.' }, { status: 500 }); }
 }
 export async function POST(request: Request) {
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   const property: Property = { ...parsed.property, id: crypto.randomUUID(), featured: false, createdAt: new Date().toISOString() };
   try {
     await updateStore(data => {
-      property.reference = nextPropertyReference(data.properties);
+      property.reference = nextPropertyReference([...data.properties, ...(data.deletedProperties || [])]);
       data.properties.unshift(property);
       data.listingContacts ??= {};
       data.listingContacts[property.id] = parsed.contact;

@@ -32,16 +32,32 @@ export async function sendEnquiryEmail(enquiry: Enquiry): Promise<EnquiryEmailDe
   if (!user || !pass || !recipient) return { status: 'not_configured', attemptedAt };
   try {
     const port = Number(process.env.SMTP_PORT || 465);
-    const transport = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || 'smtp.gmail.com', port,
+    const host = process.env.SMTP_HOST || 'smtp.gmail.com';
+    const options = {
+      host, port,
       secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : port === 465,
       auth: { user, pass }, connectionTimeout: 15000, greetingTimeout: 10000, socketTimeout: 20000,
       logger: false, debug: false, disableFileAccess: true, disableUrlAccess: true,
-    });
-    const info = await transport.sendMail({
+    };
+    const message = {
       from: { name: 'GD Homes Enquiries', address: user }, to: recipient,
       replyTo: { name: enquiry.name, address: enquiry.email }, ...enquiryEmailContent(enquiry),
-    });
+    };
+    let transport = nodemailer.createTransport(options);
+    let info;
+    try {
+      try { info = await transport.sendMail(message); }
+      catch (error) {
+        // EDNS occurs before connecting or submitting a message, so retrying cannot
+        // duplicate a delivered email. Use the OS resolver if c-ares fails.
+        if ((error as { code?: string }).code !== 'EDNS') throw error;
+        transport.close?.();
+        const { lookup } = await import('node:dns/promises');
+        const { address } = await lookup(host, { family: 4 });
+        transport = nodemailer.createTransport({ ...options, host: address, tls: { servername: host, rejectUnauthorized: true } });
+        info = await transport.sendMail(message);
+      }
+    } finally { transport.close?.(); }
     if (!info.accepted?.length || info.rejected?.length) return { status: 'failed', recipient, attemptedAt, errorCode: 'RECIPIENT_REJECTED' };
     return { status: 'sent', recipient, attemptedAt, messageId: info.messageId };
   } catch (error) {

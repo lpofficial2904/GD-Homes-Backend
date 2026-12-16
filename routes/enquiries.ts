@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     if ((body.purpose !== undefined && !['Buy', 'Sell', 'Rent'].includes(purpose)) || (body.location !== undefined && (location.length < 2 || location.length > 100))) return Response.json({ error: 'Please select Buy, Sell or Rent and enter a valid preferred locality.' }, { status: 400 });
     if (name.length < 2 || name.length > 100 || email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^[+\d\s()-]{7,20}$/.test(phone) || message.length > 2000) return Response.json({ error: 'Please enter a valid name, email and phone number.' }, { status: 400 });
     const result = await updateStore(data => {
-      const property = general ? undefined : data.properties.find(property => property.id === body.propertyId);
+      const property = general ? undefined : data.properties.find(property => property.id === body.propertyId && (!property.status || property.status === 'published'));
       if (!general && !property) return null;
       const propertyPath = property ? `/properties/${encodeURIComponent(property.id)}` : '';
       const details = property ? propertyEnquiryDetails(property, absoluteUrl(propertyPath) || new URL(propertyPath, request.url).href, { name, email, phone, message }) : undefined;

@@ -4,9 +4,10 @@ import * as enquiries from '../routes/enquiries.ts';
 import * as location from '../routes/location.ts';
 import * as media from '../routes/property-media.ts';
 import * as mediaFile from '../routes/property-media-file.ts';
+import { createAdminRouter } from './admin-router.ts';
 
 type Handler = (request: Request, context: { params: Promise<{ name: string }> }) => Promise<Response>;
-function adapt(handler: Handler) {
+export function adapt(handler: Handler) {
   return async (request: ExpressRequest, response: ExpressResponse) => {
     try {
       const headers = new Headers();
@@ -29,6 +30,7 @@ export function createApp() {
   app.disable('x-powered-by');
   app.use((_request, response, next) => { response.setHeader('X-Content-Type-Options', 'nosniff'); response.setHeader('X-Robots-Tag', 'noindex, nofollow'); next(); });
   app.get('/api/health', (_request, response) => response.json({ status: 'ok', service: 'gd-homes-backend' }));
+  app.use('/api/admin', createAdminRouter(adapt(media.POST)));
   app.use('/api/property-media', express.raw({ type: () => true, limit: '65mb' }));
   app.use(express.raw({ type: () => true, limit: '1mb' }));
   app.get('/api/properties', adapt(properties.GET));
