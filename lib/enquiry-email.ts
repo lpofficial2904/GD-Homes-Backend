@@ -1,3 +1,4 @@
+import { enquiryCategory } from './enquiry-category.ts';
 import nodemailer from 'nodemailer';
 import type { Enquiry, EnquiryEmailDelivery } from './store.ts';
 
@@ -5,18 +6,20 @@ const escapeHtml = (value: string) => value.replace(/[&<>"']/g, character => ({ 
 
 export function enquiryEmailContent(enquiry: Enquiry) {
   const property = enquiry.propertySnapshot;
+  const propertyEnquiry = enquiryCategory(enquiry) === 'property';
   const rows = [
     ['Enquiry reference', enquiry.reference || enquiry.id],
+    ['Enquiry category', propertyEnquiry ? 'Property enquiry' : 'Contact enquiry'],
     ['Received', new Date(enquiry.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'],
     ['Customer name', enquiry.name], ['Customer phone', enquiry.phone], ['Customer email', enquiry.email],
     ...(property ? [
       ['Property', property.title], ['Property reference', property.reference || property.id], ['Listing contact', property.dealerName || 'GD Homes'],
       ['Property type', property.type], ['Listing purpose', property.purpose], ['Property location', property.location],
       ['Asking price', property.price], ['Area', property.area], ['Property link', property.url],
-    ] : [['Enquiry type', 'General property enquiry'], ['Looking to', enquiry.purpose || 'Not specified'], ['Preferred Jaipur locality', enquiry.location || 'Not specified']]),
+    ] : propertyEnquiry ? [['Property reference', enquiry.propertyId || 'Not recorded'], ['Property details', 'Not available in this older enquiry']] : [['Enquiry type', 'Contact / general enquiry'], ['Looking to', enquiry.purpose || 'Not specified'], ['Preferred Jaipur locality', enquiry.location || 'Not specified']]),
     ['Customer message', enquiry.message || 'The customer has requested a callback.'],
   ];
-  const heading = property ? `Property enquiry: ${property.title}` : `New ${enquiry.purpose ? enquiry.purpose.toLowerCase() + ' ' : ''}property enquiry`;
+  const heading = propertyEnquiry ? `Property enquiry: ${property?.title || enquiry.propertyId || 'Listing details unavailable'}` : `Contact enquiry${enquiry.purpose ? ': ' + enquiry.purpose.toLowerCase() + ' property' : ''}`;
   return {
     subject: `GD Homes | ${enquiry.reference ? enquiry.reference + ' | ' : ''}${heading.replace(/[\r\n]/g, ' ').slice(0, 160)}`,
     text: ['GD HOMES — NEW ENQUIRY', '', ...rows.map(([label, value]) => `${label}: ${value}`), '', 'Please contact the customer to discuss the current price, availability, complete details and site-visit options. You can reply to this email to contact the customer.'].join('\n'),

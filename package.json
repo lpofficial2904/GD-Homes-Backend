@@ -12,18 +12,23 @@
     "email:verify": "node scripts/verify-enquiry-email.mjs",
     "admin:setup": "node scripts/setup-admin.mjs",
     "admin:reset": "node scripts/setup-admin.mjs --reset",
-    "admin:password": "node scripts/set-admin-password.mjs"
+    "admin:password": "node scripts/set-admin-password.mjs",
+    "db:check": "node scripts/check-mongodb.mjs",
+    "db:migrate": "node scripts/migrate-mongodb.mjs",
+    "db:migrate:preview": "node scripts/migrate-mongodb.mjs --dry-run",
+    "test:mongodb": "node --test --test-reporter=spec tests/mongodb.integration.mjs"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "mongodb": "^7.10.1",
     "nodemailer": "^10.6.7"
   },
   "devDependencies": {
-    "typescript": "^5",
-    "@types/node": "^20",
     "@types/express": "^5",
-    "@types/nodemailer": "^8.0.2"
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
+    "typescript": "^5"
   },
   "engines": {
     "node": ">=24"

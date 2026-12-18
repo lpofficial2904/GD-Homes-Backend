@@ -1,7 +1,8 @@
+import type { PropertyPresentation } from './property-presentation.ts';
 import type { ListingDetails } from './listing-fields.ts';
 export type PlotOffer = { minGaj: number; maxGaj: number; layoutUrl: string; note: string };
 export type ProjectResources = { developer: string; status: string; approval: string; finance: string; launchDate?: string; maintenance?: string; rateTiers?: { label: string; ratePerGaj: number }[]; distances?: { label: string; km: number }[]; links: { label: string; url: string }[] };
-export type Property = { status?: 'published' | 'draft' | 'archived'; updatedAt?: string; projectResources?: ProjectResources; id: string; reference?: string; title: string; city: string; locality: string; purpose: 'Buy' | 'Rent'; type: string; price: number; beds: number; baths: number; area: number; image: string; description: string; featured: boolean; latitude?: number; longitude?: number; details?: ListingDetails; createdAt?: string; brochure?: { url: string; name: string }; dealer?: { name: string; company?: string; phone: string; whatsapp?: string; email?: string; address?: string }; plotOffer?: PlotOffer; pricing?: { basis: 'per-gaj'; ratePerGaj: number; from?: boolean } };
+export type Property = { presentation?: PropertyPresentation; seo?: { title: string; description: string }; status?: 'published' | 'draft' | 'archived'; updatedAt?: string; projectResources?: ProjectResources; id: string; reference?: string; title: string; city: string; locality: string; purpose: 'Buy' | 'Rent'; type: string; price: number; beds: number; baths: number; area: number; image: string; description: string; featured: boolean; latitude?: number; longitude?: number; details?: ListingDetails; createdAt?: string; brochure?: { url: string; name: string }; dealer?: { name: string; company?: string; phone: string; whatsapp?: string; email?: string; address?: string }; plotOffer?: PlotOffer; pricing?: { basis: 'per-gaj'; ratePerGaj: number; from?: boolean } };
 export const photos = {
   hero: '/images/properties/hero.jpg',
   villa: '/images/properties/villa.jpg',
@@ -25,4 +26,4 @@ export function formatPrice(price: number) {
   return `₹${price.toLocaleString('en-IN')}`;
 }
 
-export function propertyAreaLabel(property: Pick<Property, 'area' | 'plotOffer'>) { return property.plotOffer ? property.plotOffer.minGaj + '-' + property.plotOffer.maxGaj + ' gaj' : property.area.toLocaleString('en-IN') + ' sq.ft'; }
+export function propertyAreaLabel(property: Pick<Property, 'area' | 'plotOffer'>) { return property.plotOffer ? property.plotOffer.minGaj + '-' + property.plotOffer.maxGaj + ' gaj' : property.area > 0 ? property.area.toLocaleString('en-IN') + ' sq.ft' : 'Contact for available sizes'; }

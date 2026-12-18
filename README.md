@@ -30,3 +30,13 @@ Set `ADMIN_USERNAME` and `ADMIN_PASSWORD_HASH` privately in the server environme
 See [DEPLOYMENT.md](DEPLOYMENT.md) for the VPS update procedure. Pulling code does not configure private credentials or migrate local catalogue data. Preserve the VPS `.env` and `data/` directory, install dependencies and restart the existing backend service.
 
 To set a chosen admin password securely from an interactive VPS terminal, run `npm run admin:password -- admin`. This writes a salted hash to that server's private `.env`; passwords are not accepted as command-line arguments. See DEPLOYMENT.md for lockout recovery and service restart steps.
+
+## Live public catalogue updates
+
+GET /api/catalogue-events is a public Server-Sent Events stream. It sends only a SHA-256 catalogue revision when published Jaipur listings change. No customer enquiries or private advertiser contacts are included. GET /api/catalogue-revision supplies the same revision for no-store polling fallback. A shared watcher checks the persisted catalogue every 1.5 seconds while visitors are connected, including writes from another worker sharing the data file.
+
+On the VPS reverse proxy, keep buffering disabled for /api/catalogue-events, preserve text/event-stream responses and use a read timeout above the 20-second heartbeat interval. The API sends X-Accel-Buffering: no. Do not cache either endpoint. Frontend and backend must both be deployed; frontend rewrites proxy these paths to the configured BACKEND_URL.
+
+## MongoDB Atlas
+
+Atlas storage and existing-data migration are implemented. See [MONGODB-SETUP.md](./MONGODB-SETUP.md) for configuration, private backups, migration preview/import, GridFS media verification and cutover. Run npm run db:check and npm run db:migrate:preview before importing. Keep the real MONGODB_URI private in backend/.env.

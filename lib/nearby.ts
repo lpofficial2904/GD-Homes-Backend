@@ -16,7 +16,7 @@ export function distanceKm(from: MapPoint, to: MapPoint): number {
 }
 export type SearchFilters = {
   purpose: string; type: string; query: string; budget: string; sort: string;
-  origin?: MapPoint | null; radiusKm?: number; savedIds?: string[]; onlySaved?: boolean;
+  origin?: MapPoint | null; radiusKm?: number; savedIds?: string[]; onlySaved?: boolean; includeAllByDistance?: boolean;
 };
 export function searchProperties(properties: Property[], filters: SearchFilters): SearchResult[] {
   if (filters.origin && !hasMapPoint(filters.origin)) return [];
@@ -30,16 +30,16 @@ export function searchProperties(properties: Property[], filters: SearchFilters)
     if (filters.onlySaved && !filters.savedIds?.includes(property.id)) continue;
     if (filters.budget !== 'All' && property.price > Number(filters.budget)) continue;
     if (origin) {
-      if (!hasMapPoint(property)) continue;
+      if (!hasMapPoint(property)) { if (filters.includeAllByDistance) results.push(property); continue; }
       const distance = distanceKm(origin, property);
-      if (distance <= radius) results.push({ ...property, distanceKm: distance });
+      if (filters.includeAllByDistance || distance <= radius) results.push({ ...property, distanceKm: distance });
     } else if (`${property.title} ${property.city} ${property.locality}`.toLowerCase().includes(filters.query.trim().toLowerCase())) {
       results.push(property);
     }
   }
   return results.sort((a, b) => filters.sort === 'low' ? a.price - b.price
     : filters.sort === 'high' ? b.price - a.price
-    : origin ? a.distanceKm! - b.distanceKm!
+    : origin ? (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity) || Number(b.featured) - Number(a.featured)
     : Number(b.featured) - Number(a.featured));
 }
 export function formatDistance(distance: number) {

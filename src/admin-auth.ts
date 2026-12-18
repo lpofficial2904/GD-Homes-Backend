@@ -1,3 +1,4 @@
+import { storageMode } from '../lib/storage-config.ts';
 ﻿import { randomBytes, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
 import { readFile, mkdir, writeFile, rename, unlink } from 'node:fs/promises';
 import path from 'node:path';
@@ -19,7 +20,7 @@ export function verifyPassword(password: string, hash: string) {
   if (!salt || !/^[a-f0-9]{128}$/.test(expected || '') || password.length > 256) return false;
   return timingSafeEqual(Buffer.from(expected, 'hex'), scryptSync(password, salt, 64));
 }
-export async function readCredential(): Promise<AdminCredential | null> {
+export async function readLocalCredential(): Promise<AdminCredential | null> {
   const env = parse(await envContents());
   const username = env.ADMIN_USERNAME || process.env.ADMIN_USERNAME;
   const passwordHash = env.ADMIN_PASSWORD_HASH || process.env.ADMIN_PASSWORD_HASH;
@@ -30,7 +31,19 @@ export async function readCredential(): Promise<AdminCredential | null> {
   try { return JSON.parse(await readFile(filename(), 'utf8')); }
   catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null; throw error; }
 }
+export async function readCredential(): Promise<AdminCredential | null> {
+  if (storageMode() === 'json') return readLocalCredential();
+  const { getMongoDatabase } = await import('../lib/mongodb.ts');
+  const row = await (await getMongoDatabase()).collection<AdminCredential & { _id: string }>('admin_credentials').findOne({ _id: 'primary' });
+  if (!row) return null;
+  return { username: row.username, passwordHash: row.passwordHash, updatedAt: row.updatedAt };
+}
 export async function saveCredential(value: AdminCredential) {
+  if (storageMode() === 'mongodb') {
+    const { getMongoDatabase } = await import('../lib/mongodb.ts');
+    await (await getMongoDatabase()).collection<AdminCredential & { _id: string }>('admin_credentials').replaceOne({ _id: 'primary' }, value, { upsert: true });
+    return;
+  }
   let contents = await envContents();
   for (const [key, entry] of Object.entries({ ADMIN_USERNAME: value.username, ADMIN_PASSWORD_HASH: value.passwordHash, ADMIN_CREDENTIAL_UPDATED_AT: value.updatedAt })) {
     const pattern = new RegExp(`^(?:export\\s+)?${key}\\s*=.*$`, 'gm');

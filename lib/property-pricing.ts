@@ -25,7 +25,7 @@ export function propertyPrice(property: Pick<Property, 'type' | 'purpose' | 'pri
     text: plot && rate !== undefined ? `${property.pricing?.from ? 'From ' : ''}₹${rate.toLocaleString('en-IN', { maximumFractionDigits: 2 })}` : formatPrice(property.price),
     suffix: plot && rate !== undefined ? rental ? '/ gaj / month' : '/ gaj' : rental ? '/ month' : '',
     totalLabel: rental ? 'Total monthly rent' : property.pricing?.from ? 'Base-rate total price' : 'Total price',
-    totalText: property.plotOffer && rate !== undefined ? formatPrice(rate * property.plotOffer.minGaj) + ' - ' + formatPrice(rate * property.plotOffer.maxGaj) : formatPrice(property.price),
+    totalText: plot && property.area === 0 && !property.plotOffer ? 'Contact for plot price' : property.plotOffer && rate !== undefined ? formatPrice(rate * property.plotOffer.minGaj) + ' - ' + formatPrice(rate * property.plotOffer.maxGaj) : formatPrice(property.price),
     plot,
   };
 }

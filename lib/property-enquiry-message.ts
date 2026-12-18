@@ -1,3 +1,4 @@
+import { companyPhone } from './company-contact.ts';
 import { propertyAreaLabel, type Property } from './properties.ts';
 import { propertyPrice } from './property-pricing.ts';
 
@@ -25,7 +26,7 @@ export function propertyEnquiryDetails(property: Property, url: string, customer
     '', `Customer request: ${enquiryMessage}`,
     '', 'Please contact the customer at the phone number above to discuss this property’s current price and further details.',
   ].join('\n');
-  const number = (property.dealer?.whatsapp || property.dealer?.phone || '').replace(/\D/g, '');
+  const number = companyPhone.replace(/\D/g, '');
   const whatsappUrl = /^\d{7,15}$/.test(number) ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : undefined;
   return { snapshot, whatsappUrl, dealerName: snapshot.dealerName, enquiryMessage };
 }

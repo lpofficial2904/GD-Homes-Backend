@@ -1,3 +1,4 @@
+import { applyCompanyContact, companyEmail } from './company-contact.ts';
 import type { Property } from './properties.ts';
 import { isJaipurCity } from './service-area.ts';
 import { areaToSquareFeet, draftPropertyPricing } from './property-pricing.ts';
@@ -22,6 +23,8 @@ export const plotAmenityOptions = ['Road access', 'Electricity connection', 'Wat
 export const furnishingOptions = ['Beds', 'Wardrobes', 'Sofa', 'Dining table', 'Air conditioning', 'Refrigerator', 'Washing machine', 'TV', 'Geyser', 'Modular kitchen'] as const;
 const facing = ['North', 'South', 'East', 'West', 'North-east', 'North-west', 'South-east', 'South-west'];
 export const listingFields: ListingField[] = [
+  { key: 'semiFurnishedPrice', label: 'Semi-furnished sale price (INR, optional)', step: 2, section: 'Price & terms', kind: 'number', min: 1, max: 100000000000, when: d => home(d) && sale(d), detail: true },
+  { key: 'fullyFurnishedPrice', label: 'Fully furnished sale price (INR, optional)', step: 2, section: 'Price & terms', kind: 'number', min: 1, max: 100000000000, when: d => home(d) && sale(d), detail: true },
   { key: 'purpose', label: 'Listing purpose', step: 0, section: 'Your listing', kind: 'select', options: ['Buy', 'Rent'], required: true, default: 'Buy', hint: 'Choose Sale to find a buyer, or Rent to find a tenant.' },
   { key: 'type', label: 'Property type', step: 0, section: 'Your listing', kind: 'select', options: ['Apartment', 'Villa', 'Independent House', 'Plot'], required: true, default: 'Apartment' },
   { key: 'listedBy', label: 'You are listing as', step: 0, section: 'Your listing', kind: 'select', options: ['Owner', 'Agent', 'Builder'], required: true, detail: true },
@@ -97,7 +100,7 @@ export const listingFields: ListingField[] = [
 ];
 
 export function newListingDraft(): ListingDraft {
-  return { ...Object.fromEntries(listingFields.map(field => [field.key, field.default ?? ''])), latitude: '', longitude: '', amenities: '', furnishingItems: '', hiddenFields: '', dealerPublic: 'yes', dealerName: 'GD Homes', dealerCompany: 'GD Homes', dealerPhone: '+919828325258', dealerWhatsapp: '+919828325258' };
+  return { ...Object.fromEntries(listingFields.map(field => [field.key, field.default ?? ''])), latitude: '', longitude: '', amenities: '', furnishingItems: '', hiddenFields: '', dealerPublic: 'yes', dealerName: 'GD Homes', dealerCompany: 'GD Homes', dealerPhone: '+919828325258', dealerWhatsapp: '+919828325258', dealerEmail: companyEmail };
 }
 export function canToggleListingField(key: string) {
   return key === 'amenities' || key === 'furnishingItems' || listingFields.some(field => field.key === key && field.detail && !['areaUnit', 'areaKind'].includes(key));
@@ -195,5 +198,5 @@ export function parsePropertySubmission(body: unknown): { ok: false; errors: Rec
   if (draft.dealerPublic === 'yes') property.dealer = { name: draft.dealerName, company: draft.dealerCompany || undefined, phone: draft.dealerPhone.replace(/[\s()-]/g, ''), whatsapp: draft.dealerWhatsapp.replace(/[\s()-]/g, '') || undefined, email: draft.dealerEmail || undefined, address: draft.dealerAddress || undefined };
   if (plot(draft)) property.pricing = { basis: 'per-gaj', ratePerGaj: Number(draft.price) };
   if (draft.latitude && draft.longitude) { property.latitude = Number(draft.latitude); property.longitude = Number(draft.longitude); }
-  return { ok: true, property, contact: { name: draft.contactName, email: draft.contactEmail, phone: draft.contactPhone } };
+  return { ok: true, property: applyCompanyContact(property), contact: { name: draft.contactName, email: draft.contactEmail, phone: draft.contactPhone } };
 }

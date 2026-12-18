@@ -1,3 +1,5 @@
+import { storageMode } from '../lib/storage-config.ts';
+import { enquiryCategory, filterEnquiries } from '../lib/enquiry-category.ts';
 ﻿import express, { type RequestHandler } from 'express';
 import { readStore, updateStore } from '../lib/store.ts';
 import { nextPropertyReference } from '../lib/readable-references.ts';
@@ -63,6 +65,23 @@ export function createAdminRouter(mediaHandler: RequestHandler, dependencies = {
     const data = await dependencies.readStore();
     res.json({ properties: data.properties, enquiries: [...data.enquiries].sort((a, b) => b.createdAt.localeCompare(a.createdAt)), listingContacts: data.listingContacts || {} });
   });
+  router.patch('/properties', async (req, res) => {
+    const { ids, status, featured } = req.body || {};
+    if (!Array.isArray(ids) || !ids.length || ids.length > 100 || ids.some(id => typeof id !== 'string' || !id.length)
+      || (status !== undefined && !['published', 'draft', 'archived'].includes(status))
+      || (featured !== undefined && typeof featured !== 'boolean') || (status === undefined && featured === undefined)) {
+      res.status(400).json({ error: 'Choose up to 100 properties and a valid publication or featured status.' }); return;
+    }
+    const selected = new Set<string>(ids);
+    const result = await dependencies.updateStore(data => {
+      const properties = data.properties.filter(property => selected.has(property.id));
+      if (properties.length !== selected.size) return null;
+      const updatedAt = new Date().toISOString();
+      properties.forEach(property => { if (status !== undefined) property.status = status; if (featured !== undefined) property.featured = featured; property.updatedAt = updatedAt; });
+      return properties;
+    });
+    res.status(result ? 200 : 404).json(result ? { properties: result, updated: result.length } : { error: 'Some selected properties no longer exist. Refresh and select them again.' });
+  });
   router.post('/properties', async (req, res) => {
     try {
       const parsed = parseAdminProperty(req.body);
@@ -101,13 +120,19 @@ export function createAdminRouter(mediaHandler: RequestHandler, dependencies = {
     try { const delivery = await dependencies.sendEnquiryEmail(enquiry); await dependencies.updateStore(data => { const saved = data.enquiries.find(e => e.id === enquiry.id); if (saved) saved.emailDelivery = delivery; }); res.json(delivery); }
     finally { sending.delete(enquiry.id); }
   });
-  router.get('/enquiries.csv', async (_req, res) => {
+  router.get('/enquiries.csv', async (req, res) => {
+    const category = req.query.category;
+    if (category !== undefined && category !== 'property' && category !== 'contact') { res.status(400).json({ error: 'Choose property or contact enquiries.' }); return; }
+    const status = typeof req.query.status === 'string' ? req.query.status : 'all';
+    if (!['all', 'new', 'contacted', 'site_visit', 'closed', 'mail_failed'].includes(status)) { res.status(400).json({ error: 'Choose a valid enquiry status.' }); return; }
+    const query = typeof req.query.query === 'string' ? req.query.query.slice(0, 300) : '';
     const data = await dependencies.readStore();
     const cell = (value: unknown) => { const s = String(value ?? ''); return `"${(/^[\s]*[=+@-]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`; };
-    const rows = [['Reference', 'Received', 'Name', 'Email', 'Phone', 'Property', 'Property reference', 'Purpose', 'Location', 'Message', 'Status', 'Notes', 'Email delivery'], ...data.enquiries.map(e => [e.reference, e.createdAt, e.name, e.email, e.phone, e.propertySnapshot?.title, e.propertySnapshot?.reference, e.purpose || e.propertySnapshot?.purpose, e.location || e.propertySnapshot?.location, e.message, e.status || 'new', e.notes, e.emailDelivery?.status])];
-    res.setHeader('Content-Disposition', 'attachment; filename="gd-homes-enquiries.csv"'); res.type('text/csv').send('\uFEFF' + rows.map(row => row.map(cell).join(',')).join('\r\n'));
+    const selected = filterEnquiries(data.enquiries, { category, status, query });
+    const rows = [['Category', 'Reference', 'Received', 'Name', 'Email', 'Phone', 'Property', 'Property reference', 'Purpose', 'Location', 'Message', 'Status', 'Notes', 'Email delivery'], ...selected.map(e => [enquiryCategory(e) === 'property' ? 'Property enquiry' : 'Contact enquiry', e.reference, e.createdAt, e.name, e.email, e.phone, e.propertySnapshot?.title, e.propertySnapshot?.reference, e.purpose || e.propertySnapshot?.purpose, e.location || e.propertySnapshot?.location, e.message, e.status || 'new', e.notes, e.emailDelivery?.status])];
+    res.setHeader('Content-Disposition', `attachment; filename="gd-homes-${category || 'all'}-enquiries.csv"`); res.type('text/csv').send('\uFEFF' + rows.map(row => row.map(cell).join(',')).join('\r\n'));
   });
-  router.get('/settings', (_req, res) => res.json({ username: res.locals.username, emailConfigured: Boolean(process.env.SMTP_USER && process.env.SMTP_PASS && process.env.ENQUIRY_EMAIL_TO), enquiryRecipient: process.env.ENQUIRY_EMAIL_TO || '', publicWebsite: process.env.PUBLIC_SITE_URL || 'http://localhost:3000' }));
+  router.get('/settings', (_req, res) => res.json({ storageMode: storageMode(), database: storageMode() === 'mongodb' ? process.env.MONGODB_DB || 'gdhomes' : '', propertyCustomizationVersion: 1, username: res.locals.username, emailConfigured: Boolean(process.env.SMTP_USER && process.env.SMTP_PASS && process.env.ENQUIRY_EMAIL_TO), enquiryRecipient: process.env.ENQUIRY_EMAIL_TO || '', publicWebsite: process.env.PUBLIC_SITE_URL || 'http://localhost:3000' }));
   router.post('/media', express.raw({ type: () => true, limit: '65mb' }), mediaHandler);
   router.use((_req, res) => res.status(404).json({ error: 'Admin endpoint not found.' }));
   return router;

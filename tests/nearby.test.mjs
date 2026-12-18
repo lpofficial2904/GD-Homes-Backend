@@ -59,3 +59,13 @@ test('distance formatting distinguishes metres and kilometres', () => {
   assert.equal(formatDistance(0.125), '125 m');
   assert.equal(formatDistance(2.345), '2.3 km');
 });
+
+test('nearest-first browse retains far and unmapped listings without assigning invented distances', () => {
+  const entries = [property('unmapped', {}, { featured: true }), property('far', { latitude: 1, longitude: 0 }), property('close', { latitude: .01, longitude: 0 })];
+  const result = searchProperties(entries, { ...base, includeAllByDistance: true });
+  assert.deepEqual(result.map(p => p.id), ['close', 'far', 'unmapped']);
+  assert.equal(result[2].distanceKm, undefined);
+  assert.ok(result[1].distanceKm > base.radiusKm);
+  assert.deepEqual(searchProperties(entries, { ...base, includeAllByDistance: false }).map(p => p.id), ['close']);
+  assert.deepEqual(searchProperties(entries, { ...base, includeAllByDistance: true, onlySaved: true, savedIds: ['far', 'unmapped'] }).map(p => p.id), ['far', 'unmapped']);
+});

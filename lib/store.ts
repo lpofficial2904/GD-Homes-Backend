@@ -1,3 +1,5 @@
+import { storageMode } from './storage-config.ts';
+import { applyCompanyContact } from './company-contact.ts';
 import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import path from 'node:path';
 import { seedProperties, type Property } from './properties.ts';
@@ -11,6 +13,7 @@ const directory = path.join(process.cwd(), 'data');
 const filename = path.join(directory, 'gd-homes.json');
 let queue: Promise<unknown> = Promise.resolve();
 export async function readStore(): Promise<Store> {
+  if (storageMode() === 'mongodb') return (await import('./mongo-store.ts')).readMongoStore();
   try {
     const data: Store = JSON.parse(await readFile(filename, 'utf8'));
     // Upgrade only known sample records. Never invent coordinates for an owner's listing.
@@ -29,15 +32,18 @@ export async function readStore(): Promise<Store> {
     for (const sample of seedProperties) {
       if (!data.deletedProperties?.some(property => property.id === sample.id) && !data.properties.some(property => property.id === sample.id)) data.properties.push(sample);
     }
+    data.properties.forEach(applyCompanyContact);
     ensureReadableReferences(data);
     return data;
   }
-  catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; const data = { properties: seedProperties.map(property => ({ ...property })), enquiries: [] }; ensureReadableReferences(data); return data; }
+  catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; const data = { properties: seedProperties.map(property => ({ ...property })), enquiries: [] }; data.properties.forEach(applyCompanyContact); ensureReadableReferences(data); return data; }
 }
 export function updateStore<T>(mutate: (data: Store) => T): Promise<T> {
+  if (storageMode() === 'mongodb') return import('./mongo-store.ts').then(module => module.updateMongoStore(mutate));
   const operation = queue.then(async () => {
     const data = await readStore();
     const result = mutate(data);
+    data.properties.forEach(applyCompanyContact);
     await mkdir(directory, { recursive: true });
     await writeFile(`${filename}.tmp`, JSON.stringify(data, null, 2), 'utf8');
     await rename(`${filename}.tmp`, filename);

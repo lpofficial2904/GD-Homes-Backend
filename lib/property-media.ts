@@ -1,9 +1,10 @@
+import { storageMode } from './storage-config.ts';
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 export const mediaDirectory = path.join(process.cwd(), 'data', 'property-media');
-export const mediaNamePattern = /^[a-f0-9-]{36}\.(jpg|png|webp|pdf)$/;
+export const mediaNamePattern = /^[a-f0-9-]{36}\.(jpg|png|webp|pdf|svg)$/;
 export function mediaExtension(bytes: Uint8Array) {
   if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'jpg';
   if (Buffer.from(bytes.subarray(0, 8)).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return 'png';
@@ -21,6 +22,11 @@ export async function savePropertyMedia(files: File[], brochure: boolean) {
     if (!extension || (brochure ? extension !== 'pdf' : extension === 'pdf')) throw new Error(brochure ? 'Upload a PDF brochure.' : 'Upload JPG, PNG or WebP images.');
     prepared.push({ bytes, name: `${randomUUID()}.${extension}` });
   }
+  if (storageMode() === 'mongodb') {
+    const { saveMongoMedia } = await import('./mongo-media.ts');
+    for (const item of prepared) await saveMongoMedia(item.name, item.bytes);
+    return prepared.map(item => `/api/property-media/${item.name}`);
+  }
   await mkdir(mediaDirectory, { recursive: true });
   const urls = [];
   for (const item of prepared) { await writeFile(path.join(mediaDirectory, item.name), item.bytes, { flag: 'wx' }); urls.push(`/api/property-media/${item.name}`); }
@@ -28,6 +34,7 @@ export async function savePropertyMedia(files: File[], brochure: boolean) {
 }
 export async function readPropertyMedia(name: string) {
   if (!mediaNamePattern.test(name)) return null;
+  if (storageMode() === 'mongodb') return (await import('./mongo-media.ts')).readMongoMedia(name);
   try { return await readFile(path.join(mediaDirectory, name)); }
   catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null; throw error; }
 }

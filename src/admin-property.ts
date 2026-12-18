@@ -1,3 +1,5 @@
+import { parsePropertyPresentation } from '../lib/property-presentation.ts';
+import { applyCompanyContact } from '../lib/company-contact.ts';
 ﻿import type { Property } from '../lib/properties.ts';
 import { listingFields, canToggleListingField, type ListingContact } from '../lib/listing-fields.ts';
 import { isJaipurCity } from '../lib/service-area.ts';
@@ -18,14 +20,18 @@ export function parseAdminProperty(input: unknown, previous?: Property): { prope
   if (title.length < 4 || locality.length < 2) fail('Enter a property title and locality.');
   if (!isJaipurCity(text(p.city)) || !['Buy', 'Rent'].includes(purpose) || !['Apartment', 'Villa', 'Independent House', 'Plot'].includes(type) || !['published', 'draft', 'archived'].includes(status)) fail('Choose valid property, purpose, city and publication status.');
   const number = (v: unknown, label: string, min = 0, max = 100000000000) => { const n = Number(v); if (v === '' || v == null || !Number.isFinite(n) || n < min || n > max) fail(`Enter a valid ${label}.`); return n; };
-  const area = number(p.area, 'area', 1, 10000000), image = url(p.image), description = text(p.description);
+  const area = number(p.area, 'area', type === 'Plot' ? 0 : 1, 10000000), image = url(p.image), description = text(p.description);
   if (!image || description.length < 40) fail('Add a valid cover image and a description of at least 40 characters.');
   const cleanValues: Record<string, string | number> = {};
   const known = new Set([...listingFields.filter(f => f.detail).map(f => f.key), 'areaValue', 'areaUnit', 'areaKind']);
   for (const [key, value] of Object.entries(values)) if (known.has(key) && (typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value)))) cleanValues[key] = typeof value === 'string' ? text(value, 1000) : value;
+  for (const key of ['semiFurnishedPrice', 'fullyFurnishedPrice']) {
+    if (type === 'Plot' || purpose !== 'Buy' || cleanValues[key] === '') delete cleanValues[key];
+    else if (cleanValues[key] !== undefined) cleanValues[key] = number(cleanValues[key], 'furnishing option price', 1);
+  }
   const photos = Array.isArray(rawDetails.photos) ? [...new Set([image, ...rawDetails.photos.map(url).filter(Boolean)])] : [image];
   if (photos.length > 12) fail('A listing can have up to 12 images.');
-  const property: Property = { id: previous?.id || crypto.randomUUID(), reference: previous?.reference, createdAt: previous?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(), title, locality, city: 'Jaipur', purpose: purpose as Property['purpose'], type, status: status as Property['status'], price: number(p.price, 'total price or monthly rent', 1), area, beds: type === 'Plot' ? 0 : number(p.beds, 'bedrooms', 0, 50), baths: type === 'Plot' ? 0 : number(p.baths, 'bathrooms', 0, 50), image, description, featured: p.featured === true,
+  const property: Property = { id: previous?.id || crypto.randomUUID(), reference: previous?.reference, createdAt: previous?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(), title, locality, city: 'Jaipur', purpose: purpose as Property['purpose'], type, status: status as Property['status'], price: number(p.price, 'total price or monthly rent', type === 'Plot' && area === 0 ? 0 : 1), area, beds: type === 'Plot' ? 0 : number(p.beds, 'bedrooms', 0, 50), baths: type === 'Plot' ? 0 : number(p.baths, 'bathrooms', 0, 50), image, description, featured: p.featured === true,
     details: { values: cleanValues, photos, amenities: lines(rawDetails.amenities), furnishingItems: lines(rawDetails.furnishingItems), hiddenFields: lines(rawDetails.hiddenFields).filter(canToggleListingField) } };
   if (Boolean(p.latitude != null && p.latitude !== '') !== Boolean(p.longitude != null && p.longitude !== '')) fail('Enter both map coordinates or leave both blank.');
   if (p.latitude != null && p.latitude !== '') { property.latitude = number(p.latitude, 'latitude', -90, 90); property.longitude = number(p.longitude, 'longitude', -180, 180); }
@@ -57,7 +63,15 @@ export function parseAdminProperty(input: unknown, previous?: Property): { prope
     if (Array.isArray(resources.rateTiers)) property.projectResources.rateTiers = resources.rateTiers.slice(0, 20).map(v => { const item = object(v); return { label: text(item.label, 100), ratePerGaj: number(item.ratePerGaj, 'rate per gaj', 1) }; });
     if (Array.isArray(resources.distances)) property.projectResources.distances = resources.distances.slice(0, 30).map(v => { const item = object(v); return { label: text(item.label, 100), km: number(item.km, 'distance', 0, 10000) }; });
   }
+  property.presentation = parsePropertyPresentation(p.presentation === undefined ? previous?.presentation : p.presentation);
+  if (p.seo === undefined && previous?.seo) property.seo = previous.seo;
+  if (p.seo !== undefined) {
+    if (!p.seo || typeof p.seo !== 'object' || Array.isArray(p.seo)) fail('Enter valid SEO settings.');
+    const seo = object(p.seo);
+    if ((seo.title !== undefined && (typeof seo.title !== 'string' || seo.title.trim().length > 100)) || (seo.description !== undefined && (typeof seo.description !== 'string' || seo.description.trim().length > 320))) fail('SEO title must be up to 100 characters and description up to 320 characters.');
+    property.seo = { title: text(seo.title, 100), description: text(seo.description, 320) };
+  }
   const contact = object(body.contact), name = text(contact.name, 100), email = text(contact.email, 200), phone = text(contact.phone, 24);
   if ((email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || (phone && !/^[+\d\s()-]{7,24}$/.test(phone))) fail('Enter valid private advertiser contact details.');
-  return { property, contact: { name, email, phone } };
+  return { property: applyCompanyContact(property), contact: { name, email, phone } };
 }

@@ -72,3 +72,56 @@ test('password changes reject weak input and invalidate other sessions without e
   resetPassword('Operator-reset-test-2026');
   assert.equal((await request('/login', 'POST', { username: 'admin', password: 'Operator-reset-test-2026' })).status, 200);
  }));
+
+test('bulk publication and featured updates are atomic and preserve contacts and enquiry snapshots', async () => fixture(async ({ request, login, data }) => {
+  assert.equal((await request('/properties', 'PATCH', { ids: ['seed'], status: 'draft' })).status, 401);
+  await login();
+  data.properties.push({ ...sample, id: 'second', reference: 'GD-PROP-000102' });
+  data.listingContacts.seed = { name: 'Private owner', email: 'owner@example.com', phone: '9999999999' };
+  const result = await request('/properties', 'PATCH', { ids: ['seed', 'second'], status: 'draft', featured: false });
+  assert.equal(result.status, 200); assert.equal((await result.json()).updated, 2);
+  assert.ok(data.properties.every(property => property.status === 'draft' && !property.featured && property.updatedAt));
+  assert.equal(data.listingContacts.seed.email, 'owner@example.com');
+  assert.equal(data.enquiries[0].propertySnapshot.title, sample.title);
+  assert.equal((await request('/properties', 'PATCH', { ids: ['seed', 'missing'], status: 'published' })).status, 404);
+  assert.equal(data.properties[0].status, 'draft');
+  assert.equal((await request('/properties', 'PATCH', { ids: ['seed'], status: 'published' })).status, 200);
+  assert.equal(data.properties[0].status, 'published');
+  for (const payload of [{ ids: [], status: 'draft' }, { ids: ['seed'], status: 'invalid' }, { ids: ['seed'], featured: 'yes' }, { ids: ['seed'], price: 1 }, { ids: Array(101).fill('seed'), featured: true }]) assert.equal((await request('/properties', 'PATCH', payload)).status, 400);
+}));
+
+test('admin customization survives create/edit and supports clearing without changing identity or enquiries', async () => fixture(async ({ request, login, data }) => {
+  await login();
+  const presentation = { eyebrow: 'Explore this township', cardAction: 'View available plots', cardBadge: '', overviewHeading: 'A thoughtfully planned address.', descriptionHeading: 'The project story', resourcesHeading: '', specificationsHeading: '', brochureHeading: '', hiddenSections: ['nearby', 'brochure'], facts: [{ label: 'Offer valid until', value: '31 December 2026' }], sections: [{ title: 'Payment plan', body: 'Contact GD Homes for current terms.\nAsk about available plot options.' }] };
+  const seo = { title: 'Jaipur plot project', description: 'Explore this project with GD Homes.' };
+  const created = await (await request('/properties', 'POST', { property: { ...sample, presentation, seo }, contact: {} })).json();
+  assert.deepEqual(created.presentation, presentation); assert.deepEqual(created.seo, seo);
+  const updated = await (await request(`/properties/${created.id}`, 'PUT', { property: { ...created, presentation: { ...presentation, sections: [] }, seo: { title: '', description: '' } }, contact: {} })).json();
+  assert.equal(updated.id, created.id); assert.equal(updated.reference, created.reference);
+  assert.deepEqual(updated.presentation.sections, []); assert.equal(updated.seo.title, '');
+  assert.equal(data.enquiries[0].propertySnapshot.title, sample.title);
+  assert.equal((await (await request('/settings')).json()).propertyCustomizationVersion, 1);
+}));
+test('customization validation rejects unknown sections, incomplete rows and oversized content', () => {
+  for (const presentation of [{ hiddenSections: ['contact'] }, { facts: [{ label: 'Missing value' }] }, { sections: [{ title: 'A title', body: '' }] }, { sections: [{ title: 'A title', body: 'x'.repeat(5001) }] }, { facts: Array(17).fill({ label: 'A', value: 'B' }) }, 'invalid']) assert.throws(() => parseAdminProperty({ property: { ...sample, presentation } }));
+  assert.throws(() => parseAdminProperty({ property: { ...sample, seo: { title: 'x'.repeat(101) } } }));
+});
+
+test('property and contact CSV exports remain separate and respect current filters', async () => fixture(async ({ request, login, data }) => {
+  assert.equal((await request('/enquiries.csv?category=contact')).status, 401);
+  await login();
+  data.enquiries.push({ id: 'contact-only', reference: 'GD-ENQ-CONTACT', propertyId: null, enquiryType: 'general', name: 'CONTACT-ONLY-CUSTOMER', email: 'contact@example.com', phone: '9999999999', message: 'Buying in Narayan Vihar', location: 'Narayan Vihar', purpose: 'Buy', createdAt: new Date().toISOString(), status: 'new' });
+  const propertyResponse = await request('/enquiries.csv?category=property');
+  const propertyCsv = await propertyResponse.text();
+  assert.match(propertyResponse.headers.get('content-disposition'), /property-enquiries.csv/);
+  assert.ok(propertyCsv.includes(sample.title));
+  assert.ok(!propertyCsv.includes('CONTACT-ONLY-CUSTOMER'));
+  const contactResponse = await request('/enquiries.csv?category=contact&status=new&query=Narayan');
+  const contactCsv = await contactResponse.text();
+  assert.match(contactResponse.headers.get('content-disposition'), /contact-enquiries.csv/);
+  assert.ok(contactCsv.includes('CONTACT-ONLY-CUSTOMER'));
+  assert.ok(!contactCsv.includes(sample.title));
+  const filtered = await (await request('/enquiries.csv?category=contact&status=closed')).text();
+  assert.ok(!filtered.includes('CONTACT-ONLY-CUSTOMER'));
+  assert.equal((await request('/enquiries.csv?category=invalid')).status, 400);
+}));

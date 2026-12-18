@@ -7,13 +7,14 @@ const ts = require('typescript');
 function load(relative, imports = {}) {
   const code = ts.transpileModule(readFileSync(new URL(relative, import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const compiled = { exports: {} };
-  new Function('require', 'module', 'exports', code)(key => { key = key.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/'); if (key in imports) return imports[key]; throw new Error(key); }, compiled, compiled.exports);
+  new Function('require', 'module', 'exports', code)(key => { key = key.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/'); if (key in imports) return imports[key]; if (key === './enquiry-category') return load('../lib/enquiry-category.ts'); throw new Error(key); }, compiled, compiled.exports);
   return compiled.exports;
 }
+const companyContact = load('../lib/company-contact.ts');
 const references = load('../lib/readable-references.ts');
 const propertyHelpers = load('../lib/properties.ts');
 const pricing = load('../lib/property-pricing.ts', { './properties': propertyHelpers });
-const enquiryHelpers = load('../lib/property-enquiry-message.ts', { './properties': propertyHelpers, './property-pricing': pricing });
+const enquiryHelpers = load('../lib/property-enquiry-message.ts', { './company-contact': companyContact, './properties': propertyHelpers, './property-pricing': pricing });
 
 
 function api(emailStatus = 'sent') {
@@ -72,7 +73,7 @@ test('the dealer message uses the requested listing and server-owned details', a
   assert.equal(response.status, 201);
   const link = new URL(body.whatsappUrl);
   assert.equal(link.hostname, 'wa.me');
-  assert.equal(link.pathname, '/919222222222');
+  assert.equal(link.pathname, '/919828325258');
   const message = link.searchParams.get('text');
   for (const detail of ['VIZATA ENCLAVE', 'Reference: vizata', 'Sanganer, Jaipur', '22,900', '/ gaj', '70-100 gaj', 'https://gdhomes.com/properties/vizata', valid.name, valid.email, valid.phone, valid.message]) assert.ok(message.includes(detail), detail);
   assert.ok(!message.includes('Forged title'));
@@ -82,12 +83,12 @@ test('the dealer message uses the requested listing and server-owned details', a
   assert.equal(data.enquiries[0].propertySnapshot.title, 'VIZATA ENCLAVE');
 });
 
-test('each listing delivers to its own public contact and rentals include the monthly price', async () => {
+test('each listing delivers to the company contact and rentals include the monthly price', async () => {
   const { data, post } = api();
   Object.assign(data.properties[1], { purpose: 'Rent', type: 'Apartment', price: 25000, area: 1250, pricing: undefined, plotOffer: undefined });
   const response = await post({ ...valid, propertyId: 'other' });
   const link = new URL((await response.json()).whatsappUrl);
-  assert.equal(link.pathname, '/919333333333');
+  assert.equal(link.pathname, '/919828325258');
   const message = link.searchParams.get('text');
   assert.ok(message.includes('For rent'));
   assert.ok(message.includes('25,000 / month'));
@@ -95,12 +96,12 @@ test('each listing delivers to its own public contact and rentals include the mo
   assert.ok(!message.includes('VIZATA ENCLAVE'));
 });
 
-test('listings without public contact details save without inventing a dealer destination', async () => {
+test('listings without public contact details use the company destination', async () => {
   const { data, post } = api();
   data.properties[0].dealer = undefined;
   const response = await post({ ...valid, propertyId: 'vizata' });
   assert.equal(response.status, 201);
-  assert.equal((await response.json()).whatsappUrl, undefined);
+  assert.equal(new URL((await response.json()).whatsappUrl).pathname, '/919828325258');
   assert.equal(data.enquiries.length, 1);
 });
 
