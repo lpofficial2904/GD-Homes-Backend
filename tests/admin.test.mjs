@@ -23,7 +23,7 @@ test('password hashes are salted and sessions expire, revoke and invalidate with
   let time = 1; const sessions = createSessionManager(() => time), token = sessions.create('admin', hash); assert.equal(sessions.get(token, hash).username, 'admin'); assert.equal(sessions.get(token, 'changed'), null); time += sessionLifetime; assert.equal(sessions.get(token, hash), null); const second = sessions.create('admin', hash); sessions.remove(second); assert.equal(sessions.get(second, hash), null);
 });
 test('private admin data and mutations require a session and a trusted origin', async () => fixture(async ({ request, login }) => {
-  for (const path of ['/data', '/session', '/settings', '/enquiries.csv']) assert.equal((await request(path)).status, 401);
+  for (const path of ['/data', '/session', '/settings', '/seo', '/enquiries.csv']) assert.equal((await request(path)).status, 401);
   assert.equal((await request('/login', 'POST', { username: 'admin', password }, { Origin: 'https://untrusted.example' })).status, 403);
   assert.equal((await request('/login', 'POST', { username: 'admin', password }, { 'X-Admin-Request': '' })).status, 403);
   const response = await login(); assert.equal(response.status, 200); assert.match(response.headers.get('set-cookie'), /HttpOnly/i); assert.match(response.headers.get('set-cookie'), /SameSite=Strict/i);

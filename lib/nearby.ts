@@ -1,4 +1,5 @@
 import type { Property } from './properties.ts';
+import { localityLabel } from './property-localities.ts';
 
 export type MapPoint = { latitude: number; longitude: number };
 export type SearchResult = Property & { distanceKm?: number };
@@ -33,7 +34,7 @@ export function searchProperties(properties: Property[], filters: SearchFilters)
       if (!hasMapPoint(property)) { if (filters.includeAllByDistance) results.push(property); continue; }
       const distance = distanceKm(origin, property);
       if (filters.includeAllByDistance || distance <= radius) results.push({ ...property, distanceKm: distance });
-    } else if (`${property.title} ${property.city} ${property.locality}`.toLowerCase().includes(filters.query.trim().toLowerCase())) {
+    } else if (`${property.title} ${property.city} ${property.locality} ${property.details?.values.pincode||''}`.toLowerCase().includes(localityLabel(filters.query).toLowerCase())) {
       results.push(property);
     }
   }

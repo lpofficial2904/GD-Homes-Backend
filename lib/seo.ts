@@ -5,6 +5,7 @@ export function absoluteUrl(path: string) {
   try {
     const origin = new URL(configured);
     if (!['http:', 'https:'].includes(origin.protocol)) return undefined;
+    if (['gdhomes.com', 'www.gdhomes.com'].includes(origin.hostname.toLowerCase())) return new URL(path, 'https://gdhomes.in').href;
     return new URL(path, origin.origin).href;
   } catch { return undefined; }
 }

@@ -30,6 +30,8 @@ export async function ensureMongoSchema() {
     }
     await db.collection('properties').createIndex({ reference: 1 }, { unique: true, partialFilterExpression: { reference: { $type: 'string' } } });
     await db.collection('properties').createIndex({ status: 1, purpose: 1, type: 1 });
+    await db.collection('properties').createIndex({ status: 1, locality: 1, purpose: 1 });
+    await db.collection('properties').createIndex({ 'details.values.pincode': 1, status: 1, purpose: 1 });
     await db.collection('enquiries').createIndex({ reference: 1 }, { unique: true, partialFilterExpression: { reference: { $type: 'string' } } });
     await db.collection('enquiries').createIndex({ propertyId: 1, createdAt: -1 });
     await db.collection('enquiries').createIndex({ enquiryType: 1, status: 1 });

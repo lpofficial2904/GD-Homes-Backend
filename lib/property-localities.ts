@@ -1,6 +1,8 @@
 import type { Property } from './properties.ts';
 
 export function localityLabel(value: string) {
+  const aliases:Record<string,string>={'अजमेर रोड':'Ajmer Road','डिग्गी रोड':'Diggi Road','मानसरोवर':'Mansarovar','वैशाली नगर':'Vaishali Nagar','जगतपुरा':'Jagatpura','सांगानेर':'Sanganer','सोडाला':'Sodala','नारायण विहार':'Narayan Vihar','मालवीय नगर':'Malviya Nagar'};
+  value=aliases[value.trim()]||value;
   const label = value.trim().replace(/\s+/g, ' ').replace(/,?\s+Jaipur(?:,?\s+Rajasthan)?\s*$/i, '').trim();
   if (/\bdiggi\s+r(?:oa|ao)d\b/i.test(label)) return 'Diggi Road';
   if (/\bajmer\s+r(?:oa|ao)d\b/i.test(label)) return 'Ajmer Road';

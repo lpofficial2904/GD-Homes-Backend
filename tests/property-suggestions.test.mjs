@@ -10,7 +10,7 @@ function load(relative, imports = {}) {
   new Function('require', 'module', 'exports', code)(key => { key = key.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/'); if (key in imports) return imports[key]; throw new Error(key); }, compiled, compiled.exports);
   return compiled.exports;
 }
-const geo = load('../lib/nearby.ts');
+const geo = load('../lib/nearby.ts', { './property-localities': load('../lib/property-localities.ts') });
 const { nearbyPropertySuggestions: suggest } = load('../lib/property-suggestions.ts', { './nearby': geo, './service-area': load('../lib/service-area.ts'), './property-category': load('../lib/property-category.ts') });
 const current = { id: 'current', title: 'Current home', type: 'Apartment', purpose: 'Buy', city: 'Jaipur', locality: 'Mansarovar', latitude: 26.85, longitude: 75.76 };
 const property = (id, latitude, extra = {}) => ({ ...current, id, latitude, ...extra });

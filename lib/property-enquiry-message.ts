@@ -8,7 +8,7 @@ export function defaultPropertyEnquiryMessage(title: string) {
   return `I am interested in ${title}. Please contact me with the latest asking price, availability, complete property details and site-visit options.`;
 }
 
-export function propertyEnquiryDetails(property: Property, url: string, customer: { name: string; email: string; phone: string; message: string }) {
+export function propertyEnquiryDetails(property: Property, url: string, customer: { name: string; email: string; phone: string; message: string }, whatsapp = companyPhone) {
   const price = propertyPrice(property);
   const enquiryMessage = customer.message.trim() || defaultPropertyEnquiryMessage(property.title);
   const snapshot: PropertyEnquirySnapshot = {
@@ -26,7 +26,7 @@ export function propertyEnquiryDetails(property: Property, url: string, customer
     '', `Customer request: ${enquiryMessage}`,
     '', 'Please contact the customer at the phone number above to discuss this property’s current price and further details.',
   ].join('\n');
-  const number = companyPhone.replace(/\D/g, '');
+  const number = whatsapp.replace(/\D/g, '');
   const whatsappUrl = /^\d{7,15}$/.test(number) ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : undefined;
   return { snapshot, whatsappUrl, dealerName: snapshot.dealerName, enquiryMessage };
 }

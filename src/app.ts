@@ -1,4 +1,7 @@
 import { readSiteSettings } from '../lib/site-settings.ts';
+import { createSettingsHub } from '../lib/settings-live.ts';
+import { readSeoConfiguration } from '../lib/seo-store.ts';
+import { readPublicProperties } from '../lib/public-catalogue.ts';
 import type { Property } from '../lib/properties.ts';
 import { createCatalogueHub } from '../lib/catalogue-live.ts';
 import { readStore } from '../lib/store.ts';
@@ -33,7 +36,8 @@ export function createApp(options: { readCatalogue?: () => Promise<Property[]> }
   const app = express();
   app.disable('x-powered-by');
   app.use((_request, response, next) => { response.setHeader('X-Content-Type-Options', 'nosniff'); response.setHeader('X-Robots-Tag', 'noindex, nofollow'); next(); });
-  const catalogue = createCatalogueHub(options.readCatalogue || (async () => (await readStore()).properties));
+  const catalogue = createCatalogueHub(options.readCatalogue || readPublicProperties);
+  const settings = createSettingsHub(async()=>({settings:await readSiteSettings(),seo:await readSeoConfiguration()}));
   app.get('/api/catalogue-revision', async (_request, response) => {
     try { response.setHeader('Cache-Control', 'no-store'); response.json({ revision: await catalogue.check() }); }
     catch { response.status(503).json({ error: 'Catalogue updates are temporarily unavailable.' }); }
@@ -48,16 +52,21 @@ export function createApp(options: { readCatalogue?: () => Promise<Property[]> }
     const unsubscribe = catalogue.subscribe(revision => {
       if (!response.destroyed) response.write('event: catalogue\ndata: ' + JSON.stringify({ revision }) + '\n\n');
     });
+    const unsubscribeSettings = settings.subscribe(revision => {
+      if (!response.destroyed) response.write('event: settings\ndata: ' + JSON.stringify({ revision }) + '\n\n');
+    });
     const heartbeat = setInterval(() => { if (!response.destroyed) response.write(': heartbeat\n\n'); }, 20000);
     heartbeat.unref?.();
-    response.on('close', () => { clearInterval(heartbeat); unsubscribe(); });
+    response.on('close', () => { clearInterval(heartbeat); unsubscribe(); unsubscribeSettings(); });
   });
   app.get('/api/site-settings', async (_request, response) => {
     response.setHeader('Cache-Control', 'no-store');
     try { response.json(await readSiteSettings()); } catch { response.status(503).json({ error: 'Website settings are temporarily unavailable.' }); }
   });
+  app.get('/api/seo-config',async(_req,res)=>{res.setHeader('Cache-Control','no-store');try{const config=await readSeoConfiguration();res.json({...config,articles:config.articles.filter(article=>article.status==='published'),locations:config.locations.filter(location=>location.approved)});}catch{res.status(503).json({error:'Public SEO content is temporarily unavailable.'});}});
+  app.get('/api/seo-redirects',async(_req,res)=>{res.setHeader('Cache-Control','no-store');try{res.json((await readSeoConfiguration()).redirects);}catch{res.status(503).json({error:'Redirect configuration is unavailable.'});}});
   app.get('/api/health', (_request, response) => response.json({ status: 'ok', service: 'gd-homes-backend' }));
-  app.use('/api/admin', createAdminRouter(adapt(media.POST)));
+  app.use('/api/admin', createAdminRouter(adapt(media.POST), undefined, undefined, () => { void catalogue.check().catch(()=>{}); void settings.check().catch(()=>{}); }));
   app.use('/api/property-media', express.raw({ type: () => true, limit: '65mb' }));
   app.use(express.raw({ type: () => true, limit: '1mb' }));
   app.get('/api/properties', adapt(properties.GET));

@@ -1,11 +1,14 @@
 import { readStore, updateStore } from '../lib/store.ts';
+import { readSiteSettings } from '../lib/site-settings.ts';
+import { readPublicProperties } from '../lib/public-catalogue.ts';
+import { companyDealer } from '../lib/company-contact.ts';
 import { isJaipurCity } from '../lib/service-area.ts';
 import { parsePropertySubmission } from '../lib/listing-fields.ts';
 import type { Property } from '../lib/properties.ts';
 import { nextPropertyReference } from '../lib/readable-references.ts';
 
 export async function GET() {
-  try { return Response.json((await readStore()).properties.filter(property => isJaipurCity(property.city) && (!property.status || property.status === 'published')), { headers: { 'Cache-Control': 'no-store' } }); }
+  try { const settings = await readSiteSettings(); return Response.json((await readPublicProperties()).map(property => ({ ...property, dealer: companyDealer(property.dealer, settings) })), { headers: { 'Cache-Control': 'no-store' } }); }
   catch { return Response.json({ error: 'Properties could not be loaded. Please try again.' }, { status: 500 }); }
 }
 export async function POST(request: Request) {

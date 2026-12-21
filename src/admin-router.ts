@@ -1,4 +1,8 @@
 import { storageMode } from '../lib/storage-config.ts';
+import { absoluteUrl } from '../lib/seo.ts';
+import { readSeoConfiguration, saveSeoConfiguration, seoChangeHistory } from '../lib/seo-store.ts';
+import { seoDashboard } from '../lib/seo-dashboard.ts';
+import { readSiteSettings, saveSiteSettings, validateSiteSettings } from '../lib/site-settings.ts';
 import { enquiryCategory, filterEnquiries } from '../lib/enquiry-category.ts';
 ﻿import express, { type RequestHandler } from 'express';
 import { readStore, updateStore } from '../lib/store.ts';
@@ -7,7 +11,7 @@ import { sendEnquiryEmail } from '../lib/enquiry-email.ts';
 import { createSessionManager, readCredential, saveCredential, hashPassword, verifyPassword, sessionLifetime } from './admin-auth.ts';
 import { parseAdminProperty } from './admin-property.ts';
 
-export function createAdminRouter(mediaHandler: RequestHandler, dependencies = { readStore, updateStore, readCredential, saveCredential, sendEnquiryEmail }) {
+export function createAdminRouter(mediaHandler: RequestHandler, dependencies = { readStore, updateStore, readCredential, saveCredential, sendEnquiryEmail }, settingsDependencies = { readSiteSettings, saveSiteSettings }, onWebsiteChanged = () => {}) {
   const router = express.Router(), sessions = createSessionManager();
   const attempts = new Map<string, { count: number; until: number; credentialVersion: string }>();
   const cookieName = 'gd_admin_session';
@@ -51,6 +55,17 @@ export function createAdminRouter(mediaHandler: RequestHandler, dependencies = {
     res.locals.username = credential.username; next();
   });
   router.get('/session', (_req, res) => res.json({ username: res.locals.username }));
+  router.get('/seo',async(_req,res)=>{try{const config=await readSeoConfiguration();res.json({config,report:seoDashboard(await dependencies.readStore(),config),history:await seoChangeHistory()});}catch{res.status(503).json({error:'SEO workspace is temporarily unavailable.'});}});
+  router.put('/seo',async(req,res)=>{try{const config=await saveSeoConfiguration(req.body,res.locals.username);onWebsiteChanged();res.json({config,report:seoDashboard(await dependencies.readStore(),config),history:await seoChangeHistory()});}catch(error){res.status(400).json({error:error instanceof Error?error.message:'SEO configuration could not be saved.'});}});
+  router.get('/site-settings', async (_req, res) => {
+    try { res.json(await settingsDependencies.readSiteSettings()); } catch { res.status(503).json({ error: 'Website settings could not be loaded.' }); }
+  });
+  router.put('/site-settings', async (req, res) => {
+    try { if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) throw new Error('Submit valid website settings.'); validateSiteSettings({ ...await settingsDependencies.readSiteSettings(), ...req.body }); }
+    catch (error) { res.status(400).json({ error: error instanceof Error ? error.message : 'Invalid settings.' }); return; }
+    try { const saved=await settingsDependencies.saveSiteSettings(req.body);onWebsiteChanged();res.json(saved); }
+    catch { res.status(503).json({ error: 'Settings were not saved. Please retry.' }); }
+  });
   router.post('/logout', (req, res) => { sessions.remove(token(req.headers.cookie)); res.clearCookie(cookieName, { ...cookieOptions, maxAge: undefined }); res.json({ success: true }); });
   router.post('/password', async (req, res) => {
     const { currentPassword, newPassword } = req.body || {};
@@ -80,13 +95,14 @@ export function createAdminRouter(mediaHandler: RequestHandler, dependencies = {
       properties.forEach(property => { if (status !== undefined) property.status = status; if (featured !== undefined) property.featured = featured; property.updatedAt = updatedAt; });
       return properties;
     });
+    if(result)onWebsiteChanged();
     res.status(result ? 200 : 404).json(result ? { properties: result, updated: result.length } : { error: 'Some selected properties no longer exist. Refresh and select them again.' });
   });
   router.post('/properties', async (req, res) => {
     try {
       const parsed = parseAdminProperty(req.body);
       await dependencies.updateStore(data => { parsed.property.reference = nextPropertyReference([...data.properties, ...(data.deletedProperties || [])]); data.properties.unshift(parsed.property); data.listingContacts ??= {}; data.listingContacts[parsed.property.id] = parsed.contact; });
-      res.status(201).json(parsed.property);
+      onWebsiteChanged();res.status(201).json(parsed.property);
     } catch (error) { res.status(400).json({ error: error instanceof Error ? error.message : 'Property could not be saved.' }); }
   });
   router.put('/properties/:id', async (req, res) => {
@@ -96,14 +112,14 @@ export function createAdminRouter(mediaHandler: RequestHandler, dependencies = {
         const parsed = parseAdminProperty(req.body, data.properties[index]); data.properties[index] = parsed.property;
         data.listingContacts ??= {}; data.listingContacts[parsed.property.id] = parsed.contact; return parsed.property;
       });
-      res.status(result ? 200 : 404).json(result || { error: 'Property not found.' });
+      if(result)onWebsiteChanged();res.status(result ? 200 : 404).json(result || { error: 'Property not found.' });
     } catch (error) { res.status(400).json({ error: error instanceof Error ? error.message : 'Property could not be saved.' }); }
   });
   router.delete('/properties/:id', async (req, res) => {
     const removed = await dependencies.updateStore(data => { const property = data.properties.find(p => p.id === req.params.id); if (!property) return false;
       data.deletedProperties ??= []; data.deletedProperties.push({ id: property.id, reference: property.reference });
       data.properties = data.properties.filter(p => p.id !== property.id); if (data.listingContacts) delete data.listingContacts[property.id]; return true; });
-    res.status(removed ? 200 : 404).json(removed ? { success: true } : { error: 'Property not found.' });
+    if(removed)onWebsiteChanged();res.status(removed ? 200 : 404).json(removed ? { success: true } : { error: 'Property not found.' });
   });
   router.patch('/enquiries/:id', async (req, res) => {
     const { status, notes } = req.body || {};
@@ -132,7 +148,7 @@ export function createAdminRouter(mediaHandler: RequestHandler, dependencies = {
     const rows = [['Category', 'Reference', 'Received', 'Name', 'Email', 'Phone', 'Property', 'Property reference', 'Purpose', 'Location', 'Message', 'Status', 'Notes', 'Email delivery'], ...selected.map(e => [enquiryCategory(e) === 'property' ? 'Property enquiry' : 'Contact enquiry', e.reference, e.createdAt, e.name, e.email, e.phone, e.propertySnapshot?.title, e.propertySnapshot?.reference, e.purpose || e.propertySnapshot?.purpose, e.location || e.propertySnapshot?.location, e.message, e.status || 'new', e.notes, e.emailDelivery?.status])];
     res.setHeader('Content-Disposition', `attachment; filename="gd-homes-${category || 'all'}-enquiries.csv"`); res.type('text/csv').send('\uFEFF' + rows.map(row => row.map(cell).join(',')).join('\r\n'));
   });
-  router.get('/settings', (_req, res) => res.json({ storageMode: storageMode(), database: storageMode() === 'mongodb' ? process.env.MONGODB_DB || 'gdhomes' : '', propertyCustomizationVersion: 1, username: res.locals.username, emailConfigured: Boolean(process.env.SMTP_USER && process.env.SMTP_PASS && process.env.ENQUIRY_EMAIL_TO), enquiryRecipient: process.env.ENQUIRY_EMAIL_TO || '', publicWebsite: process.env.PUBLIC_SITE_URL || 'http://localhost:3000' }));
+  router.get('/settings', (_req, res) => res.json({ storageMode: storageMode(), database: storageMode() === 'mongodb' ? process.env.MONGODB_DB || 'gdhomes' : '', propertyCustomizationVersion: 1, username: res.locals.username, emailConfigured: Boolean(process.env.SMTP_USER && process.env.SMTP_PASS && process.env.ENQUIRY_EMAIL_TO), enquiryRecipient: process.env.ENQUIRY_EMAIL_TO || '', publicWebsite: absoluteUrl('/')?.replace(/\/$/, '') || 'https://gdhomes.in' }));
   router.post('/media', express.raw({ type: () => true, limit: '65mb' }), mediaHandler);
   router.use((_req, res) => res.status(404).json({ error: 'Admin endpoint not found.' }));
   return router;
