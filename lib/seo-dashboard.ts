@@ -1,12 +1,13 @@
+import {propertyPath} from './property-url.ts';
 import type { Store } from './store.ts';
 import type { SeoConfiguration } from './seo-registry.ts';
-import { contentEligibility, matchingInventory, publicInventory, propertyUrl, localityUrl } from './seo-policy.ts';
+import { contentEligibility, matchingInventory, publicInventory, localityUrl } from './seo-policy.ts';
 import { hasMapPoint } from './nearby.ts';
 export function seoDashboard(data:Store,config:SeoConfiguration){
   const inventory=publicInventory(data.properties);
   const issues:{severity:'Critical'|'High'|'Medium'|'Low';path:string;message:string}[]=[];
   const titles=new Map<string,string>();
-  for(const property of inventory){const path=propertyUrl(property.id),title=property.seo?.title||`${property.title} in ${property.locality}, Jaipur`;
+  for(const property of inventory){const path=propertyPath(property),title=property.seo?.title||`${property.title} in ${property.locality}, Jaipur`;
     if(titles.has(title))issues.push({severity:'High',path,message:`Duplicate listing title also used at ${titles.get(title)}`});titles.set(title,path);
     if(!property.image)issues.push({severity:'High',path,message:'Missing listing image'});
     if(property.description.trim().length<100)issues.push({severity:'Medium',path,message:'Listing description needs more supplied property details'});
