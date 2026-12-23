@@ -20,6 +20,10 @@ export async function savePropertyMedia(files: File[], brochure: boolean) {
     const bytes = new Uint8Array(await file.arrayBuffer());
     const extension = mediaExtension(bytes);
     if (!extension || (brochure ? extension !== 'pdf' : extension === 'pdf')) throw new Error(brochure ? 'Upload a PDF brochure.' : 'Upload JPG, PNG or WebP images.');
+    const mime={jpg:'image/jpeg',png:'image/png',webp:'image/webp',pdf:'application/pdf'}[extension];
+    if(file.type&&file.type!==mime)throw new Error('The file content does not match its declared type.');
+    const suffix=file.name.toLowerCase().split('.').at(-1);
+    if(!suffix||(extension==='jpg'?!['jpg','jpeg'].includes(suffix):suffix!==extension))throw new Error('Use the correct file extension for this upload.');
     prepared.push({ bytes, name: `${randomUUID()}.${extension}` });
   }
   if (storageMode() === 'mongodb') {

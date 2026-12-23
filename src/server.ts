@@ -26,6 +26,9 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
     catch { console.error('Storage connection failed. Check DATA_STORAGE, MONGODB_URI, Atlas database access and Network Access. No local fallback was used.'); process.exitCode = 1; ready = false; await closeMongo().catch(() => {}); }
     if (ready) {
     const server = createApp().listen(port, '127.0.0.1');
+    server.requestTimeout=120000;
+    server.headersTimeout=15000;
+    server.keepAliveTimeout=5000;
     server.once('listening', () => console.log(`GD Homes backend: http://127.0.0.1:${port}\nHealth: http://127.0.0.1:${port}/api/health`));
     server.on('error', async (error: NodeJS.ErrnoException) => {
       // Two watch processes can pass the initial check at the same time.

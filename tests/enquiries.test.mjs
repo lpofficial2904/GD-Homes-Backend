@@ -1,3 +1,5 @@
+import * as requestTypes from '../lib/enquiry-request.ts';
+import * as propertyUrls from '../lib/property-url.ts';
 ﻿import { defaultSiteSettings } from '../lib/public-business.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +10,7 @@ const ts = require('typescript');
 function load(relative, imports = {}) {
   const code = ts.transpileModule(readFileSync(new URL(relative, import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const compiled = { exports: {} };
-  new Function('require', 'module', 'exports', code)(key => { key = key.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/'); if (key in imports) return imports[key]; if (key === './site-settings') return { readSiteSettings: async () => defaultSiteSettings }; if (key === './public-business') return { defaultSiteSettings }; if (key === './enquiry-category') return load('../lib/enquiry-category.ts'); throw new Error(key); }, compiled, compiled.exports);
+  new Function('require', 'module', 'exports', code)(key => { key = key.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/'); if(key==='./enquiry-request')return requestTypes; if (key in imports) return imports[key]; if (key === './site-settings') return { readSiteSettings: async () => defaultSiteSettings }; if (key === './public-business') return { defaultSiteSettings }; if (key === './enquiry-category') return load('../lib/enquiry-category.ts'); throw new Error(key); }, compiled, compiled.exports);
   return compiled.exports;
 }
 const companyContact = load('../lib/company-contact.ts');
@@ -22,10 +24,18 @@ function api(emailStatus = 'sent') {
   const property = { id: 'vizata', title: 'VIZATA ENCLAVE', type: 'Plot', purpose: 'Buy', locality: 'Sanganer', city: 'Jaipur', area: 630, price: 1603000, pricing: { ratePerGaj: 22900 }, plotOffer: { minGaj: 70, maxGaj: 100 }, dealer: { name: 'Listing Dealer', phone: '+919111111111', whatsapp: '+919222222222' } };
   const data = { properties: [property, { ...property, id: 'other', title: 'Another property', dealer: { name: 'Other Dealer', whatsapp: '+919333333333' } }], enquiries: [] };
   const emails = [];
-  const { POST } = load('../routes/enquiries.ts', { '@shared/lead-attribution': load('../lib/lead-attribution.ts'), '@shared/readable-references': references, '@shared/site-settings': { readSiteSettings: async () => ({ whatsapp:'+919828325258' }) }, '@shared/store': { updateStore: async mutate => mutate(data) }, '@shared/property-enquiry-message': enquiryHelpers, '@shared/seo': { absoluteUrl: path => `https://gdhomes.com${path}` }, '@shared/enquiry-email': { sendEnquiryEmail: async enquiry => { emails.push(enquiry); return { status: emailStatus, recipient: 'office@example.com', ...(emailStatus === 'sent' ? { messageId: 'test-message' } : { errorCode: 'EAUTH' }) }; } } });
+  const { POST } = load('../routes/enquiries.ts', { '@shared/enquiry-request':requestTypes,'@shared/property-url':propertyUrls, '@shared/lead-attribution': load('../lib/lead-attribution.ts'), '@shared/readable-references': references, '@shared/site-settings': { readSiteSettings: async () => ({ whatsapp:'+919828325258' }) }, '@shared/store': { updateStore: async mutate => mutate(data) }, '@shared/property-enquiry-message': enquiryHelpers, '@shared/seo': { absoluteUrl: path => `https://gdhomes.com${path}` }, '@shared/enquiry-email': { sendEnquiryEmail: async enquiry => { emails.push(enquiry); return { status: emailStatus, recipient: 'office@example.com', ...(emailStatus === 'sent' ? { messageId: 'test-message' } : { errorCode: 'EAUTH' }) }; } } });
   return { data, emails, post: body => POST(new Request('http://localhost/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })) };
 }
 const valid = { name: 'Test Customer', email: 'customer@example.com', phone: '9999999999', message: 'Please share details.' };
+test('request intent and preferred visit date persist privately; malformed requests cannot save or email',async()=>{
+ const {data,emails,post}=api();
+ const date=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+ assert.equal((await post({...valid,propertyId:'vizata',requestKind:'site_visit',preferredDate:date})).status,201);
+ assert.deepEqual(data.enquiries[0].request,{kind:'site_visit',preferredDate:date});
+ for(const request of [{requestKind:'bad'},{requestKind:'callback',preferredDate:date},{requestKind:'site_visit',preferredDate:'2020-01-01'}])assert.equal((await post({...valid,enquiryType:'general',...request})).status,400);
+ assert.equal(data.enquiries.length,1);assert.equal(emails.length,1);
+});
 test('duplicate enquiries and honeypots cannot create extra notifications',async()=>{
  const {data,emails,post}=api();
  assert.equal((await post({...valid,enquiryType:'general',website:'spam.example'})).status,400);
@@ -84,7 +94,8 @@ test('the dealer message uses the requested listing and server-owned details', a
   assert.equal(link.hostname, 'wa.me');
   assert.equal(link.pathname, '/919828325258');
   const message = link.searchParams.get('text');
-  for (const detail of ['VIZATA ENCLAVE', 'Reference: vizata', 'Sanganer, Jaipur', '22,900', '/ gaj', '70-100 gaj', 'https://gdhomes.com/properties/vizata', valid.name, valid.email, valid.phone, valid.message]) assert.ok(message.includes(detail), detail);
+  for (const detail of ['VIZATA ENCLAVE', 'Reference: vizata', 'Sanganer, Jaipur', '22,900', '/ gaj', '70-100 gaj', 'https://gdhomes.com/jaipur/sanganer/plots/vizata-enclave']) assert.ok(message.includes(detail), detail);
+  for(const privateValue of [valid.name,valid.email,valid.phone,valid.message])assert.ok(!message.includes(privateValue));
   assert.ok(!message.includes('Forged title'));
   assert.ok(!message.includes('Another property'));
   assert.equal(data.enquiries[0].propertySnapshot.id, 'vizata');
@@ -101,7 +112,7 @@ test('each listing delivers to the company contact and rentals include the month
   const message = link.searchParams.get('text');
   assert.ok(message.includes('For rent'));
   assert.ok(message.includes('25,000 / month'));
-  assert.ok(message.includes('https://gdhomes.com/properties/other'));
+  assert.ok(message.includes('https://gdhomes.com/jaipur/sanganer/flats/another-property'));
   assert.ok(!message.includes('VIZATA ENCLAVE'));
 });
 
@@ -119,7 +130,7 @@ test('an empty message still requests the opened property price, availability an
   const response = await post({ ...valid, propertyId: 'vizata', message: '   ' });
   assert.equal(response.status, 201);
   const message = new URL((await response.json()).whatsappUrl).searchParams.get('text');
-  for (const text of ['VIZATA ENCLAVE', 'latest asking price', 'availability', 'complete property details', 'site-visit options', valid.phone]) assert.ok(message.includes(text), text);
+  for (const text of ['VIZATA ENCLAVE', 'latest asking price', 'availability', 'complete property details', 'site-visit options']) assert.ok(message.includes(text), text);
   assert.ok(data.enquiries[0].message.includes('VIZATA ENCLAVE'));
   assert.ok(data.enquiries[0].message.includes('latest asking price'));
 });

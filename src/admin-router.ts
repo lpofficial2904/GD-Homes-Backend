@@ -1,3 +1,5 @@
+import {safeValidationError} from '../lib/safe-error.ts';
+import {assignPropertyRoutes,changePropertySlug} from '../lib/property-url.ts';
 import { storageMode } from '../lib/storage-config.ts';
 import { absoluteUrl } from '../lib/seo.ts';
 import { readSeoConfiguration, saveSeoConfiguration, seoChangeHistory } from '../lib/seo-store.ts';
@@ -56,13 +58,13 @@ export function createAdminRouter(mediaHandler: RequestHandler, dependencies = {
   });
   router.get('/session', (_req, res) => res.json({ username: res.locals.username }));
   router.get('/seo',async(_req,res)=>{try{const config=await readSeoConfiguration();res.json({config,report:seoDashboard(await dependencies.readStore(),config),history:await seoChangeHistory()});}catch{res.status(503).json({error:'SEO workspace is temporarily unavailable.'});}});
-  router.put('/seo',async(req,res)=>{try{const config=await saveSeoConfiguration(req.body,res.locals.username);onWebsiteChanged();res.json({config,report:seoDashboard(await dependencies.readStore(),config),history:await seoChangeHistory()});}catch(error){res.status(400).json({error:error instanceof Error?error.message:'SEO configuration could not be saved.'});}});
+  router.put('/seo',async(req,res)=>{try{const config=await saveSeoConfiguration(req.body,res.locals.username);onWebsiteChanged();res.json({config,report:seoDashboard(await dependencies.readStore(),config),history:await seoChangeHistory()});}catch(error){res.status(400).json({error:safeValidationError(error,'SEO configuration could not be saved.')});}});
   router.get('/site-settings', async (_req, res) => {
     try { res.json(await settingsDependencies.readSiteSettings()); } catch { res.status(503).json({ error: 'Website settings could not be loaded.' }); }
   });
   router.put('/site-settings', async (req, res) => {
     try { if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) throw new Error('Submit valid website settings.'); validateSiteSettings({ ...await settingsDependencies.readSiteSettings(), ...req.body }); }
-    catch (error) { res.status(400).json({ error: error instanceof Error ? error.message : 'Invalid settings.' }); return; }
+    catch (error) { res.status(400).json({ error: safeValidationError(error,'Invalid settings.') }); return; }
     try { const saved=await settingsDependencies.saveSiteSettings(req.body);onWebsiteChanged();res.json(saved); }
     catch { res.status(503).json({ error: 'Settings were not saved. Please retry.' }); }
   });
@@ -101,19 +103,19 @@ export function createAdminRouter(mediaHandler: RequestHandler, dependencies = {
   router.post('/properties', async (req, res) => {
     try {
       const parsed = parseAdminProperty(req.body);
-      await dependencies.updateStore(data => { parsed.property.reference = nextPropertyReference([...data.properties, ...(data.deletedProperties || [])]); data.properties.unshift(parsed.property); data.listingContacts ??= {}; data.listingContacts[parsed.property.id] = parsed.contact; });
+      await dependencies.updateStore(data => { parsed.property.reference = nextPropertyReference([...data.properties, ...(data.deletedProperties || [])]); assignPropertyRoutes([...data.properties,parsed.property]); if(req.body.property?.urlSlug)changePropertySlug(parsed.property,String(req.body.property.urlSlug),data.properties);data.properties.unshift(parsed.property); data.listingContacts ??= {}; data.listingContacts[parsed.property.id] = parsed.contact; });
       onWebsiteChanged();res.status(201).json(parsed.property);
-    } catch (error) { res.status(400).json({ error: error instanceof Error ? error.message : 'Property could not be saved.' }); }
+    } catch (error) { res.status(400).json({ error: safeValidationError(error,'Property could not be saved.') }); }
   });
   router.put('/properties/:id', async (req, res) => {
     try {
       const result = await dependencies.updateStore(data => {
         const index = data.properties.findIndex(p => p.id === req.params.id); if (index < 0) return null;
-        const parsed = parseAdminProperty(req.body, data.properties[index]); data.properties[index] = parsed.property;
+        const parsed = parseAdminProperty(req.body, data.properties[index]); parsed.property.route=data.properties[index].route;assignPropertyRoutes(data.properties);parsed.property.route=data.properties[index].route;if(req.body.property?.urlSlug!==undefined)changePropertySlug(parsed.property,String(req.body.property.urlSlug),data.properties);data.properties[index] = parsed.property;
         data.listingContacts ??= {}; data.listingContacts[parsed.property.id] = parsed.contact; return parsed.property;
       });
       if(result)onWebsiteChanged();res.status(result ? 200 : 404).json(result || { error: 'Property not found.' });
-    } catch (error) { res.status(400).json({ error: error instanceof Error ? error.message : 'Property could not be saved.' }); }
+    } catch (error) { res.status(400).json({ error: safeValidationError(error,'Property could not be saved.') }); }
   });
   router.delete('/properties/:id', async (req, res) => {
     const removed = await dependencies.updateStore(data => { const property = data.properties.find(p => p.id === req.params.id); if (!property) return false;

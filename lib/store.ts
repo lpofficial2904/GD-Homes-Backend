@@ -1,3 +1,4 @@
+import type {EnquiryRequest} from './enquiry-request.ts';
 ﻿import type { LeadAttribution } from './lead-attribution.ts';
 import { storageMode } from './storage-config.ts';
 import { applyCompanyContact } from './company-contact.ts';
@@ -8,7 +9,7 @@ import type { ListingContact } from './listing-fields.ts';
 import type { PropertyEnquirySnapshot } from './property-enquiry-message.ts';
 import { ensureReadableReferences } from './readable-references.ts';
 export type EnquiryEmailDelivery = { status: 'pending' | 'sent' | 'failed' | 'not_configured'; recipient?: string; messageId?: string; attemptedAt?: string; errorCode?: string };
-export type Enquiry = { attribution?: LeadAttribution; status?: 'new' | 'contacted' | 'site_visit' | 'closed'; notes?: string; updatedAt?: string; id: string; reference?: string; propertyId: string | null; enquiryType?: 'general' | 'property'; propertySnapshot?: PropertyEnquirySnapshot; purpose?: 'Buy' | 'Sell' | 'Rent'; location?: string; name: string; email: string; phone: string; message: string; createdAt: string; emailDelivery?: EnquiryEmailDelivery };
+export type Enquiry = { request?:EnquiryRequest; attribution?: LeadAttribution; status?: 'new' | 'contacted' | 'site_visit' | 'closed'; notes?: string; updatedAt?: string; id: string; reference?: string; propertyId: string | null; enquiryType?: 'general' | 'property'; propertySnapshot?: PropertyEnquirySnapshot; purpose?: 'Buy' | 'Sell' | 'Rent'; location?: string; name: string; email: string; phone: string; message: string; createdAt: string; emailDelivery?: EnquiryEmailDelivery };
 export type Store = { deletedProperties?: { id: string; reference?: string }[]; properties: Property[]; enquiries: Enquiry[]; listingContacts?: Record<string, ListingContact> };
 const directory = path.join(process.cwd(), 'data');
 const filename = path.join(directory, 'gd-homes.json');

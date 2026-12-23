@@ -1,3 +1,4 @@
+import {requestLabels} from './enquiry-request.ts';
 import { enquiryCategory } from './enquiry-category.ts';
 import { readSiteSettings } from './site-settings.ts';
 import { defaultSiteSettings } from './public-business.ts';
@@ -13,6 +14,7 @@ export function enquiryEmailContent(enquiry: Enquiry, business = defaultSiteSett
   const callPhone = /^\d{10}$/.test(cleanedPhone) ? `+91${cleanedPhone}` : /^\+?[1-9]\d{6,14}$/.test(cleanedPhone) ? cleanedPhone : '';
   const callButton = callPhone ? `<table role="presentation" style="margin:20px 0 24px;border-collapse:collapse"><tr><td style="background:#173c30;border-radius:8px;text-align:center"><a href="tel:${callPhone}" style="display:inline-block;padding:15px 26px;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;line-height:1.4">Call customer</a></td></tr></table><p style="margin:0 0 20px;font-size:12px;line-height:1.7;color:#7b8871">Call ${escapeHtml(enquiry.name)} on ${escapeHtml(enquiry.phone)}.</p>` : '';
   const rows = [
+    ['Request type',requestLabels[enquiry.request?.kind||'details']],['Preferred visit date',enquiry.request?.preferredDate||'Not specified'],
     ['Enquiry reference', enquiry.reference || enquiry.id],
     ['Enquiry category', propertyEnquiry ? 'Property enquiry' : 'Contact enquiry'],
     ['Received', new Date(enquiry.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'],

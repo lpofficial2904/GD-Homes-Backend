@@ -61,3 +61,15 @@ test('shared catalogue hub broadcasts one revision per change and cleans up subs
     offSecond(); properties = []; await hub.check(); assert.equal(first.length, 3); assert.equal(second.length, 2);
   } finally { offFirst(); offSecond(); }
 });
+
+test('polling returns configuration revisions for settings/SEO changes and survives configuration outages',async()=>{
+ let configuration={settings:{phone:'original'},seo:{title:'Original'}};let fail=false;
+ const app=createApp({readCatalogue:async()=>[property],readPublicConfiguration:async()=>{if(fail)throw Error('Unavailable');return configuration;}});
+ const server=app.listen(0,'127.0.0.1');await new Promise(resolve=>server.once('listening',resolve));const url=`http://127.0.0.1:${server.address().port}/api/catalogue-revision`;
+ try{const read=async()=>{const response=await fetch(url);assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');return response.json();};
+ const first=await read();assert.match(first.settingsRevision,/^[a-f0-9]{64}$/);
+ configuration={...configuration,settings:{phone:'updated'}};const second=await read();assert.notEqual(second.settingsRevision,first.settingsRevision);assert.equal(second.revision,first.revision);
+ configuration={...configuration,seo:{title:'Edited title'}};const third=await read();assert.notEqual(third.settingsRevision,second.settingsRevision);
+ fail=true;const offline=await read();assert.equal(offline.revision,first.revision);assert.equal(offline.settingsRevision,undefined);fail=false;assert.equal((await read()).settingsRevision,third.settingsRevision);
+ }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
+});

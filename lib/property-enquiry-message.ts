@@ -22,9 +22,7 @@ export function propertyEnquiryDetails(property: Property, url: string, customer
     `Hello ${snapshot.dealerName || 'GD Homes'}, I would like to enquire about this property:`, '',
     `Property: ${snapshot.title}`, `Reference: ${snapshot.reference || snapshot.id}`, `Type: ${snapshot.type} · ${snapshot.purpose}`,
     `Location: ${snapshot.location}`, `Price: ${snapshot.price}`, `Area: ${snapshot.area}`, `Property link: ${snapshot.url}`, '',
-    `Customer: ${customer.name}`, `Phone: ${customer.phone}`, `Email: ${customer.email}`,
-    '', `Customer request: ${enquiryMessage}`,
-    '', 'Please contact the customer at the phone number above to discuss this property’s current price and further details.',
+    'Please contact me with the latest asking price, availability, complete property details and site-visit options.',
   ].join('\n');
   const number = whatsapp.replace(/\D/g, '');
   const whatsappUrl = /^\d{7,15}$/.test(number) ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : undefined;

@@ -1,4 +1,6 @@
 import { readSiteSettings } from '../lib/site-settings.ts';
+import {configureApiSecurity} from './api-security.ts';
+import {publicPropertyBySlug} from '../lib/property-slug-api.ts';
 import { createSettingsHub } from '../lib/settings-live.ts';
 import { readSeoConfiguration } from '../lib/seo-store.ts';
 import { readPublicProperties } from '../lib/public-catalogue.ts';
@@ -32,14 +34,15 @@ export function adapt(handler: Handler) {
   };
 }
 
-export function createApp(options: { readCatalogue?: () => Promise<Property[]> } = {}) {
+export function createApp(options: { readCatalogue?: () => Promise<Property[]>; readPublicConfiguration?: () => Promise<unknown> } = {}) {
   const app = express();
   app.disable('x-powered-by');
+  configureApiSecurity(app);
   app.use((_request, response, next) => { response.setHeader('X-Content-Type-Options', 'nosniff'); response.setHeader('X-Robots-Tag', 'noindex, nofollow'); next(); });
   const catalogue = createCatalogueHub(options.readCatalogue || readPublicProperties);
-  const settings = createSettingsHub(async()=>({settings:await readSiteSettings(),seo:await readSeoConfiguration()}));
+  const settings = createSettingsHub(options.readPublicConfiguration || (async()=>({settings:await readSiteSettings(),seo:await readSeoConfiguration()})));
   app.get('/api/catalogue-revision', async (_request, response) => {
-    try { response.setHeader('Cache-Control', 'no-store'); response.json({ revision: await catalogue.check() }); }
+    try { response.setHeader('Cache-Control', 'no-store'); const [revision,configuration]=await Promise.all([catalogue.check(),settings.check().catch(()=>undefined)]);response.json({revision,...(configuration?{settingsRevision:configuration}:{})}); }
     catch { response.status(503).json({ error: 'Catalogue updates are temporarily unavailable.' }); }
   });
   app.get('/api/catalogue-events', (_request, response) => {
@@ -70,6 +73,7 @@ export function createApp(options: { readCatalogue?: () => Promise<Property[]> }
   app.use('/api/property-media', express.raw({ type: () => true, limit: '65mb' }));
   app.use(express.raw({ type: () => true, limit: '1mb' }));
   app.get('/api/properties', adapt(properties.GET));
+  app.get('/api/properties/by-slug/:city/:area/:type/:slug',async(req,res)=>{try{const result=await publicPropertyBySlug([req.params.city,req.params.area,req.params.type,req.params.slug]);res.status(result.status).json(result);}catch{res.status(503).json({error:'Property lookup is temporarily unavailable.'});}});
   app.post('/api/properties', adapt(properties.POST));
   app.post('/api/enquiries', adapt(enquiries.POST));
   app.post('/api/location', adapt(location.POST));

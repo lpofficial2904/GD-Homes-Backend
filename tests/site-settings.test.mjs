@@ -24,8 +24,8 @@ test('JSON settings persist across reads and failed saves preserve the last good
   process.chdir(directory); process.env.DATA_STORAGE='json';
   try {
     assert.equal((await readSiteSettings()).phone,defaultSiteSettings.phone);
-    await saveSiteSettings({phone:'+919876543210',whatsapp:'+919999999999',name:'Test Company'});
-    const saved = await readSiteSettings(); assert.equal(saved.name,'Test Company'); assert.equal(saved.whatsapp,'+919999999999');
+    await saveSiteSettings({phone:'+919876543210',whatsapp:'+919999999999',name:'Test Company',categoriesJson:JSON.stringify([{id:'plots',type:'Plot',name:'Managed plots',detail:'Managed plot category',enabled:true}]),servicesJson:JSON.stringify([{id:'test-service',label:'For buyers',title:'Managed service',text:'A real managed service description for this isolated settings test.',href:'/jaipur/buy',link:'Explore properties',enabled:true}]),faqsJson:JSON.stringify([{id:'test-faq',q:'Managed question?',a:'Managed answer in the isolated test store.'}])});
+    const saved = await readSiteSettings(); assert.equal(JSON.parse(saved.categoriesJson)[0].name,'Managed plots'); assert.equal(JSON.parse(saved.servicesJson)[0].title,'Managed service'); assert.equal(JSON.parse(saved.faqsJson)[0].q,'Managed question?'); assert.equal(saved.name,'Test Company'); assert.equal(saved.whatsapp,'+919999999999');
     await assert.rejects(saveSiteSettings({email:'not-an-email'}));
     assert.equal((await readSiteSettings()).phone,saved.phone);
   } finally {

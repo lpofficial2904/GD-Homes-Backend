@@ -20,11 +20,13 @@ test('authenticated SEO save persists, records history and signals website refre
   const origin=`http://127.0.0.1:${server.address().port}`,headers={Origin:'http://localhost:3002','X-Admin-Request':'1','Content-Type':'application/json'};
   const login=await fetch(origin+'/api/admin/login',{method:'POST',headers,body:JSON.stringify({username:'editor',password})});assert.equal(login.status,200);
   headers.Cookie=login.headers.get('set-cookie').split(';')[0];
-  const config=await readSeoConfiguration();config.pages=[{path:'/buy-property-in-jaipur',title:'Jaipur homes and plots for sale',description:'Compare supplied home and plot details in Jaipur before requesting a site visit.',noindex:false,keyword:'buy property in Jaipur'}];
+  const config=await readSeoConfiguration();config.pages=[{path:'/buy-property-in-jaipur',title:'Jaipur homes and plots for sale',description:'Compare supplied home and plot details in Jaipur before requesting a site visit.',noindex:false,keyword:'buy property in Jaipur',secondaryKeywords:['homes for sale in Jaipur'],semanticKeywords:['asking price comparison']}];
   const save=body=>fetch(origin+'/api/admin/seo',{method:'PUT',headers,body:JSON.stringify(body)});
   const response=await save(config);assert.equal(response.status,200);
   const saved=await response.json();assert.equal(saved.config.pages[0].title,config.pages[0].title);
   assert.equal((await readSeoConfiguration()).pages[0].keyword,'buy property in Jaipur');
+  assert.deepEqual((await readSeoConfiguration()).pages[0].secondaryKeywords,['homes for sale in Jaipur']);
+  assert.deepEqual((await readSeoConfiguration()).pages[0].semanticKeywords,['asking price comparison']);
   assert.equal((await seoChangeHistory())[0].actor,'editor');assert.equal(refreshed,1);
   assert.equal((await save({...config,redirects:[{from:'/unsafe',to:'https://elsewhere.example'}]})).status,400);
   assert.equal((await seoChangeHistory()).length,1);assert.equal(refreshed,1);

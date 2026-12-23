@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import { enquiryEmailContent } from '../lib/enquiry-email.ts';
 
 const enquiry = { id: 'sample', propertyId: null, enquiryType: 'general', name: 'Sample customer', email: 'customer@example.com', phone: '99999 99999', message: 'Please call me.', createdAt: '2026-12-18T08:00:00Z' };
+test('private notification includes the visit preference without claiming a confirmed booking',()=>{
+ const email=enquiryEmailContent({...enquiry,request:{kind:'site_visit',preferredDate:'2026-12-24'}});
+ assert.ok(email.text.includes('Site visit request'));assert.ok(email.text.includes('2026-12-24'));assert.ok(!email.text.includes('Booking confirmed'));
+});
 test('property and contact enquiry emails link the call button to the customer', () => {
   for (const propertyId of [null, 'property-one']) {
     const email = enquiryEmailContent({ ...enquiry, propertyId });

@@ -1,3 +1,4 @@
+import {assignPropertyRoutes} from '../lib/property-url.ts';
 import { readStore, updateStore } from '../lib/store.ts';
 import { readSiteSettings } from '../lib/site-settings.ts';
 import { readPublicProperties } from '../lib/public-catalogue.ts';
@@ -21,7 +22,7 @@ export async function POST(request: Request) {
   try {
     await updateStore(data => {
       property.reference = nextPropertyReference([...data.properties, ...(data.deletedProperties || [])]);
-      data.properties.unshift(property);
+      assignPropertyRoutes([...data.properties,property]);data.properties.unshift(property);
       data.listingContacts ??= {};
       data.listingContacts[property.id] = parsed.contact;
     });

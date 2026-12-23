@@ -1,3 +1,5 @@
+import {parseEnquiryRequest} from '../lib/enquiry-request.ts';
+import {propertyPath as canonicalPropertyPath} from '../lib/property-url.ts';
 import { updateStore, type Enquiry } from '../lib/store.ts';
 import { readSiteSettings } from '../lib/site-settings.ts';
 import { propertyEnquiryDetails } from '../lib/property-enquiry-message.ts';
@@ -20,17 +22,18 @@ export async function POST(request: Request) {
     const location = typeof body.location === 'string' ? body.location.trim() : '';
     if ((body.purpose !== undefined && !['Buy', 'Sell', 'Rent'].includes(purpose)) || (body.location !== undefined && (location.length < 2 || location.length > 100))) return Response.json({ error: 'Please select Buy, Sell or Rent and enter a valid preferred locality.' }, { status: 400 });
     if (name.length < 2 || name.length > 100 || email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^[+\d\s()-]{7,20}$/.test(phone) || message.length > 2000) return Response.json({ error: 'Please enter a valid name, email and phone number.' }, { status: 400 });
+    let enquiryRequest;try{enquiryRequest=parseEnquiryRequest(body);}catch(error){return Response.json({error:(error as Error).message},{status:400});}
     const settings = await readSiteSettings();
     const attribution=sanitizeAttribution(body.attribution);
     const result = await updateStore(data => {
-      const property = general ? undefined : data.properties.find(property => property.id === body.propertyId && (!property.status || property.status === 'published'));
+      const property = general ? undefined : data.properties.find(property => property.id === body.propertyId && (!property.availability||property.availability==='available') && (!property.status || property.status === 'published'));
       if (!general && !property) return null;
       const recent=data.enquiries.filter(enquiry=>enquiry.email.toLowerCase()===email.toLowerCase()&&Date.now()-Date.parse(enquiry.createdAt)<600000);
       if(recent.length>=6)return {blocked:'Please wait a few minutes before sending another enquiry.',status:429} as const;
-      if(recent.some(enquiry=>Date.now()-Date.parse(enquiry.createdAt)<60000&&enquiry.propertyId===(general?null:body.propertyId)&&enquiry.purpose===(purpose||undefined)&&enquiry.location===(location||undefined)))return {blocked:'Your enquiry has already been received. Please allow time for a reply.',status:409} as const;
-      const propertyPath = property ? `/properties/${encodeURIComponent(property.id)}` : '';
+      if(recent.some(enquiry=>Date.now()-Date.parse(enquiry.createdAt)<60000&&enquiry.propertyId===(general?null:body.propertyId)&&enquiry.purpose===(purpose||undefined)&&enquiry.location===(location||undefined)&&(!enquiry.request||enquiry.request.kind===enquiryRequest.kind)))return {blocked:'Your enquiry has already been received. Please allow time for a reply.',status:409} as const;
+      const propertyPath = property ? canonicalPropertyPath(property) : '';
       const details = property ? propertyEnquiryDetails(property, absoluteUrl(propertyPath) || new URL(propertyPath, request.url).href, { name, email, phone, message }, settings.whatsapp) : undefined;
-      const enquiry: Enquiry = { id: crypto.randomUUID(), propertyId: general ? null : body.propertyId, enquiryType: general ? 'general' : 'property', ...(details ? { propertySnapshot: details.snapshot } : {}), ...(purpose ? { purpose: purpose as 'Buy' | 'Sell' | 'Rent' } : {}), ...(location ? { location } : {}), name, email, phone, message: details?.enquiryMessage || message, createdAt: new Date().toISOString(), emailDelivery: { status: 'pending' } };
+      const enquiry: Enquiry = {request:enquiryRequest, id: crypto.randomUUID(), propertyId: general ? null : body.propertyId, enquiryType: general ? 'general' : 'property', ...(details ? { propertySnapshot: details.snapshot } : {}), ...(purpose ? { purpose: purpose as 'Buy' | 'Sell' | 'Rent' } : {}), ...(location ? { location } : {}), name, email, phone, message: details?.enquiryMessage || message, createdAt: new Date().toISOString(), emailDelivery: { status: 'pending' } };
       enquiry.reference = nextEnquiryReference(data.enquiries, enquiry.createdAt);
       if(attribution)enquiry.attribution=attribution;
       data.enquiries.push(enquiry);

@@ -29,6 +29,15 @@ test('private admin data and mutations require a session and a trusted origin', 
   const response = await login(); assert.equal(response.status, 200); assert.match(response.headers.get('set-cookie'), /HttpOnly/i); assert.match(response.headers.get('set-cookie'), /SameSite=Strict/i);
   assert.equal((await request('/data')).status, 200); await request('/logout', 'POST'); assert.equal((await request('/data')).status, 401);
 }));
+
+test('property SEO overrides validate image/indexing inputs and retain them across older editor saves',()=>{
+ const property=parseAdminProperty({property:{...sample,seo:{title:'Jaipur home',description:'Supplied property details for this Jaipur listing.',noindex:true,socialImage:'https://gdhomes.in/images/home.jpg'}}}).property;
+ assert.equal(property.seo.noindex,true);assert.equal(property.seo.socialImage,'https://gdhomes.in/images/home.jpg');
+ const updated=parseAdminProperty({property:{...property,seo:{title:'Edited title',description:''}}},property).property;
+ assert.equal(updated.seo.noindex,true);assert.equal(updated.seo.socialImage,property.seo.socialImage);
+ assert.throws(()=>parseAdminProperty({property:{...sample,seo:{title:'',description:'',noindex:'false'}}}));
+ assert.throws(()=>parseAdminProperty({property:{...sample,seo:{title:'',description:'',socialImage:'javascript:alert(1)'}}}));
+});
 test('sign-in attempts are limited without a default or bypass password', async () => fixture(async ({ request, login }) => {
   for (let i = 0; i < 5; i++) assert.equal((await request('/login', 'POST', { username: 'admin', password: 'wrong' })).status, 401);
   assert.equal((await login()).status, 429);
@@ -125,3 +134,14 @@ test('property and contact CSV exports remain separate and respect current filte
   assert.ok(!filtered.includes('CONTACT-ONLY-CUSTOMER'));
   assert.equal((await request('/enquiries.csv?category=invalid')).status, 400);
 }));
+
+test('property keyword overrides validate and survive an older editor save',()=>{
+ const property=parseAdminProperty({property:{...sample,seo:{title:'',description:'',primaryKeyword:'plots on Diggi Road',secondaryKeywords:[' plot in Jaipur ','plot in Jaipur'],semanticKeywords:['gaj area']}}}).property;
+ assert.equal(property.seo.primaryKeyword,'plots on Diggi Road');
+ assert.deepEqual(property.seo.secondaryKeywords,['plot in Jaipur']);
+ const saved=parseAdminProperty({property:{...property,seo:{title:'Updated',description:''}}},property).property;
+ assert.equal(saved.seo.primaryKeyword,property.seo.primaryKeyword);
+ assert.deepEqual(saved.seo.secondaryKeywords,property.seo.secondaryKeywords);
+ assert.deepEqual(saved.seo.semanticKeywords,['gaj area']);
+ for(const override of [{primaryKeyword:12},{secondaryKeywords:Array(11).fill('plot')},{semanticKeywords:['x'.repeat(121)]}])assert.throws(()=>parseAdminProperty({property:{...sample,seo:{title:'',description:'',...override}}}));
+});

@@ -1,3 +1,4 @@
+import {parseWebsiteServices,parseWebsiteFaqs,parseWebsiteCategories} from './website-content.ts';
 import { defaultSiteSettings } from './public-business.ts';
 export function publicSiteSettings(input: unknown) {
   const result = { ...defaultSiteSettings };
@@ -11,7 +12,7 @@ export function validateSiteSettings(input: unknown) {
   const result = publicSiteSettings(input);
   for (const [key, value] of Object.entries(input)) {
     if (!Object.hasOwn(defaultSiteSettings, key)) throw new Error(`Unknown setting: ${key}`);
-    if (typeof value !== 'string' || value.length > 2000) throw new Error(`Invalid value for ${key}.`);
+    if (typeof value !== 'string' || value.length > (['servicesJson','faqsJson','categoriesJson'].includes(key)?20000:2000)) throw new Error(`Invalid value for ${key}.`);
     result[key as keyof typeof result] = value.trim();
   }
   for (const key of ['name', 'phone', 'whatsapp', 'email', 'address', 'mapsUrl', 'logoUrl', 'heroTitle', 'seoTitle'] as const) {
@@ -29,6 +30,9 @@ export function validateSiteSettings(input: unknown) {
   for (const key of ['logoUrl', 'heroImage', 'heroInteriorImage', 'aboutImage'] as const) {
     if (!safeSettingUrl(result[key], true)) throw new Error(`${key}: use a local image path or HTTPS URL.`);
   }
+  result.categoriesJson=JSON.stringify(parseWebsiteCategories(result.categoriesJson));
+  result.servicesJson=JSON.stringify(parseWebsiteServices(result.servicesJson));
+  result.faqsJson=JSON.stringify(parseWebsiteFaqs(result.faqsJson));
   const latitude = result.officeLatitude, longitude = result.officeLongitude;
   if (Boolean(latitude) !== Boolean(longitude) || (latitude && (!Number.isFinite(Number(latitude)) || Math.abs(Number(latitude)) > 90 || !Number.isFinite(Number(longitude)) || Math.abs(Number(longitude)) > 180))) throw new Error('Enter both valid office latitude and longitude, or leave both empty.');
   return result;

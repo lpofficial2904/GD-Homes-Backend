@@ -29,6 +29,7 @@ export async function ensureMongoSchema() {
       try { await db.createCollection(name); } catch (error) { if ((error as { code?: number }).code !== 48) throw error; }
     }
     await db.collection('properties').createIndex({ reference: 1 }, { unique: true, partialFilterExpression: { reference: { $type: 'string' } } });
+    await db.collection('properties').createIndex({'route.canonicalPath':1},{unique:true,partialFilterExpression:{'route.canonicalPath':{$type:'string'}}});
     await db.collection('properties').createIndex({ status: 1, purpose: 1, type: 1 });
     await db.collection('properties').createIndex({ status: 1, locality: 1, purpose: 1 });
     await db.collection('properties').createIndex({ 'details.values.pincode': 1, status: 1, purpose: 1 });
