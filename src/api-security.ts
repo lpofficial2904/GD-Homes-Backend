@@ -28,12 +28,18 @@ export function rateLimit(counter=sharedCounter):RequestHandler{return async(req
  try{const count=await counter(key,expiresAt);res.setHeader('RateLimit-Limit',limit);res.setHeader('RateLimit-Remaining',Math.max(0,limit-count));if(count>limit){res.setHeader('Retry-After',Math.ceil(((bucket+1)*window-Date.now())/1000));return res.status(429).json({error:'Too many requests. Please wait a minute and retry.'});}next();}
  catch{return res.status(503).json({error:'Request protection is temporarily unavailable. Please retry.'});}
 };}
+export function approvedBrowserOrigins(environment:NodeJS.ProcessEnv=process.env){
+ const values=['https://gdhomes.in','https://www.gdhomes.in',environment.PUBLIC_SITE_URL||'',...(environment.ADMIN_ORIGIN||'http://localhost:3002,http://127.0.0.1:3002').split(','),...(environment.CORS_ORIGINS||'http://localhost:3000,http://127.0.0.1:3000').split(',')];
+ const origins=new Set<string>();
+ for(const value of values){try{const url=new URL(value.trim());if(['https:','http:'].includes(url.protocol)&&!url.username&&!url.password)origins.add(url.origin);}catch{/* Ignore malformed configuration entries; never allow arbitrary request hosts. */}}
+ return origins;
+}
 export function configureApiSecurity(app:Express,counter?:typeof sharedCounter){
  app.use((req,res,next)=>{const id=randomUUID();res.setHeader('X-Request-Id',id);res.on('finish',()=>{if(process.env.SECURITY_LOGGING!=='true')return;const admin=req.path.startsWith('/api/admin/');if(res.statusCode>=400||(admin&&!['GET','HEAD','OPTIONS'].includes(req.method)))console.info(JSON.stringify({event:'security_request',id,method:req.method,scope:admin?'admin':'public',status:res.statusCode,at:new Date().toISOString()}));});next();});
  const proxies=(process.env.TRUSTED_PROXY_CIDRS||'').split(',').map(value=>value.trim()).filter(Boolean);if(proxies.length)app.set('trust proxy',proxies);
  app.use(helmet({contentSecurityPolicy:false,strictTransportSecurity:process.env.ENABLE_HTTPS_HSTS==='true'?{maxAge:31536000}:false,crossOriginResourcePolicy:{policy:'cross-origin'}}));
- const allowed=new Set([process.env.PUBLIC_SITE_URL||'https://gdhomes.in',...(process.env.ADMIN_ORIGIN||'http://localhost:3002,http://127.0.0.1:3002').split(','),...(process.env.CORS_ORIGINS||'http://localhost:3000,http://127.0.0.1:3000').split(',')]);
+ const allowed=approvedBrowserOrigins();
  app.use((req,res,next)=>{const origin=req.headers.origin;if(origin&&!allowed.has(origin)&&!['GET','HEAD','OPTIONS'].includes(req.method))return res.status(403).json({error:'Request origin is not allowed.'});next();});
- app.use(cors({origin:(origin,done)=>done(null,!origin||allowed.has(origin)),credentials:true,methods:['GET','HEAD','POST','PUT','DELETE','OPTIONS'],allowedHeaders:['Content-Type','X-Admin-Request']}));
+ app.use(cors({origin:(origin,done)=>done(null,!origin||allowed.has(origin)),credentials:true,methods:['GET','HEAD','POST','PUT','PATCH','DELETE','OPTIONS'],allowedHeaders:['Content-Type','X-Admin-Request']}));
  app.use(rateLimit(counter));
 }
